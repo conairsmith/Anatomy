@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 6 Nervous System &amp; Senses Review Hub | Anatomy &amp; Physiology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+    }
+    .blur-def {
+      filter: blur(5px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    .blur-def:hover {
+      filter: blur(0px);
+    }
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-lg shadow-inner">
+          U6
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Unit 6 Assessment Review &amp; Practice Hub</h1>
+          <p class="text-xs text-slate-300">CNS &amp; PNS, Neurons, Action Potentials, Brain Anatomy &amp; Special Senses • Anatomy &amp; Physiology</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="tabPractice" onclick="switchMode('practice')" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition">
+          <span>⚡ Unlimited Topic Practice</span>
+        </button>
+        <button id="tabExam" onclick="switchMode('exam')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>🎯 20-Q Mock Exam</span>
+        </button>
+        <button id="tabFrq" onclick="switchMode('frq')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>✍️ Free-Response (FRQ) Coach</span>
+        </button>
+        <button id="tabGuide" onclick="switchMode('guide')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>📘 Visual Study Guide</span>
+        </button>
+        <button onclick="toggleReferenceModal()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
+          <span>🔤 Prefix &amp; Brain Reference</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Mastery Stats Bar -->
+    <div class="bg-slate-800/90 border-t border-slate-700 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Solved:</span>
+            <span id="statSolved" class="mono font-bold text-white px-2 py-0.5 rounded bg-slate-700">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Accuracy:</span>
+            <span id="statAccuracy" class="mono font-bold text-emerald-400 px-2 py-0.5 rounded bg-slate-700">0%</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Topics Mastered:</span>
+            <span id="statModulesMastered" class="mono font-bold text-indigo-300 px-2 py-0.5 rounded bg-slate-700">0 / 6</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Mock Exam:</span>
+            <span id="statMockExam" class="mono font-bold text-amber-300 px-2 py-0.5 rounded bg-slate-700">Not Taken</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">FRQs Self-Checked:</span>
+            <span id="statFrq" class="mono font-bold text-sky-300 px-2 py-0.5 rounded bg-slate-700">0 / 9</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Streak:</span>
+            <span id="statStreak" class="mono font-bold text-amber-400 px-2 py-0.5 rounded bg-slate-700">🔥 0</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="studentNameInput" type="text" placeholder="Your First Name *" oninput="saveStudentName(this.value)" class="px-2.5 py-1 rounded bg-slate-900 border border-slate-600 text-white placeholder-slate-400 text-xs focus:outline-none focus:border-indigo-400 w-36 sm:w-44" />
+          <select id="studentSectionInput" onchange="saveStudentSection(this.value)" class="px-2 py-1 rounded bg-slate-900 border border-slate-600 text-white text-xs focus:outline-none focus:border-indigo-400">
+            <option value="Anatomy & Physiology">Anatomy &amp; Physiology</option>
+            <option value="Honors Anatomy & Physiology">Honors Anatomy &amp; Physiology</option>
+          </select>
+          <button onclick="openMasteryTicketModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow flex items-center gap-1 transition">
+            <span>🚀 Submit Progress</span>
+          </button>
+          <button onclick="resetAllStats()" class="text-slate-400 hover:text-rose-400 underline text-[11px]">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 no-print">
+    <span id="toastIcon" class="text-emerald-400 font-bold text-lg">✓</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium"></p>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- MODE 1: UNLIMITED PROCEDURAL TOPIC PRACTICE                         -->
+    <!-- =================================================================== -->
+    <section id="viewPractice" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Sidebar: 6 Mastery Modules -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Select Review Topic</h2>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">6 Readiness Areas</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Every click serves a fresh question covering test concepts, diagrams, and class labs (Brain, Eye, Sensory, Concussions, Addiction).</p>
+            <div id="moduleSelectorList" class="space-y-2"></div>
+          </div>
+
+          <!-- Module Mastery Progress Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Your Topic Readiness</h3>
+              <span class="text-[10px] font-semibold text-slate-500">Goal: 3+ Correct / Topic</span>
+            </div>
+            <div id="sidebarMasteryBars" class="space-y-2.5 mt-3"></div>
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <button onclick="openMasteryTicketModal()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow flex items-center justify-center gap-1.5 transition">
+                <span>🚀 View Readiness Ticket &amp; Submit to Teacher</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Area: Active Question Card -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Question Top Bar -->
+            <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="qModuleBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Module 1</span>
+                <span id="qSubtopicBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-200 text-slate-700">Topic</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="qVariantSeed" class="mono text-[11px] text-slate-400">#Q-101</span>
+                <button onclick="generateNextPracticeQuestion()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition flex items-center gap-1">
+                  <span>↻ New Question</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Body -->
+            <div class="p-5 sm:p-6 space-y-5">
+              <div id="qPromptText" class="text-base sm:text-lg font-semibold text-slate-900 leading-snug"></div>
+
+              <!-- Dynamic SVG / Visual Container -->
+              <div id="qVisualContainer" class="hidden bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col items-center justify-center overflow-x-auto"></div>
+
+              <!-- Hint Toggle -->
+              <div>
+                <button id="hintBtn" onclick="togglePracticeHint()" class="text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg transition">
+                  💡 Need a Concept Hint? (Prefix &amp; Anatomy Helper)
+                </button>
+                <div id="hintBox" class="hidden mt-2 p-3 rounded-lg bg-amber-50/80 border border-amber-200 text-xs text-amber-950 leading-relaxed"></div>
+              </div>
+
+              <!-- Answer Choices -->
+              <div id="qOptionsList" class="space-y-2.5"></div>
+
+              <!-- Immediate Feedback & Deep Explanation Box -->
+              <div id="qFeedbackBox" class="hidden rounded-xl border p-4 space-y-3"></div>
+            </div>
+
+            <!-- Question Footer Actions -->
+            <div class="bg-slate-50 border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+              <button onclick="generateSameTypeQuestion()" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition">
+                🔁 Practice Another of This Exact Question Type
+              </button>
+              <button onclick="generateNextPracticeQuestion()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow transition">
+                Next Random Question →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODE 2: 20-QUESTION REPEATABLE MOCK EXAM                            -->
+    <!-- =================================================================== -->
+    <section id="viewExam" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Repeatable Assessment Simulator</span>
+            <h2 class="text-xl font-extrabold text-slate-900">20-Question Unit 6 Readiness Mock Exam</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Mirrors all 6 Unit 6 test modules (including Neuron, Brain, Eye &amp; Ear diagrams + Prefix decoding). Click "Generate Fresh Mock Exam" anytime for a new 20-question set!</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-center">
+              <div class="text-[10px] uppercase font-bold text-slate-500">Elapsed Time</div>
+              <div id="examTimerDisplay" class="mono font-extrabold text-base text-slate-900">00:00</div>
+            </div>
+            <button onclick="startNewMockExam()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow transition">
+              ↻ Generate Fresh Mock Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Mock Exam Results Banner -->
+        <div id="examResultsPanel" class="hidden my-6 p-5 rounded-2xl border-2 border-indigo-500 bg-indigo-50/60 space-y-4"></div>
+
+        <!-- 20 Questions Container -->
+        <div id="examQuestionsContainer" class="divide-y divide-slate-200 mt-4"></div>
+
+        <!-- Submit Exam Footer -->
+        <div class="pt-6 border-t border-slate-200 mt-6 flex flex-wrap items-center justify-between gap-4">
+          <div id="examProgressNotice" class="text-xs sm:text-sm font-semibold text-slate-600">0 of 20 questions answered</div>
+          <div class="flex items-center gap-3">
+            <button id="submitExamBtn" onclick="gradeMockExam()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-md transition">
+              ✓ Grade My Mock Exam
+            </button>
+            <button onclick="startNewMockExam()" class="px-4 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+              ↻ New 20-Question Exam
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODE 3: FREE-RESPONSE (FRQ) COACH (ALL 9 UNIT TEST FRQs)            -->
+    <!-- =================================================================== -->
+    <section id="viewFrq" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Written Explanation &amp; Synapse Sketch Prep</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Free-Response (FRQ) Coach — All 9 Unit Test Prompts</h2>
+            <p class="text-xs sm:text-sm text-slate-600">On the paper test, you will answer 5 (Regular) or 6 (Honors) of these in full sentences. Draft your answer below, then check the grading rubric &amp; model response!</p>
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-sky-50 border border-sky-200 text-center">
+            <div class="text-[10px] uppercase font-bold text-sky-700">FRQs Mastered</div>
+            <div id="frqProgressBadge" class="mono font-extrabold text-base text-sky-900">0 / 9</div>
+          </div>
+        </div>
+
+        <div id="frqContainer" class="space-y-5 mt-6"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODE 4: INTERACTIVE VISUAL STUDY GUIDE & MISCONCEPTION BUSTERS      -->
+    <!-- =================================================================== -->
+    <section id="viewGuide" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Visual Concept Anchor Cards</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Unit 6 Visual Study Guide &amp; High-Frequency Test Traps</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Review these six core visual summaries and class misconception alerts before taking the 20-question mock exam.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Card 1: Divisions, Neurons & Neuroglia -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">1. Divisions, Neurons &amp; Neuroglia</span>
+              <button onclick="drillModuleFromGuide('m1')" class="text-xs font-bold text-indigo-600 hover:underline">Practice This →</button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">90% Glia Support • 10% Signal Conductors</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Afferent (Sensory)</strong> = PNS → CNS. <strong>Efferent (Motor)</strong> = CNS → PNS (<strong>Somatic</strong> = voluntary skeletal muscle; <strong>Autonomic</strong> = involuntary: <em>Sympathetic</em> "fight/flight" vs. <em>Parasympathetic</em> "rest/digest").</li>
+              <li><strong>Neuron Classification:</strong> By <strong>number of processes</strong> extending from the cell body (multipolar, bipolar, unipolar). Impulse direction: <strong>Dendrites → Cell Body (Soma) → Axon → Synapse</strong>.</li>
+              <li><strong>6 Neuroglia:</strong> <strong>Microglia</strong> (CNS immune phagocytes active in infection), <strong>Ependymal</strong> (circulate CSF), <strong>Astrocytes</strong> (blood-brain barrier capillaries), <strong>Oligodendrocytes</strong> (CNS myelin), <strong>Schwann cells</strong> (PNS myelin), <strong>Satellite</strong> (PNS support).</li>
+            </ul>
+          </div>
+
+          <!-- Card 2: Action Potentials, Synapses & Reflex Arcs -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-violet-100 text-violet-800">2. Action Potentials &amp; Reflex Arcs</span>
+              <button onclick="drillModuleFromGuide('m2')" class="text-xs font-bold text-indigo-600 hover:underline">Practice This →</button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">All-or-None Threshold &amp; Chemical Synapses</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Resting Potential (−70 mV):</strong> Inside of neuron is <strong>negative</strong>, outside is <strong>positive</strong>.</li>
+              <li><strong>Threshold (−55 mV):</strong> Weak stimuli fail; once threshold is crossed, <strong>Na⁺ channels open</strong> (depolarization) and the impulse fires full-strength down the axon. <strong>K⁺ channels</strong> repolarize.</li>
+              <li><strong>Synapse:</strong> Arrival of impulse opens <strong>Ca²⁺ channels</strong> → vesicles release <strong>neurotransmitters</strong> across the synaptic cleft.</li>
+            </ul>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+              <strong>⚠️ Quiz Trap — 5 Parts of a Reflex Arc (In Order!):</strong><br>
+              <span class="mono font-bold">1. Receptor → 2. Sensory neuron → 3. Integration (CNS) → 4. Motor neuron → 5. Effector</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Brain Anatomy, Meninges & CSF -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">3. Brain, Meninges, Ventricles &amp; CSF</span>
+              <button onclick="drillModuleFromGuide('m3')" class="text-xs font-bold text-indigo-600 hover:underline">Practice This →</button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Cortex Gray Matter vs. Deep Brain Structures</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Cerebral Cortex:</strong> Made of <strong>gray matter</strong> (cell bodies &amp; dendrites—<em>NOT myelinated axons!</em>). <strong>Gyrus</strong> = ridge/"hill"; <strong>Sulcus</strong> = shallow groove; <strong>Fissure</strong> = deep groove.</li>
+              <li><strong>Diencephalon = 3 Parts:</strong> <strong>Thalamus</strong> (PNS sensory relay), <strong>Hypothalamus</strong> (pituitary/autonomic), <strong>Pineal gland</strong> (melatonin). <em>(Cerebellum is NOT part of the diencephalon!)</em></li>
+              <li><strong>Brainstem</strong> (breathing/HR/BP) vs. <strong>Cerebellum</strong> (smooth muscle memory like a basketball jump shot).</li>
+              <li><strong>CSF Cycle:</strong> Made in <strong>choroid plexuses</strong> → circulates through <strong>4 ventricles (2 lateral, third, fourth)</strong> &amp; subarachnoid space → reabsorbed by <strong>arachnoid granulations</strong> into venous blood.</li>
+            </ul>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+              <strong>⚠️ Two Class Misconception Alerts:</strong><br>
+              • <strong>Meninges (Skull → Brain):</strong> <strong>Dura mater → Arachnoid → Pia mater</strong> ("DAP").<br>
+              • <strong>Concussions:</strong> <strong>Optic (II)</strong> = vision; <strong>Oculomotor (III)</strong> = unequal pupil dilation; <strong>Vagus (X)</strong> = nausea.
+            </div>
+          </div>
+
+          <!-- Card 4: Receptors, Eye Anatomy & Vision -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">4. Sensory Receptors, Eye &amp; Vision</span>
+              <button onclick="drillModuleFromGuide('m4')" class="text-xs font-bold text-indigo-600 hover:underline">Practice This →</button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Photoreceptors, Lacrimal Flow &amp; Refraction</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>General vs. Special Senses:</strong> Touch is a <strong>general sense</strong> (receptors skin-wide: <em>Pacinian</em> = deep pressure/vibration, <em>Meissner's</em> = light fingertip touch, <em>nociceptors</em> = pain).</li>
+              <li><strong>Lacrimal Flow:</strong> Lacrimal gland → across <strong>conjunctiva</strong> → toward <strong>medial commissure</strong> → nasolacrimal duct.</li>
+              <li><strong>Eye Light Control:</strong> Cornea, iris, pupil, and lens regulate/refract light (the tough outer <strong>sclera</strong> does NOT).</li>
+              <li><strong>Low Light vs. Sharp Color:</strong> <strong>Rods + pupil wide open</strong> = dim light; <strong>Cones in fovea centralis</strong> = sharpest color. Optic nerve exit = <strong>blind spot</strong>.</li>
+            </ul>
+            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900">
+              <strong>⚠️ Dissection &amp; Eyeball Check:</strong> A flat dissected eyeball means the jelly-like <strong>vitreous humor</strong> leaked out (aqueous humor only fills the small anterior chamber).
+            </div>
+          </div>
+
+          <!-- Card 5: Ear, Hearing, Balance & Chemical Senses -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">5. Ear, Hearing, Balance, Smell &amp; Taste</span>
+              <button onclick="drillModuleFromGuide('m5')" class="text-xs font-bold text-indigo-600 hover:underline">Practice This →</button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Sound Pathway, Equilibrium &amp; Chemoreceptors</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              <li><strong>Sound Wave Pathway:</strong> <span class="mono font-semibold">Auricle → Ear canal → Tympanic membrane → Ossicles (Malleus, Incus, Stapes) → Oval window → Cochlea (Organ of Corti) → Auditory nerve</span>.</li>
+              <li><strong>Otosclerosis:</strong> If the ossicles are fused, a hearing aid amplifying eardrum vibrations <strong>will NOT help</strong> because the fused bones still cannot transmit vibrations to the cochlea!</li>
+              <li><strong>Equilibrium:</strong> <strong>Maculae + otoliths</strong> (calcium crystals) = static head position; <strong>3 semicircular canals</strong> (at 90°) = dynamic motion/dizziness.</li>
+              <li><strong>Taste vs. Smell:</strong> Both use <strong>chemoreceptors</strong>. <strong>Papillae ≠ taste buds</strong> (taste buds sit inside papillae, and kids have more than adults!).</li>
+            </ul>
+          </div>
+
+          <!-- Card 6: Prefix/Suffix Medical Decoding -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">6. Prefix &amp; Suffix Medical Decoding</span>
+              <button onclick="drillModuleFromGuide('m6')" class="text-xs font-bold text-indigo-600 hover:underline">Practice This →</button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900">Crack Unfamiliar Terms on Test Day</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-white border border-slate-200"><strong class="mono text-indigo-700">dendr-</strong> (treelike) → <em>dendrologist</em> (studies trees/botany)</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200"><strong class="mono text-indigo-700">mening- / enceph-</strong> → <em>meningoencephalopathy</em> (membranes &amp; brain)</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200"><strong class="mono text-indigo-700">astro- / gli-</strong> → <em>astrocytoma</em> (star-shaped glial cell tumor)</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200"><strong class="mono text-indigo-700">audi- / oto-</strong> → <em>otolith / otosclerosis</em> (ear/hearing)</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200"><strong class="mono text-indigo-700">opt- / photo-</strong> → <em>optometry / photophobia</em> (vision / light)</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200"><strong class="mono text-indigo-700">-ellum / inter-</strong> → <em>cerebellum / interneuron</em> (smaller / between)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PREFIX/SUFFIX & CNS/PNS REFERENCE MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="referenceModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Unit 6 Prefix/Suffix &amp; Nervous Divisions Reference</h3>
+          <p class="text-xs text-slate-500">All 14 Unit 6 medical roots + quick CNS/PNS &amp; Meninges memory anchors.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="toggleHonorBlurBtn" onclick="toggleHonorsSelfQuiz()" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold border border-amber-300 transition">
+            🫣 Honors Self-Quiz: Hide Definitions
+          </button>
+          <button onclick="toggleReferenceModal()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">✕ Close</button>
+        </div>
+      </div>
+
+      <!-- 14 Prefix/Suffix Cards Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs border-collapse border border-slate-200 rounded-xl overflow-hidden">
+          <thead class="bg-slate-800 text-white">
+            <tr>
+              <th class="p-2.5 text-left">Prefix / Root / Suffix</th>
+              <th class="p-2.5 text-left">Definition</th>
+              <th class="p-2.5 text-left">Unit 6 Anatomical / Medical Example</th>
+            </tr>
+          </thead>
+          <tbody id="prefixTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Quick Reference Summary Strips -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2">
+        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+          <div class="font-extrabold text-indigo-900">PNS Subdivisions</div>
+          <div class="text-indigo-950 mt-1 leading-relaxed">
+            <strong>Afferent</strong> (Sensory → CNS) vs. <strong>Efferent</strong> (Motor → PNS: <em>Somatic</em> = voluntary; <em>Autonomic</em> = Sympathetic fight/flight &amp; Parasympathetic rest/digest).
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <div class="font-extrabold text-emerald-900">Meninges &amp; Ventricles</div>
+          <div class="text-emerald-950 mt-1 leading-relaxed">
+            Superficial → Deep: <strong>Dura mater → Arachnoid → Pia mater</strong>. 4 Ventricles: <strong>Lateral (2), Third, Fourth</strong>.
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <div class="font-extrabold text-amber-900">5-Part Reflex Arc</div>
+          <div class="text-amber-950 mt-1 leading-relaxed">
+            <strong>1. Receptor → 2. Sensory neuron → 3. Integration (CNS) → 4. Motor neuron → 5. Effector</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discreet Footer with hidden teacher configuration button -->
+  <footer class="mt-auto py-4 border-t border-slate-200/80 text-xs text-slate-400 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <span>Anatomy &amp; Physiology • Unit 6 Nervous System &amp; Special Senses Review Hub</span>
+      <button onclick="toggleScriptUrlModal()" title="Teacher Google Sheet Settings (Ctrl+Shift+S)" class="text-slate-300 hover:text-slate-500 transition p-1.5 rounded-lg" aria-label="Teacher Settings">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MASTERY & EXAM READINESS TICKET MODAL                                 -->
+  <!-- ===================================================================== -->
+  <div id="masteryTicketModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl border-2 border-slate-900 max-w-2xl w-full p-6 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Anatomy &amp; Physiology • Unit 6 Review &amp; Mock Exam</span>
+          <h3 class="font-extrabold text-lg sm:text-xl text-slate-900">Student Review &amp; Exam Readiness Ticket</h3>
+        </div>
+        <button onclick="closeMasteryTicketModal()" class="no-print px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold">✕</button>
+      </div>
+      <div id="masteryTicketBody" class="space-y-3.5 text-xs"></div>
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+        <div class="flex items-center gap-2">
+          <button onclick="copyMasterySummary()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold">📋 Copy Summary</button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold">🖨️ Print Ticket</button>
+        </div>
+        <button id="submitDigitalBtn" onclick="submitReviewToGoogleSheet()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition">
+          <span>🚀</span>
+          <span id="submitDigitalBtnText">Submit Progress to Teacher</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: TEACHER GOOGLE SHEET CONFIGURATION                             -->
+  <!-- ===================================================================== -->
+  <div id="scriptUrlModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📊</span>
+          <h2 class="text-lg font-extrabold text-slate-900">Google Sheet Submission Setup (Optional)</h2>
+        </div>
+        <button onclick="toggleScriptUrlModal()" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-2">
+        <p>Without a Web App URL configured, clicking <strong>Submit Progress</strong> automatically copies the formatted Readiness Ticket to the student's clipboard (and they can also print it).</p>
+        <p>To collect submissions directly into a Google Sheet, paste a deployed Google Apps Script Web App <code class="bg-slate-100 px-1 rounded">/exec</code> URL below:</p>
+        <pre class="p-2.5 rounded-xl bg-slate-900 text-emerald-300 font-mono text-[10px] overflow-x-auto select-all">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Review Submissions") || ss.getActiveSheet();
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([new Date(), d.studentName, d.studentSection, d.paperScore, d.status, d.verificationStamp, d.completedSummary, d.mathSummary, d.reflectionsSummary]);
+  return ContentService.createTextOutput(JSON.stringify({result:"ok"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Google Apps Script Web App URL:</label>
+        <input id="scriptUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-indigo-600" />
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-200">
+        <button onclick="toggleScriptUrlModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button onclick="saveScriptUrlFromModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow">Save Sheet URL</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // =========================================================================
+    // 1. MODULE DEFINITIONS & STATE MANAGEMENT
+    // =========================================================================
+    const MODULES = [
+      { id: 'all', code: 'ALL', title: 'All Unit 6 Topics (Mixed)', desc: 'Full randomized mix across all 6 readiness areas', color: 'indigo' },
+      { id: 'm1', code: 'M1', title: '1. Divisions, Neurons & Neuroglia', desc: 'CNS/PNS, afferent/efferent, 6 neuroglia & Neuron diagram', color: 'blue' },
+      { id: 'm2', code: 'M2', title: '2. Action Potentials, Synapses & Reflexes', desc: 'Resting/threshold, Na+/K+, addiction pathways & 5-part reflex arc', color: 'violet' },
+      { id: 'm3', code: 'M3', title: '3. Brain, Meninges, Ventricles & CSF', desc: 'Lobes, diencephalon, brainstem, concussions & Brain diagram', color: 'emerald' },
+      { id: 'm4', code: 'M4', title: '4. Receptors, Eye Anatomy & Vision', desc: 'Touch corpuscles, lacrimal flow, cow eye, rods/cones & Eye diagram', color: 'amber' },
+      { id: 'm5', code: 'M5', title: '5. Ear, Balance, Smell & Taste', desc: 'Sound pathway, otosclerosis, otoliths, chemoreceptors & Ear diagram', color: 'rose' },
+      { id: 'm6', code: 'M6', title: '6. Prefix & Suffix Medical Decoding', desc: '14 Unit 6 roots & decoding unfamiliar medical terms', color: 'purple' }
+    ];
+
+    const STORAGE_KEY = 'spas_anatomy_u6_nervous_review_v1';
+    const DEFAULT_GOOGLE_SCRIPT_URL = '';
+    const MASTERY_GOAL_PER_MODULE = 3;
+    const TOTAL_FRQS = 9;
+    const EXAM_SIZE = 20;
+
+    let appState = {
+      studentName: '',
+      studentSection: 'Anatomy & Physiology',
+      studentReflection: '',
+      activeMode: 'practice',
+      selectedModule: 'all',
+      totalSolved: 0,
+      totalCorrect: 0,
+      streak: 0,
+      bestStreak: 0,
+      genCounter: 100,
+      moduleStats: {
+        m1: { solved: 0, correct: 0 },
+        m2: { solved: 0, correct: 0 },
+        m3: { solved: 0, correct: 0 },
+        m4: { solved: 0, correct: 0 },
+        m5: { solved: 0, correct: 0 },
+        m6: { solved: 0, correct: 0 }
+      },
+      mockExamsCompleted: 0,
+      bestMockScore: null,
+      lastMockScore: null,
+      lastMockTimeSeconds: 0,
+      lastMockMissedTopics: [],
+      frqChecked: {},
+      frqDrafts: {},
+      honorsHideDefs: false,
+      currentQuestion: null,
+      lastGeneratorFn: null,
+      examQuestions: [],
+      examAnswers: {},
+      examSubmitted: false,
+      examSeconds: 0,
+      examTimerId: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.studentName = parsed.studentName || '';
+          appState.studentSection = parsed.studentSection || 'Anatomy & Physiology';
+          appState.studentReflection = parsed.studentReflection || '';
+          appState.totalSolved = parsed.totalSolved || 0;
+          appState.totalCorrect = parsed.totalCorrect || 0;
+          appState.streak = parsed.streak || 0;
+          appState.bestStreak = parsed.bestStreak || 0;
+          if (parsed.moduleStats) appState.moduleStats = parsed.moduleStats;
+          appState.mockExamsCompleted = parsed.mockExamsCompleted || 0;
+          appState.bestMockScore = parsed.bestMockScore !== undefined ? parsed.bestMockScore : null;
+          appState.lastMockScore = parsed.lastMockScore !== undefined ? parsed.lastMockScore : null;
+          appState.lastMockTimeSeconds = parsed.lastMockTimeSeconds || 0;
+          appState.lastMockMissedTopics = parsed.lastMockMissedTopics || [];
+          appState.frqChecked = parsed.frqChecked || {};
+          appState.frqDrafts = parsed.frqDrafts || {};
+        }
+      } catch (e) { console.warn(e); }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          studentName: appState.studentName,
+          studentSection: appState.studentSection,
+          studentReflection: appState.studentReflection,
+          totalSolved: appState.totalSolved,
+          totalCorrect: appState.totalCorrect,
+          streak: appState.streak,
+          bestStreak: appState.bestStreak,
+          moduleStats: appState.moduleStats,
+          mockExamsCompleted: appState.mockExamsCompleted,
+          bestMockScore: appState.bestMockScore,
+          lastMockScore: appState.lastMockScore,
+          lastMockTimeSeconds: appState.lastMockTimeSeconds,
+          lastMockMissedTopics: appState.lastMockMissedTopics,
+          frqChecked: appState.frqChecked,
+          frqDrafts: appState.frqDrafts
+        }));
+      } catch (e) { console.warn(e); }
+    }
+
+    function saveStudentName(val) {
+      appState.studentName = val;
+      const topInput = document.getElementById('studentNameInput');
+      if (topInput && topInput.value !== val) topInput.value = val;
+      const modalInput = document.getElementById('ticketNameInput');
+      if (modalInput && modalInput.value !== val) modalInput.value = val;
+      saveState();
+    }
+
+    function saveStudentSection(val) {
+      appState.studentSection = val;
+      const topSel = document.getElementById('studentSectionInput');
+      if (topSel && topSel.value !== val) topSel.value = val;
+      const modalSel = document.getElementById('ticketSectionInput');
+      if (modalSel && modalSel.value !== val) modalSel.value = val;
+      saveState();
+    }
+
+    function saveStudentReflection(val) {
+      appState.studentReflection = val;
+      saveState();
+    }
+
+    function getMasteredModulesCount() {
+      return ['m1','m2','m3','m4','m5','m6'].filter(id => (appState.moduleStats[id]?.correct || 0) >= MASTERY_GOAL_PER_MODULE).length;
+    }
+
+    function getFrqMasteredCount() {
+      return Object.values(appState.frqChecked || {}).filter(Boolean).length;
+    }
+
+    function resetAllStats() {
+      if (!confirm('Reset all practice statistics, topic mastery bars, FRQ checks, and mock exam scores?')) return;
+      appState.totalSolved = 0;
+      appState.totalCorrect = 0;
+      appState.streak = 0;
+      appState.bestStreak = 0;
+      appState.mockExamsCompleted = 0;
+      appState.bestMockScore = null;
+      appState.lastMockScore = null;
+      appState.lastMockTimeSeconds = 0;
+      appState.lastMockMissedTopics = [];
+      appState.frqChecked = {};
+      ['m1','m2','m3','m4','m5','m6'].forEach(k => {
+        appState.moduleStats[k] = { solved: 0, correct: 0 };
+      });
+      saveState();
+      updateHeaderStats();
+      renderSidebarModules();
+      renderFrqCoach();
+    }
+
+    // =========================================================================
+    // 2. HELPER UTILITIES & INLINE SVG ANATOMICAL DIAGRAM ENGINES
+    // =========================================================================
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionObj(moduleId, subtopic, prompt, visualHTML, hint, correctText, distractors, explanation) {
+      const allChoices = shuffleArray([
+        { text: correctText, isCorrect: true },
+        ...distractors.map(d => ({ text: d, isCorrect: false }))
+      ]);
+      appState.genCounter++;
+      return {
+        id: 'Q-' + appState.genCounter + '-' + Math.floor(Math.random() * 900 + 100),
+        moduleId,
+        subtopic,
+        prompt,
+        visualHTML,
+        hint,
+        options: allChoices,
+        explanation,
+        answered: false,
+        wasCorrect: false
+      };
+    }
+
+    function svgBadge(num, x, y, highlightNum) {
+      const isTarget = Number(num) === Number(highlightNum);
+      const fill = isTarget ? '#e11d48' : '#334155';
+      const stroke = isTarget ? '#fecdd3' : '#cbd5e1';
+      const ring = isTarget ? `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="3,2"/>` : '';
+      return `
+        ${ring}
+        <circle cx="${x}" cy="${y}" r="11.5" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+        <text x="${x}" y="${y + 4}" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="11">${num}</text>
+      `;
+    }
+
+    // SVG 1: Neuron Diagram (Test Diagram 1: 1=Dendrites, 2=Soma, 3=Axon, 4=Myelin Sheath, 5=Node of Ranvier, 6=Synapse/Axon Terminals)
+    function svgNeuronDiagram(highlightNum) {
+      return `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 inline-flex flex-col items-center shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Multipolar Neuron Structure</div>
+          <svg width="460" height="190" viewBox="0 0 460 190" class="max-w-full h-auto">
+            <!-- Dendrites (Left branching) -->
+            <path d="M 92 95 L 55 62 M 55 62 L 32 48 M 55 62 L 42 75 M 92 95 L 44 95 M 44 95 L 24 88 M 44 95 L 24 106 M 92 95 L 58 130 M 58 130 L 35 144 M 58 130 L 52 152 M 98 76 L 78 44 M 98 114 L 78 148" stroke="#6366f1" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Cell Body (Soma) -->
+            <path d="M 85 75 Q 112 64 134 86 Q 144 95 134 104 Q 112 126 85 115 Q 74 95 85 75 Z" fill="#c7d2fe" stroke="#4338ca" stroke-width="2.5"/>
+            <circle cx="106" cy="95" r="12" fill="#4f46e5"/>
+            <!-- Core Axon -->
+            <line x1="134" y1="95" x2="352" y2="95" stroke="#4338ca" stroke-width="6" stroke-linecap="round"/>
+            <!-- Myelin Sheath Segments -->
+            <rect x="152" y="81" width="44" height="28" rx="11" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <rect x="210" y="81" width="44" height="28" rx="11" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <rect x="268" y="81" width="44" height="28" rx="11" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <!-- Axon Terminals / Synapse -->
+            <path d="M 352 95 L 392 64 L 414 58 M 392 64 L 408 75 M 352 95 L 404 95 L 424 95 M 352 95 L 392 128 L 414 135 M 392 128 L 408 118" stroke="#6366f1" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="416" cy="58" r="4" fill="#e11d48"/><circle cx="426" cy="95" r="4" fill="#e11d48"/><circle cx="416" cy="135" r="4" fill="#e11d48"/>
+            <!-- Impulse direction arrow -->
+            <line x1="158" y1="158" x2="310" y2="158" stroke="#e11d48" stroke-width="2.5"/>
+            <polygon points="310,153 322,158 310,163" fill="#e11d48"/>
+            <text x="234" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c" font-family="Inter, sans-serif">Direction of Nerve Impulse</text>
+            <!-- Callout Leader Lines -->
+            <line x1="48" y1="54" x2="36" y2="25" stroke="#475569" stroke-width="1.5"/>
+            <line x1="106" y1="74" x2="112" y2="25" stroke="#475569" stroke-width="1.5"/>
+            <line x1="332" y1="95" x2="332" y2="132" stroke="#475569" stroke-width="1.5"/>
+            <line x1="174" y1="81" x2="188" y2="30" stroke="#475569" stroke-width="1.5"/>
+            <line x1="203" y1="95" x2="240" y2="30" stroke="#475569" stroke-width="1.5"/>
+            <line x1="406" y1="74" x2="418" y2="28" stroke="#475569" stroke-width="1.5"/>
+            ${svgBadge(1, 36, 22, highlightNum)}
+            ${svgBadge(2, 112, 22, highlightNum)}
+            ${svgBadge(3, 332, 134, highlightNum)}
+            ${svgBadge(4, 188, 26, highlightNum)}
+            ${svgBadge(5, 244, 26, highlightNum)}
+            ${svgBadge(6, 418, 24, highlightNum)}
+          </svg>
+        </div>
+      `;
+    }
+
+    // SVG 2: Sagittal Brain Diagram (Test Diagram 2: 1=Frontal, 2=Parietal, 3=Occipital, 4=Corpus Callosum, 5=Thalamus, 6=Hypothalamus, 7=Pituitary, 8=Pons, 9=Medulla, 10=Cerebellum, 11=Spinal cord)
+    function svgBrainDiagram(highlightNum) {
+      return `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 inline-flex flex-col items-center shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Sagittal Human Brain Cross-Section (Anterior on Left)</div>
+          <svg width="450" height="270" viewBox="0 0 450 270" class="max-w-full h-auto">
+            <!-- Lobes of Cerebrum (Outer regions) -->
+            <path d="M 85 150 Q 75 72 155 44 Q 190 34 218 36 L 218 110 Q 170 92 130 128 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <path d="M 218 36 Q 296 34 334 80 L 296 128 Q 258 98 218 110 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <path d="M 334 80 Q 372 115 358 158 Q 332 168 292 155 L 296 128 Z" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+            <!-- Inner white cortex rim -->
+            <path d="M 105 152 Q 112 122 140 105 Q 200 72 280 96 Q 315 112 315 148 Q 260 148 220 132 Q 150 136 105 152 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Corpus Callosum -->
+            <path d="M 148 128 Q 175 84 252 94 Q 275 100 276 116 Q 238 106 184 114 Q 164 122 156 135 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <!-- Thalamus -->
+            <ellipse cx="228" cy="136" rx="22" ry="13" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2"/>
+            <!-- Hypothalamus -->
+            <path d="M 186 146 Q 206 140 218 152 L 200 170 Q 186 164 186 146 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+            <!-- Pituitary Gland -->
+            <line x1="194" y1="168" x2="184" y2="186" stroke="#c2410c" stroke-width="3"/>
+            <circle cx="182" cy="192" r="8" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
+            <!-- Brainstem: Pons, Medulla, Spinal Cord -->
+            <path d="M 218 156 Q 248 164 246 190 Q 242 204 224 202 Q 214 180 218 156 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <path d="M 224 202 L 246 200 L 256 232 L 236 236 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+            <path d="M 236 236 L 256 232 L 266 262 L 246 264 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+            <!-- Cerebellum -->
+            <path d="M 262 162 Q 332 152 344 190 Q 344 226 296 226 Q 266 220 262 162 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <path d="M 268 188 Q 294 184 316 174 M 268 188 Q 300 194 326 194 M 268 188 Q 296 206 314 214" stroke="#9a3412" stroke-width="2" fill="none"/>
+            <!-- Leader Lines & Numbered Badges -->
+            <line x1="150" y1="64" x2="112" y2="24" stroke="#334155" stroke-width="1.5"/>
+            <line x1="276" y1="62" x2="296" y2="22" stroke="#334155" stroke-width="1.5"/>
+            <line x1="342" y1="126" x2="394" y2="108" stroke="#334155" stroke-width="1.5"/>
+            <line x1="192" y1="102" x2="72" y2="78" stroke="#334155" stroke-width="1.5"/>
+            <line x1="242" y1="136" x2="404" y2="148" stroke="#334155" stroke-width="1.5"/>
+            <line x1="194" y1="156" x2="70" y2="164" stroke="#334155" stroke-width="1.5"/>
+            <line x1="176" y1="194" x2="88" y2="212" stroke="#334155" stroke-width="1.5"/>
+            <line x1="230" y1="184" x2="152" y2="236" stroke="#334155" stroke-width="1.5"/>
+            <line x1="238" y1="218" x2="178" y2="254" stroke="#334155" stroke-width="1.5"/>
+            <line x1="322" y1="202" x2="394" y2="218" stroke="#334155" stroke-width="1.5"/>
+            <line x1="256" y1="250" x2="332" y2="254" stroke="#334155" stroke-width="1.5"/>
+            ${svgBadge(1, 110, 22, highlightNum)}
+            ${svgBadge(2, 298, 22, highlightNum)}
+            ${svgBadge(3, 398, 108, highlightNum)}
+            ${svgBadge(4, 68, 78, highlightNum)}
+            ${svgBadge(5, 408, 148, highlightNum)}
+            ${svgBadge(6, 66, 164, highlightNum)}
+            ${svgBadge(7, 84, 212, highlightNum)}
+            ${svgBadge(8, 148, 236, highlightNum)}
+            ${svgBadge(9, 174, 254, highlightNum)}
+            ${svgBadge(10, 398, 218, highlightNum)}
+            ${svgBadge(11, 336, 254, highlightNum)}
+          </svg>
+        </div>
+      `;
+    }
+
+    // SVG 3: Sagittal Eye Cross-Section (Test Diagram 3: 1=Cornea, 2=Aqueous humor, 3=Iris, 4=Lens, 5=Vitreous humor, 6=Sclera, 7=Fovea centralis, 8=Optic nerve)
+    function svgEyeDiagram(highlightNum) {
+      return `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 inline-flex flex-col items-center shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Human Eye Cross-Section (Anterior on Left)</div>
+          <svg width="430" height="230" viewBox="0 0 430 230" class="max-w-full h-auto">
+            <!-- Optic nerve stalk -->
+            <path d="M 308 124 L 385 110 L 385 138 L 308 144 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+            <!-- Outer Sclera -->
+            <circle cx="215" cy="115" r="88" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
+            <!-- Middle Choroid -->
+            <circle cx="215" cy="115" r="81" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <!-- Inner Retina / Vitreous Chamber -->
+            <circle cx="215" cy="115" r="74" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+            <!-- Fovea Centralis dip on visual axis -->
+            <path d="M 288 106 Q 294 115 288 124" fill="none" stroke="#b45309" stroke-width="3"/>
+            <!-- Cornea anterior bulge -->
+            <path d="M 134 74 Q 95 115 134 156" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+            <!-- Iris top and bottom flaps (Pupil gap in middle) -->
+            <rect x="134" y="76" width="10" height="26" rx="3" fill="#4f46e5"/>
+            <rect x="134" y="128" width="10" height="26" rx="3" fill="#4f46e5"/>
+            <!-- Lens biconvex -->
+            <ellipse cx="158" cy="115" rx="11" ry="26" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>
+            <!-- Callout Leader Lines -->
+            <line x1="112" y1="100" x2="62" y2="56" stroke="#334155" stroke-width="1.5"/>
+            <line x1="125" y1="115" x2="54" y2="115" stroke="#334155" stroke-width="1.5"/>
+            <line x1="139" y1="142" x2="64" y2="174" stroke="#334155" stroke-width="1.5"/>
+            <line x1="158" y1="132" x2="118" y2="206" stroke="#334155" stroke-width="1.5"/>
+            <line x1="226" y1="132" x2="226" y2="208" stroke="#334155" stroke-width="1.5"/>
+            <line x1="246" y1="34" x2="282" y2="22" stroke="#334155" stroke-width="1.5"/>
+            <line x1="290" y1="115" x2="356" y2="70" stroke="#334155" stroke-width="1.5"/>
+            <line x1="358" y1="126" x2="386" y2="172" stroke="#334155" stroke-width="1.5"/>
+            ${svgBadge(1, 58, 52, highlightNum)}
+            ${svgBadge(2, 50, 115, highlightNum)}
+            ${svgBadge(3, 60, 176, highlightNum)}
+            ${svgBadge(4, 114, 208, highlightNum)}
+            ${svgBadge(5, 226, 210, highlightNum)}
+            ${svgBadge(6, 286, 22, highlightNum)}
+            ${svgBadge(7, 360, 66, highlightNum)}
+            ${svgBadge(8, 390, 176, highlightNum)}
+          </svg>
+        </div>
+      `;
+    }
+
+    // SVG 4: Ear Anatomy (Test Diagram 4: 1=Auricle/Pinna, 2=Ear Canal, 3=Tympanic Membrane, 4=Ossicles, 5=Semicircular Canals, 6=Cochlea, 7=Auditory Nerve, 8=Auditory/Eustachian Tube)
+    function svgEarDiagram(highlightNum) {
+      return `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 inline-flex flex-col items-center shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Outer, Middle &amp; Inner Ear Anatomy</div>
+          <svg width="450" height="225" viewBox="0 0 450 225" class="max-w-full h-auto">
+            <!-- Outer Pinna / Auricle -->
+            <path d="M 90 48 Q 42 40 44 102 Q 46 158 84 166 Q 102 168 100 138" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <!-- Ear Canal -->
+            <path d="M 92 98 L 196 98 L 196 122 L 92 122 Z" fill="#ffedd5" stroke="#9a3412" stroke-width="2"/>
+            <!-- Middle Ear Cavity & Eustachian Tube -->
+            <path d="M 196 76 L 266 76 L 266 138 L 310 194 L 292 204 L 240 144 L 196 134 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+            <!-- Tympanic Membrane -->
+            <ellipse cx="198" cy="110" rx="5" ry="16" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+            <!-- 3 Ossicles (Malleus, Incus, Stapes) -->
+            <path d="M 200 108 L 222 88 L 238 96 L 256 96" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Semicircular Canals -->
+            <circle cx="282" cy="70" r="16" fill="none" stroke="#4f46e5" stroke-width="3.5"/>
+            <circle cx="296" cy="80" r="13" fill="none" stroke="#6366f1" stroke-width="3"/>
+            <circle cx="272" cy="82" r="11" fill="none" stroke="#818cf8" stroke-width="3"/>
+            <!-- Cochlea (Snail shell) -->
+            <circle cx="326" cy="114" r="26" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+            <path d="M 326 114 m -4 0 a 4,4 0 1,0 8,0 a 8,8 0 1,0 -16,0 a 12,12 0 1,0 24,0" fill="none" stroke="#4338ca" stroke-width="2"/>
+            <!-- Auditory / Vestibular Nerve -->
+            <path d="M 346 98 L 404 92 L 404 122 L 348 118 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+            <!-- Leader Lines & Badges -->
+            <line x1="56" y1="88" x2="30" y2="34" stroke="#334155" stroke-width="1.5"/>
+            <line x1="142" y1="122" x2="142" y2="176" stroke="#334155" stroke-width="1.5"/>
+            <line x1="198" y1="126" x2="200" y2="184" stroke="#334155" stroke-width="1.5"/>
+            <line x1="228" y1="90" x2="220" y2="32" stroke="#334155" stroke-width="1.5"/>
+            <line x1="286" y1="54" x2="310" y2="24" stroke="#334155" stroke-width="1.5"/>
+            <line x1="328" y1="138" x2="362" y2="172" stroke="#334155" stroke-width="1.5"/>
+            <line x1="385" y1="106" x2="416" y2="62" stroke="#334155" stroke-width="1.5"/>
+            <line x1="294" y1="186" x2="274" y2="206" stroke="#334155" stroke-width="1.5"/>
+            ${svgBadge(1, 28, 30, highlightNum)}
+            ${svgBadge(2, 142, 180, highlightNum)}
+            ${svgBadge(3, 200, 188, highlightNum)}
+            ${svgBadge(4, 220, 28, highlightNum)}
+            ${svgBadge(5, 314, 22, highlightNum)}
+            ${svgBadge(6, 366, 176, highlightNum)}
+            ${svgBadge(7, 420, 58, highlightNum)}
+            ${svgBadge(8, 270, 208, highlightNum)}
+          </svg>
+        </div>
+      `;
+    }
+
+    // SVG 5: Action Potential Graph OR Chemical Synapse Model
+    function svgSynapseOrAP(type) {
+      if (type === 'ap') {
+        return `
+          <div class="p-3 bg-white rounded-xl border border-slate-200 inline-flex flex-col items-center shadow-sm">
+            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Action Potential Voltage Curve</div>
+            <svg width="360" height="175" viewBox="0 0 360 175" class="max-w-full h-auto">
+              <!-- Axes -->
+              <line x1="48" y1="20" x2="48" y2="150" stroke="#334155" stroke-width="2"/>
+              <line x1="48" y1="150" x2="335" y2="150" stroke="#334155" stroke-width="2"/>
+              <!-- Threshold line (-55 mV) -->
+              <line x1="48" y1="108" x2="330" y2="108" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <text x="330" y="104" text-anchor="end" font-size="10" font-weight="700" fill="#b45309">Threshold (−55 mV)</text>
+              <!-- Resting line (-70 mV) -->
+              <text x="44" y="128" text-anchor="end" font-size="10" font-weight="700" fill="#475569">−70</text>
+              <text x="44" y="34" text-anchor="end" font-size="10" font-weight="700" fill="#475569">+30</text>
+              <text x="20" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#475569" transform="rotate(-90 20 90)">Membrane mV</text>
+              <!-- AP Curve -->
+              <path d="M 52 125 L 105 125 Q 124 124 134 108 L 166 28 Q 172 22 178 28 L 214 138 Q 228 144 248 125 L 325 125" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linejoin="round"/>
+              <!-- Labels -->
+              <text x="80" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Resting</text>
+              <text x="132" y="68" text-anchor="end" font-size="10" font-weight="700" fill="#059669">Depolarization</text>
+              <text x="132" y="79" text-anchor="end" font-size="9" fill="#059669">(Na⁺ in)</text>
+              <text x="218" y="68" text-anchor="start" font-size="10" font-weight="700" fill="#e11d48">Repolarization</text>
+              <text x="218" y="79" text-anchor="start" font-size="9" fill="#e11d48">(K⁺ out)</text>
+            </svg>
+          </div>
+        `;
+      }
+      return `
+        <div class="p-3 bg-white rounded-xl border border-slate-200 inline-flex flex-col items-center shadow-sm">
+          <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Chemical Synapse Signal Transmission</div>
+          <svg width="390" height="175" viewBox="0 0 390 175" class="max-w-full h-auto">
+            <!-- Presynaptic Terminal -->
+            <path d="M 20 55 L 125 55 Q 175 40 175 88 Q 175 135 125 120 L 20 120 Z" fill="#e0e7ff" stroke="#4338ca" stroke-width="2.5"/>
+            <text x="86" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">Presynaptic Terminal</text>
+            <!-- Action potential arrow -->
+            <line x1="36" y1="88" x2="108" y2="88" stroke="#e11d48" stroke-width="3"/>
+            <polygon points="108,82 120,88 108,94" fill="#e11d48"/>
+            <text x="72" y="77" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">Action Potential</text>
+            <!-- Ca2+ channel & arrow -->
+            <rect x="136" y="47" width="16" height="12" rx="2" fill="#f59e0b"/>
+            <text x="144" y="39" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Ca²⁺ in</text>
+            <!-- Vesicles -->
+            <circle cx="144" cy="88" r="11" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+            <circle cx="141" cy="86" r="2.2" fill="#e11d48"/><circle cx="147" cy="90" r="2.2" fill="#e11d48"/>
+            <!-- Synaptic Cleft & Neurotransmitters -->
+            <rect x="178" y="45" width="38" height="86" fill="#fef2f2" stroke="none"/>
+            <circle cx="192" cy="74" r="3" fill="#e11d48"/><circle cx="201" cy="86" r="3" fill="#e11d48"/><circle cx="195" cy="100" r="3" fill="#e11d48"/><circle cx="206" cy="78" r="3" fill="#e11d48"/>
+            <text x="197" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">Synaptic Cleft &amp;</text>
+            <text x="197" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be123c">Neurotransmitters</text>
+            <!-- Postsynaptic Terminal & Receptors -->
+            <path d="M 370 55 L 240 55 Q 216 62 216 88 Q 216 114 240 120 L 370 120 Z" fill="#d1fae5" stroke="#047857" stroke-width="2.5"/>
+            <rect x="212" y="70" width="9" height="10" rx="2" fill="#047857"/>
+            <rect x="212" y="96" width="9" height="10" rx="2" fill="#047857"/>
+            <text x="296" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Postsynaptic Neuron</text>
+            <text x="296" y="105" text-anchor="middle" font-size="9" fill="#065f46">(Receptors bind NT)</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. PROCEDURAL GENERATORS: MODULE 1 (DIVISIONS, NEURONS & NEUROGLIA)
+    // =========================================================================
+    function genM1_DivisionsAndScenarios() {
+      const scenarios = [
+        {
+          prompt: 'When you intentionally tighten your abdominal muscles before lifting a box, which divisions of the nervous system are being used?',
+          correct: 'Motor (Efferent); Somatic division',
+          wrongs: ['Sensory (Afferent); Somatic division', 'Motor (Efferent); Autonomic division', 'Sensory (Afferent); Autonomic division'],
+          exp: 'Voluntarily contracting skeletal muscles sends commands <strong>outward from CNS to muscles (Motor / Efferent)</strong> via the <strong>Somatic (voluntary)</strong> division.'
+        },
+        {
+          prompt: 'After a loud scare passes and your heart rate slows down while digestion resumes, which subdivision of the nervous system is active?',
+          correct: 'Parasympathetic division (Autonomic)',
+          wrongs: ['Sympathetic division (Autonomic)', 'Somatic division', 'Afferent (Sensory) division'],
+          exp: 'The <strong>Parasympathetic ("rest and digest")</strong> division calms the body after stress, lowering heart rate and stimulating digestion.'
+        },
+        {
+          prompt: 'During a sudden emergency, your pupils dilate, your heart races, and adrenaline surges. Which division triggers this "fight or flight" response?',
+          correct: 'Sympathetic division (Autonomic)',
+          wrongs: ['Parasympathetic division (Autonomic)', 'Somatic division', 'Central afferent division'],
+          exp: 'The <strong>Sympathetic ("fight or flight")</strong> division of the autonomic nervous system prepares the body for emergencies.'
+        },
+        {
+          prompt: 'Which division of the peripheral nervous system carries incoming sensory information FROM receptors in your skin and eyes TO the CNS?',
+          correct: 'Afferent (Sensory) division',
+          wrongs: ['Efferent (Motor) division', 'Sympathetic division', 'Somatic motor division'],
+          exp: '<strong>Afferent ("arriving")</strong> neurons carry sensory input from the PNS <em>into</em> the CNS; <strong>Efferent ("exiting")</strong> neurons carry motor output <em>away</em> from the CNS.'
+        },
+        {
+          prompt: 'A student evaluates two statements: (1) "The efferent division sends impulses from PNS to CNS." (2) "The somatic division controls fight-or-flight." Which evaluation is accurate?',
+          correct: 'Both statements are INCORRECT.',
+          wrongs: ['Only statement 1 is incorrect.', 'Only statement 2 is incorrect.', 'Both statements are completely correct.'],
+          exp: '<strong>Both are wrong:</strong> the <strong>efferent</strong> division carries motor signals from <strong>CNS → PNS</strong>, and fight-or-flight is controlled by the <strong>autonomic (sympathetic)</strong> division, not somatic.'
+        }
+      ];
+      const item = pickRandom(scenarios);
+      return buildQuestionObj(
+        'm1', 'Nervous System Divisions',
+        item.prompt,
+        null,
+        'Think: Afferent = Arrives at CNS (sensory); Efferent = Exits CNS (motor). Somatic = voluntary skeletal muscle; Autonomic = involuntary (Sympathetic = fight/flight, Parasympathetic = rest/digest).',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM1_NeurogliaAndCells() {
+      const bank = [
+        {
+          prompt: 'Roughly 90% of all nerve cells in the nervous system are supportive non-conducting cells called:',
+          correct: 'Neuroglia',
+          wrongs: ['Multipolar neurons', 'Gray matter axons', 'Synaptic vesicles'],
+          exp: '<strong>Neuroglia ("nerve glue")</strong> make up ~90% of nervous system cells, supporting, insulating, and protecting the ~10% of cells that are signal-conducting neurons.'
+        },
+        {
+          prompt: 'How are neurons structurally classified into multipolar, bipolar, and unipolar types?',
+          correct: 'By the number of processes extending from the cell body',
+          wrongs: ['By the total length of the axon', 'By the size of the cell body (soma)', 'By the spacing between Nodes of Ranvier'],
+          exp: 'Structural classification of neurons depends on <strong>how many processes (dendrites/axons) extend from the cell body</strong> (multipolar = many, bipolar = 2, unipolar = 1).'
+        },
+        {
+          prompt: 'If a biopsy shows high activity of phagocytic cells attacking pathogens inside the brain, which neuroglia are most active?',
+          correct: 'Microglia',
+          wrongs: ['Oligodendrocytes', 'Satellite cells', 'Ependymal cells'],
+          exp: '<strong>Microglia</strong> act as the immune macrophages of the CNS, engulfing bacteria and cellular debris during infection or injury.'
+        },
+        {
+          prompt: 'Which ciliated neuroglia line the brain ventricles and help produce and circulate cerebrospinal fluid (CSF)?',
+          correct: 'Ependymal cells',
+          wrongs: ['Astrocytes', 'Schwann cells', 'Oligodendrocytes'],
+          exp: '<strong>Ependymal cells</strong> line the cavities (ventricles) of the CNS and circulate CSF with their beating cilia.'
+        },
+        {
+          prompt: 'In the peripheral nervous system (PNS), which neuroglia wrap around axons to form the insulating myelin sheath?',
+          correct: 'Schwann cells',
+          wrongs: ['Astrocytes', 'Microglia', 'Ependymal cells'],
+          exp: '<strong>Schwann cells</strong> myelinate axons in the <strong>PNS</strong>, whereas <strong>oligodendrocytes</strong> perform the same myelination role inside the <strong>CNS</strong>.'
+        },
+        {
+          prompt: 'Which star-shaped CNS neuroglia brace neurons to capillaries, help form the blood-brain barrier, and can give rise to fast-growing glioblastomas?',
+          correct: 'Astrocytes',
+          wrongs: ['Microglia', 'Schwann cells', 'Satellite cells'],
+          exp: '<strong>Astrocytes</strong> ("star" + "cell") connect neurons to blood capillaries to regulate nutrients and the blood-brain barrier.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm1', 'Neurons & Neuroglia',
+        item.prompt,
+        null,
+        'Match the prefix or role: micro- = immune cleaner, ependymal = ventricles/CSF, astro- = star/capillary blood-brain barrier, oligo- = CNS myelin, Schwann = PNS myelin.',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM1_NeuronDiagramAndPathway() {
+      const parts = [
+        { num: 1, name: 'Dendrites', fn: 'receive incoming impulses and carry them toward the cell body', wrongs: ['Axon', 'Myelin sheath', 'Node of Ranvier'] },
+        { num: 2, name: 'Soma / Cell body', fn: 'contains the nucleus and organelles to maintain the neuron', wrongs: ['Synapse', 'Dendrites', 'Myelin sheath'] },
+        { num: 3, name: 'Axon', fn: 'conducts electrical impulses away from the cell body toward target cells', wrongs: ['Dendrites', 'Soma / Cell body', 'Node of Ranvier'] },
+        { num: 4, name: 'Myelin sheath', fn: 'insulates the axon to prevent signal loss and dramatically speed up conduction', wrongs: ['Node of Ranvier', 'Axon terminals', 'Dendrites'] },
+        { num: 5, name: 'Node of Ranvier', fn: 'exposed gap between myelin segments allowing impulses to jump rapidly (saltatory conduction)', wrongs: ['Myelin sheath', 'Soma / Cell body', 'Synapse'] },
+        { num: 6, name: 'Synapse / Axon terminals', fn: 'junction where neurotransmitters are released to pass the signal to the next cell', wrongs: ['Dendrites', 'Node of Ranvier', 'Soma / Cell body'] }
+      ];
+      if (Math.random() < 0.2) {
+        return buildQuestionObj(
+          'm1', 'Impulse Direction',
+          'According to the neuron diagram below, in what exact order does a nerve impulse travel through a single neuron?',
+          svgNeuronDiagram(0),
+          'Follow the red arrow from the receiving branches on the left to the releasing ends on the right.',
+          'Dendrites → Cell body (Soma) → Axon → Axon terminals (Synapse)',
+          ['Axon → Cell body → Dendrites → Synapse', 'Cell body → Dendrites → Axon → Myelin', 'Dendrites → Axon → Cell body → Node of Ranvier'],
+          'Impulses always enter via <strong>dendrites</strong> (#1), integrate in the <strong>cell body/soma</strong> (#2), travel down the <strong>axon</strong> (#3), and cross the <strong>synapse</strong> (#6).'
+        );
+      }
+      const p = pickRandom(parts);
+      return buildQuestionObj(
+        'm1', 'Diagram 1: Neuron Anatomy',
+        `Identify structure #${p.num} highlighted in red on the multipolar neuron diagram below.`,
+        svgNeuronDiagram(p.num),
+        `Think about its role: this structure helps ${p.fn}.`,
+        p.name,
+        p.wrongs,
+        `Structure <strong>#${p.num}</strong> is the <strong>${p.name}</strong>, whose job is to ${p.fn}.`
+      );
+    }
+
+    // =========================================================================
+    // 4. PROCEDURAL GENERATORS: MODULE 2 (ACTION POTENTIALS, SYNAPSES & REFLEX)
+    // =========================================================================
+    function genM2_ActionPotentialAndPolarity() {
+      const bank = [
+        {
+          prompt: 'Which statement accurately describes a neuron at RESTING potential (around −70 mV)?',
+          correct: 'The inside of the neuron is negatively charged and the outside environment is positively charged.',
+          wrongs: [
+            'The inside of the neuron is positively charged and the outside is negatively charged.',
+            'Both inside and outside are completely neutral with zero electrical charge.',
+            'Na⁺ ions rush rapidly into the cell, reversing polarity.'
+          ],
+          exp: 'At <strong>resting potential (−70 mV)</strong>, the interior of the axon is <strong>negative</strong> relative to the <strong>positive</strong> extracellular fluid (kept polarized by the Na⁺/K⁺ pump).'
+        },
+        {
+          prompt: 'During the rising depolarization phase of an action potential, which ion rushes INTO the neuron to flip the inside charge to positive (+30 mV)?',
+          correct: 'Sodium ions (Na⁺) enter through voltage-gated channels',
+          wrongs: [
+            'Potassium ions (K⁺) exit through voltage-gated channels',
+            'Calcium ions (Ca²⁺) pump out of the cell body',
+            'Neurotransmitters diffuse into the nucleus'
+          ],
+          exp: 'Once threshold (−55 mV) is reached, voltage-gated <strong>Na⁺ channels open</strong>, flooding positive sodium ions inside (<strong>depolarization</strong>). K⁺ later exits to repolarize.'
+        },
+        {
+          prompt: 'Why is the −55 mV threshold critical to conducting an action potential down an axon?',
+          correct: 'It triggers an all-or-none response: sub-threshold stimuli fizzle out, while reaching threshold fires a full impulse down the entire axon.',
+          wrongs: [
+            'Stronger stimuli travel faster and higher in voltage than weak stimuli.',
+            'It allows an impulse to stop halfway down an axon if the signal weakens.',
+            'It reverses the direction of the impulse back toward the dendrites.'
+          ],
+          exp: 'Action potentials are <strong>all-or-none</strong>: if a stimulus fails to reach <strong>threshold (−55 mV)</strong>, nothing fires; once threshold is crossed, it travels full-strength all the way down.'
+        },
+        {
+          prompt: 'Which two structures work together to speed up action potential conduction along a myelinated axon via "leaping" (saltatory) conduction?',
+          correct: 'Myelin sheath and Nodes of Ranvier',
+          wrongs: ['Dendrites and synaptic vesicles', 'Astrocytes and choroid plexus', 'Cell body and pituitary stalk'],
+          exp: 'The insulating <strong>myelin sheath</strong> forces the electrical impulse to leap rapidly from one exposed <strong>Node of Ranvier</strong> to the next.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm2', 'Action Potential Physiology',
+        item.prompt,
+        svgSynapseOrAP('ap'),
+        'Use the voltage curve: Resting (−70 mV, negative inside) → Threshold (−55 mV) → Depolarization (Na⁺ in) → Repolarization (K⁺ out).',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM2_SynapseAndAddiction() {
+      const bank = [
+        {
+          prompt: 'When an action potential reaches the presynaptic terminal, _____ channels open, triggering synaptic vesicles to release _____ across the synaptic cleft.',
+          correct: 'Ca²⁺ ; neurotransmitters',
+          wrongs: ['Na⁺ ; myelin', 'K⁺ ; oligodendrocytes', 'Cl⁻ ; dendrites'],
+          exp: 'At a chemical synapse, depolarization opens <strong>voltage-gated Ca²⁺ channels</strong>, causing vesicles to release <strong>neurotransmitters</strong> onto the postsynaptic neuron.'
+        },
+        {
+          prompt: 'What is the natural biological function of the brain\'s dopamine reward pathway?',
+          correct: 'To reinforce survival behaviors (eating, drinking, reproduction) by producing pleasure and motivation',
+          wrongs: [
+            'To block all GABA receptors during sleep',
+            'To destroy unused myelin sheaths in the frontal lobe',
+            'To slow breathing and heart rate during exercise'
+          ],
+          exp: 'The <strong>reward pathway</strong> releases <strong>dopamine</strong> to motivate us to repeat essential survival behaviors.'
+        },
+        {
+          prompt: 'In the Science of Addiction activity, how do drugs like cocaine and methamphetamine overstimulate the reward synapse?',
+          correct: 'Cocaine blocks dopamine reuptake transporters, while meth reverses transporters to pump excess dopamine into the synapse.',
+          wrongs: [
+            'Both drugs destroy all dopamine receptors on the postsynaptic neuron.',
+            'Cocaine inhibits GABA while meth blocks serotonin release from the cerebellum.',
+            'Both prevent Ca²⁺ from entering the axon terminal.'
+          ],
+          exp: '<strong>Cocaine</strong> blocks dopamine reuptake transporters (trapping dopamine in the cleft), while <strong>meth</strong> enters and reverses transporters to flood the synapse.'
+        },
+        {
+          prompt: 'Why is an underdeveloped prefrontal cortex during adolescence BOTH an evolutionary advantage and a disadvantage?',
+          correct: 'Advantage: encourages risk-taking for independence ("leaving the nest"); Disadvantage: makes the brain more vulnerable to addiction and injury.',
+          wrongs: [
+            'Advantage: blocks all dopamine release; Disadvantage: prevents long-term memory formation.',
+            'Advantage: eliminates all stress hormones; Disadvantage: speeds up myelin degeneration.',
+            'Advantage: prevents sleep cycles; Disadvantage: blocks occipital lobe vision.'
+          ],
+          exp: 'Adolescent risk-taking promotes independence and exploration, but the still-maturing prefrontal cortex increases vulnerability to chemical addiction and reckless injury.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm2', 'Synapses & Neurotransmitters',
+        item.prompt,
+        svgSynapseOrAP('synapse'),
+        'Trace the synapse diagram: Action potential → Ca²⁺ enters → vesicles release neurotransmitters into cleft → bind postsynaptic receptors.',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM2_ReflexArcSequence() {
+      const bank = [
+        {
+          prompt: 'A reflex arc has 5 components in sequence: 1) Receptor → 2) Sensory neuron → 3) Integration → 4) _____ → 5) _____. Which terms complete the pathway?',
+          correct: 'Motor neuron ; Effector',
+          wrongs: ['Reflex ; Output', 'Interneuron ; Stimulus', 'Efferent gland ; Synapse'],
+          exp: 'The 5 components of a reflex arc in strict order are: <strong>1. Receptor → 2. Sensory neuron → 3. Integration (CNS) → 4. Motor neuron → 5. Effector</strong> (muscle or gland).'
+        },
+        {
+          prompt: 'Which component of a 5-part reflex arc is the actual muscle or gland that carries out the final physical response (like pulling your hand off a hot stove)?',
+          correct: 'Effector',
+          wrongs: ['Receptor', 'Integration center', 'Sensory (afferent) neuron'],
+          exp: 'The <strong>effector</strong> (e.g., biceps muscle or sweat gland) executes the response after receiving commands from the motor neuron.'
+        },
+        {
+          prompt: 'You see a pencil on your desk and reach out to pick it up. Which mapping correctly pairs the 5 reflex/pathway parts to this action?',
+          correct: 'Receptor (photoreceptor) → Sensory (optic nerve) → Integration (occipital/frontal lobes) → Motor (spinal nerve) → Effector (hand muscles)',
+          wrongs: [
+            'Receptor (hand muscle) → Sensory (spinal nerve) → Integration (cerebellum) → Motor (optic nerve) → Effector (retina)',
+            'Receptor (optic nerve) → Sensory (photoreceptor) → Integration (medulla) → Motor (dendrite) → Effector (stimulus)',
+            'Receptor (pain receptor) → Sensory (vagus nerve) → Integration (thalamus) → Motor (cochlea) → Effector (oculomotor nerve)'
+          ],
+          exp: 'Light hits <strong>photoreceptors</strong> (Receptor) → travels along the <strong>optic nerve</strong> (Sensory) → processed in the <strong>brain</strong> (Integration) → sent down <strong>motor nerves</strong> (Motor) → contracts <strong>hand muscles</strong> (Effector).'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm2', '5-Part Reflex Arc',
+        item.prompt,
+        null,
+        'Use the 5-step mnemonic: R-S-I-M-E (Receptor → Sensory neuron → Integration → Motor neuron → Effector).',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    // =========================================================================
+    // 5. PROCEDURAL GENERATORS: MODULE 3 (BRAIN, MENINGES, VENTRICLES & CSF)
+    // =========================================================================
+    function genM3_MeningesVentriclesCSF() {
+      const bank = [
+        {
+          prompt: 'What is the correct order of the three meninges starting superficial (against the skull) and moving deep (toward the brain)?',
+          correct: 'Dura mater → Arachnoid mater → Pia mater',
+          wrongs: ['Pia mater → Arachnoid mater → Dura mater', 'Arachnoid mater → Dura mater → Pia mater', 'Dura mater → Pia mater → Arachnoid mater'],
+          exp: 'Remember <strong>DAP</strong> from outside (skull) to inside (brain): tough <strong>Dura mater</strong> → web-like <strong>Arachnoid</strong> → delicate brain-hugging <strong>Pia mater</strong>.'
+        },
+        {
+          prompt: 'What are the exact names of the four fluid-filled ventricles inside the human brain?',
+          correct: 'Two lateral ventricles, the third ventricle, and the fourth ventricle',
+          wrongs: ['Cerebral cortex, midbrain, pons, and medulla', 'Frontal, parietal, occipital, and temporal ventricles', 'Choroid plexus, foramen of Monro, dura, and pia'],
+          exp: 'The 4 cavities producing and circulating CSF are the <strong>right and left lateral ventricles (2)</strong>, the <strong>third ventricle</strong>, and the <strong>fourth ventricle</strong>.'
+        },
+        {
+          prompt: 'Which sequence accurately describes the formation, circulation, and reabsorption of cerebrospinal fluid (CSF)?',
+          correct: 'Formed by choroid plexuses from blood → circulates through ventricles & subarachnoid space → reabsorbed by arachnoid granulations into venous blood',
+          wrongs: [
+            'Formed in arachnoid granulations → absorbed into the corpus callosum → excreted via cranial nerve X',
+            'Formed by microglia in the cortex → stored in the pituitary → drained through the nasolacrimal duct',
+            'Formed in the spinal cord → pumped into the sclera → absorbed by the pineal gland'
+          ],
+          exp: '<strong>Choroid plexuses</strong> filter plasma into CSF, which flows through the ventricles and subarachnoid space before returning to dural venous sinuses via <strong>arachnoid granulations</strong>.'
+        },
+        {
+          prompt: 'Why does blocked CSF drainage (hydrocephalus) cause an enlarged skull in an infant, whereas in an adult it causes severe brain tissue compression and damage?',
+          correct: 'An infant\'s skull sutures are not yet fused so the head expands outward; an adult\'s skull is fused, forcing excess CSF to compress soft brain tissue.',
+          wrongs: [
+            'Infants lack arachnoid granulations, whereas adults lack choroid plexuses.',
+            'Adult CSF is thick like vitreous humor, whereas infant CSF is watery.',
+            'An adult\'s pia mater stretches outward through the foramen magnum.'
+          ],
+          exp: 'Unfused cranial sutures let an infant\'s skull expand outward; in a rigid fused adult skull, rising CSF pressure pushes inward on soft brain tissue.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm3', 'Meninges, Ventricles & CSF',
+        item.prompt,
+        null,
+        'Superficial to deep = DAP (Dura, Arachnoid, Pia). CSF is made in choroid plexuses, flows through 4 ventricles, and drains at arachnoid granulations.',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM3_CerebrumDiencephalonBrainstem() {
+      const bank = [
+        {
+          prompt: 'Which statement is NOT true about the outer cerebral cortex?',
+          correct: 'It is made of myelinated axons (white matter).',
+          wrongs: ['It is made of gray matter.', 'It consists mainly of neuron cell bodies and dendrites.', 'It controls conscious thought, learning, and perception.'],
+          exp: 'The cerebral cortex is <strong>gray matter</strong> (unmyelinated cell bodies & dendrites). White matter (myelinated axons like the corpus callosum) lies deeper underneath!'
+        },
+        {
+          prompt: 'Which three structures together form the DIENCEPHALON at the core of the brain?',
+          correct: 'Thalamus, hypothalamus, and pineal gland',
+          wrongs: ['Thalamus, hypothalamus, and cerebellum', 'Midbrain, pons, and medulla oblongata', 'Frontal, parietal, and occipital lobes'],
+          exp: 'The <strong>diencephalon</strong> includes the <strong>thalamus</strong>, <strong>hypothalamus</strong>, and <strong>pineal gland</strong>. (The cerebellum is separate and posterior!)'
+        },
+        {
+          prompt: 'You practice a basketball jump shot until you can shoot smoothly without consciously thinking about every muscle. Which brain structure coordinates this muscle memory?',
+          correct: 'Cerebellum',
+          wrongs: ['Brain stem', 'Temporal lobe', 'Thalamus'],
+          exp: 'The <strong>cerebellum</strong> ("little brain") coordinates posture, balance, and smooth, graceful learned motor movements.'
+        },
+        {
+          prompt: 'Which region of the brain stem sits just above the spinal cord and regulates vital involuntary functions like breathing, heart rate, and blood pressure?',
+          correct: 'Medulla oblongata (Brain stem)',
+          wrongs: ['Cerebellum', 'Parietal lobe', 'Corpus callosum'],
+          exp: 'The <strong>brain stem</strong>—specifically the <strong>medulla oblongata</strong> (with the pons)—regulates vital autonomic rhythms like breathing, blood pressure, and heart rate.'
+        },
+        {
+          prompt: 'After a sports concussion, an athlete shows unequal pupil dilation and severe nausea. Which two cranial nerves explain these symptoms?',
+          correct: 'Oculomotor nerve (III) for pupil dilation; Vagus nerve (X) for nausea',
+          wrongs: [
+            'Optic nerve (II) for pupil dilation; Olfactory nerve (I) for nausea',
+            'Trochlear nerve (IV) for pupil dilation; Vestibulocochlear nerve (VIII) for nausea',
+            'Optic nerve (II) for pupil dilation; Facial nerve (VII) for nausea'
+          ],
+          exp: '<strong>Optic nerve (II)</strong> carries sensory vision, whereas <strong>Oculomotor nerve (III)</strong> controls eye/pupil muscles! <strong>Vagus nerve (X)</strong> innervates the stomach/gut, causing nausea.'
+        },
+        {
+          prompt: 'On the folded surface of the cerebrum, what is a raised ridge ("hill") called, and what deep groove separates the left and right hemispheres?',
+          correct: 'Gyrus (raised ridge) ; Longitudinal fissure',
+          wrongs: ['Sulcus (raised ridge) ; Transverse fissure', 'Fissure (raised ridge) ; Corpus callosum', 'Ventricle (raised ridge) ; Arachnoid space'],
+          exp: 'A <strong>gyrus</strong> is a raised fold/ridge, a <strong>sulcus</strong> is a shallow groove, and the <strong>longitudinal fissure</strong> divides left and right hemispheres (while the transverse fissure separates cerebrum from cerebellum).'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm3', 'Brain Regions & Concussions',
+        item.prompt,
+        null,
+        'Remember: Cortex = gray matter (cell bodies). Diencephalon = Thalamus + Hypothalamus + Pineal. Pupils = Oculomotor III; Nausea = Vagus X.',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM3_BrainDiagramLabel() {
+      const parts = [
+        { num: 1, name: 'Frontal lobe', fn: 'reasoning, decision-making, planning, voluntary motor control, and speech', wrongs: ['Parietal lobe', 'Occipital lobe', 'Temporal lobe'] },
+        { num: 2, name: 'Parietal lobe', fn: 'somatosensory processing, visual-spatial awareness, and body positioning', wrongs: ['Frontal lobe', 'Occipital lobe', 'Cerebellum'] },
+        { num: 3, name: 'Occipital lobe', fn: 'visual processing and visual memory of objects', wrongs: ['Parietal lobe', 'Cerebellum', 'Temporal lobe'] },
+        { num: 4, name: 'Corpus callosum', fn: 'thick white-matter nerve bundle connecting left and right cerebral hemispheres', wrongs: ['Thalamus', 'Medulla oblongata', 'Hypothalamus'] },
+        { num: 5, name: 'Thalamus', fn: 'relay station sorting sensory impulses from the PNS to the cerebral cortex', wrongs: ['Hypothalamus', 'Pituitary gland', 'Corpus callosum'] },
+        { num: 6, name: 'Hypothalamus', fn: 'autonomic control center regulating temperature, thirst, hunger, and the pituitary gland', wrongs: ['Thalamus', 'Pons', 'Pituitary gland'] },
+        { num: 7, name: 'Pituitary gland', fn: 'endocrine "master gland" suspended beneath the hypothalamus', wrongs: ['Hypothalamus', 'Pineal gland', 'Thalamus'] },
+        { num: 8, name: 'Pons', fn: '"bridge" passing signals between cerebrum and cerebellum and aiding breathing control', wrongs: ['Medulla oblongata', 'Thalamus', 'Spinal cord'] },
+        { num: 9, name: 'Medulla oblongata', fn: 'site of decussation controlling vital involuntary functions (heart rate, breathing, BP)', wrongs: ['Pons', 'Spinal cord', 'Hypothalamus'] },
+        { num: 10, name: 'Cerebellum', fn: 'posterior "little brain" coordinating posture, balance, and smooth muscle movement', wrongs: ['Occipital lobe', 'Medulla oblongata', 'Pons'] },
+        { num: 11, name: 'Spinal cord', fn: 'major nerve tract linking the brain to the peripheral nervous system', wrongs: ['Medulla oblongata', 'Pons', 'Corpus callosum'] }
+      ];
+      const p = pickRandom(parts);
+      return buildQuestionObj(
+        'm3', 'Diagram 2: Brain Anatomy',
+        `Identify brain structure #${p.num} highlighted in red on the sagittal brain diagram below.`,
+        svgBrainDiagram(p.num),
+        `Clue for #${p.num}: it is responsible for ${p.fn}.`,
+        p.name, p.wrongs,
+        `Structure <strong>#${p.num}</strong> is the <strong>${p.name}</strong> (${p.fn}).`
+      );
+    }
+
+    // =========================================================================
+    // 6. PROCEDURAL GENERATORS: MODULE 4 (RECEPTORS, EYE & VISION)
+    // =========================================================================
+    function genM4_ReceptorsAndCutaneous() {
+      const bank = [
+        {
+          prompt: 'Which sensory receptor type is INCORRECTLY matched with the stimulus it detects?',
+          correct: 'Mechanoreceptors — pain',
+          wrongs: ['Photoreceptors — light', 'Thermoreceptors — temperature variations', 'Chemoreceptors — dissolved chemicals'],
+          exp: '<strong>Pain</strong> is detected by <strong>nociceptors (pain receptors / free nerve endings)</strong>, whereas <strong>mechanoreceptors</strong> detect physical touch, pressure, stretch, or sound waves.'
+        },
+        {
+          prompt: 'Which encapsulated cutaneous touch receptor sits deep in the dermis to detect deep pressure and vibrations?',
+          correct: 'Pacinian corpuscles',
+          wrongs: ['Merkel\'s disks', 'Meissner\'s corpuscles', 'Hair follicle receptors'],
+          exp: '<strong>Pacinian corpuscles</strong> lie deep in the dermis to sense deep pressure and vibration; <strong>Meissner\'s corpuscles</strong> and Merkel\'s disks detect light touch in the upper skin (dense in fingertips).'
+        },
+        {
+          prompt: 'In the Sensory Lab two-point toothpick test, why were you able to distinguish two separate pokes much closer together on your fingertips than on your forearm or back?',
+          correct: 'Fingertips have a much higher concentration of Meissner\'s corpuscles (light-touch mechanoreceptors) per square centimeter.',
+          wrongs: [
+            'Fingertips contain thicker epidermis that amplifies vibration.',
+            'Forearm skin lacks myelinated axons.',
+            'Fingertips use photoreceptors and chemoreceptors for touch.'
+          ],
+          exp: 'Cutaneous touch receptors are unequally distributed: fingertips have a very high density of <strong>Meissner\'s corpuscles</strong>.'
+        },
+        {
+          prompt: 'During the Sensory Lab cold/warm water station, why did the sensation fade over time, and why is "cold" detected faster than "warmth"?',
+          correct: 'Accommodation stops constant nerve firing; cold receptors are myelinated so impulses travel faster than unmyelinated warm receptors.',
+          wrongs: [
+            'Thermoreceptors are destroyed by room-temperature water; warm receptors are myelinated.',
+            'Cold activates Pacinian corpuscles; warmth triggers nociceptors.',
+            'Cones detect cold while rods detect warmth.'
+          ],
+          exp: 'Constant temperature triggers sensory <strong>accommodation</strong> (adaptation), and <strong>cold thermoreceptors are myelinated</strong> (faster conduction) while there are also more cold than warm receptors.'
+        },
+        {
+          prompt: 'Why is the sense of touch classified as a "general sense" rather than a "special sense"?',
+          correct: 'Cutaneous touch receptors are spread throughout the skin across the entire body rather than clustered inside one specialized head organ.',
+          wrongs: [
+            'Touch does not use action potentials or sensory neurons.',
+            'Touch impulses bypass the CNS and never reach the parietal lobe.',
+            'Touch only uses chemoreceptors.'
+          ],
+          exp: '<strong>General senses</strong> (touch, temperature, pain, pressure) have receptors distributed body-wide; <strong>special senses</strong> (sight, hearing, balance, smell, taste) are concentrated in specialized organs.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm4', 'Sensory & Cutaneous Receptors',
+        item.prompt, null,
+        'Review the 5 receptor classes (Mechano-, Thermo-, Noci-, Chemo-, Photoreceptors) and remember Pacinian = deep pressure, Meissner = light touch.',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM4_ExternalAndInternalEye() {
+      const bank = [
+        {
+          prompt: 'In the lacrimal apparatus, tears are produced in the lacrimal gland, wash across the _____, and drain toward the _____ commissure into the nasolacrimal duct.',
+          correct: 'conjunctiva ; medial',
+          wrongs: ['cornea ; lateral', 'lens ; medial', 'sclera ; lateral'],
+          exp: 'Tears flow from the upper-outer lacrimal gland across the <strong>conjunctiva</strong> toward the <strong>medial commissure</strong> (inner corner of the eye), explaining why your nose runs when you cry.'
+        },
+        {
+          prompt: 'Which structure of the eye does NOT have the job of regulating or focusing light as it enters the eye?',
+          correct: 'Sclera',
+          wrongs: ['Iris', 'Pupil', 'Lens'],
+          exp: 'The tough white <strong>sclera</strong> shapes and protects the eyeball (and its clear anterior cornea refracts light), whereas the <strong>iris, pupil, and lens</strong> regulate and focus incoming light.'
+        },
+        {
+          prompt: 'What is the tiny pit on the retina containing ONLY cones that provides the sharpest, highest-resolution color vision?',
+          correct: 'Fovea centralis',
+          wrongs: ['Optic disc (blind spot)', 'Choroid', 'Vitreous humor'],
+          exp: 'The <strong>fovea centralis</strong> is packed exclusively with <strong>cones</strong> to produce your sharpest daytime visual acuity.'
+        },
+        {
+          prompt: 'Which combination of photoreceptor and pupil state allows you to see best in dim or low-light conditions?',
+          correct: 'Rods active ; pupil wide open',
+          wrongs: ['Cones active ; pupil wide open', 'Rods active ; pupil nearly closed', 'Cones active ; pupil nearly closed'],
+          exp: '<strong>Rods</strong> are highly sensitive to dim light (black & white), and the iris dilates the <strong>pupil wide open</strong> to admit maximum photons.'
+        },
+        {
+          prompt: 'During a cow eye dissection, you examine an eyeball that has collapsed completely flat. What most likely happened?',
+          correct: 'The thick, jelly-like vitreous humor flowed out of the posterior chamber.',
+          wrongs: [
+            'The aqueous humor evaporated from the lacrimal sac.',
+            'The suspensory ligaments detached from the iris.',
+            'The optic nerve pulled away from the sclera.'
+          ],
+          exp: 'The jelly-like <strong>vitreous humor</strong> fills the large posterior cavity and maintains internal pressure and the eyeball\'s spherical shape.'
+        },
+        {
+          prompt: 'How do convex/concave eyeglass lenses correct hyperopia (farsightedness) or myopia (nearsightedness)?',
+          correct: 'They refract (bend) incoming light waves before reaching the eye so images focus directly on the retina instead of behind or in front of it.',
+          wrongs: [
+            'They add extra rods and cones directly onto the blind spot.',
+            'They change the color of the iris to block UV light.',
+            'They stretch the optic nerve toward the occipital lobe.'
+          ],
+          exp: 'Like the eye\'s lens, corrective glasses <strong>refract light</strong> so focal rays converge sharply on the <strong>retina</strong>.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm4', 'Eye Physiology & Vision',
+        item.prompt, null,
+        'Think: Sclera = tough outer shell; Vitreous = jelly maintaining shape; Fovea = sharpest cones; Rods + wide pupil = dim light.',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM4_EyeDiagramLabel() {
+      const parts = [
+        { num: 1, name: 'Cornea', fn: 'transparent anterior window of the sclera that lets light in and begins refraction', wrongs: ['Sclera', 'Lens', 'Iris'] },
+        { num: 2, name: 'Aqueous humor', fn: 'watery fluid in front of the lens that nourishes the cornea', wrongs: ['Vitreous humor', 'Pupil', 'Cornea'] },
+        { num: 3, name: 'Iris', fn: 'colored smooth-muscle ring that regulates the diameter of the pupil', wrongs: ['Pupil', 'Lens', 'Ciliary muscles'] },
+        { num: 4, name: 'Lens', fn: 'biconvex disc adjusted by ciliary muscles to focus light rays onto the retina', wrongs: ['Cornea', 'Iris', 'Vitreous humor'] },
+        { num: 5, name: 'Vitreous humor', fn: 'thick jelly-like fluid behind the lens that maintains eyeball shape and refracts light', wrongs: ['Aqueous humor', 'Retina', 'Sclera'] },
+        { num: 6, name: 'Sclera', fn: 'tough outer fibrous white coat that protects and shapes the eye', wrongs: ['Choroid', 'Retina', 'Cornea'] },
+        { num: 7, name: 'Fovea centralis', fn: 'cone-only retinal pit producing sharpest visual acuity', wrongs: ['Optic nerve', 'Choroid', 'Lens'] },
+        { num: 8, name: 'Optic nerve', fn: 'cranial nerve II carrying visual impulses from retina to occipital lobe (creates blind spot at exit)', wrongs: ['Fovea centralis', 'Retina', 'Vitreous humor'] }
+      ];
+      const p = pickRandom(parts);
+      return buildQuestionObj(
+        'm4', 'Diagram 3: Eye Anatomy',
+        `Identify eye structure #${p.num} highlighted in red on the sagittal eye diagram below.`,
+        svgEyeDiagram(p.num),
+        `Clue for #${p.num}: ${p.fn}.`,
+        p.name, p.wrongs,
+        `Structure <strong>#${p.num}</strong> is the <strong>${p.name}</strong> (${p.fn}).`
+      );
+    }
+
+    // =========================================================================
+    // 7. PROCEDURAL GENERATORS: MODULE 5 (EAR, BALANCE & CHEMICAL SENSES)
+    // =========================================================================
+    function genM5_HearingAndOtosclerosis() {
+      const bank = [
+        {
+          prompt: 'Which sequence shows the correct path of sound vibrations from the outer ear to inner-ear transduction?',
+          correct: 'Auricle → auditory canal → tympanic membrane → ossicles → cochlea',
+          wrongs: [
+            'Auditory canal → tympanic membrane → cochlea → ossicles → auricle',
+            'Auricle → auditory canal → ossicles → tympanic membrane → cochlea',
+            'Tympanic membrane → auricle → semicircular canals → cochlea → ossicles'
+          ],
+          exp: 'Sound is funneled by the <strong>auricle</strong> down the <strong>auditory canal</strong> to vibrate the <strong>tympanic membrane</strong>, amplified by the <strong>ossicles (malleus, incus, stapes)</strong>, and sent to the <strong>cochlea</strong>.'
+        },
+        {
+          prompt: 'Within the cochlea, which structure houses the hair cells (stereocilia) that convert mechanical sound vibrations into electrical nerve impulses?',
+          correct: 'Organ of Corti',
+          wrongs: ['Semicircular canals', 'Maculae', 'Eustachian (auditory) tube'],
+          exp: 'The <strong>Organ of Corti</strong> inside the cochlea contains mechanoreceptor hair cells resting on the basilar membrane.'
+        },
+        {
+          prompt: 'A hearing aid amplifies sound waves hitting the tympanic membrane. Would a hearing aid restore normal hearing in a patient with OTOSCLEROSIS (fused ossicles)? Why or why not?',
+          correct: 'No—even if tympanic vibrations are stronger, fused ossicles cannot vibrate to pass energy into the cochlea.',
+          wrongs: [
+            'Yes—stronger sound waves bypass the ossicles by traveling down the Eustachian tube.',
+            'Yes—the amplifying microphone repairs damaged stereocilia inside the semicircular canals.',
+            'No—because otosclerosis blocks the auricle and pinna outside the head.'
+          ],
+          exp: 'If the <strong>ossicles</strong> (malleus, incus, stapes) are fused together, they cannot act as vibrating levers—so louder eardrum vibrations still cannot reach the oval window/cochlea.'
+        },
+        {
+          prompt: 'Why are older teachers often unable to hear the high-pitched "Mosquito Ringtone" frequencies that high school students hear easily?',
+          correct: 'Over time, high-frequency hair cells near the base of the cochlea become damaged or die and do not regenerate.',
+          wrongs: [
+            'The ossicles shrink and lose calcium with age.',
+            'The tympanic membrane stops vibrating above 50 Hz.',
+            'High-frequency waves cannot enter the auditory canal.'
+          ],
+          exp: 'Age and cumulative noise damage the sensitive <strong>hair cells in the cochlea</strong> responsible for detecting high-frequency pitches.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm5', 'Hearing & Clinical Otosclerosis',
+        item.prompt, null,
+        'Order = Outer (Auricle, Canal) → Eardrum (Tympanic membrane) → Middle (Ossicles) → Inner (Cochlea / Organ of Corti).',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM5_BalanceSmellAndTaste() {
+      const bank = [
+        {
+          prompt: 'Which sensory pair is INCORRECTLY matched with its special sense function?',
+          correct: 'Gustatory cell — touch',
+          wrongs: ['Organ of Corti — hearing', 'Maculae & otoliths — static balance', 'Olfactory receptor — smell'],
+          exp: '<strong>Gustatory cells</strong> are chemoreceptors inside taste buds responsible for <strong>taste</strong>, NOT touch!'
+        },
+        {
+          prompt: 'In static equilibrium (keeping the head upright), tiny calcium salt crystals called _____ shift over hair cells in the _____ when your head tilts.',
+          correct: 'otoliths ; maculae',
+          wrongs: ['ossicles ; cochlea', 'papillae ; gustatory cells', 'stereocilia ; tympanic membrane'],
+          exp: '<strong>Otoliths</strong> ("ear rocks") press on the gel-covered hair cells of the <strong>maculae</strong>, signaling head orientation via the vestibular nerve.'
+        },
+        {
+          prompt: 'Why do you still feel dizzy for several seconds right after you stop spinning around in a chair?',
+          correct: 'Endolymph fluid keeps sloshing inside the three semicircular canals, sending a "still moving" signal that conflicts with your eyes.',
+          wrongs: [
+            'Otoliths dissolve permanently in the middle ear cavity.',
+            'The cochlea keeps echoing sound waves against the oval window.',
+            'Your olfactory receptors undergo rapid accommodation.'
+          ],
+          exp: 'In the Sensory Lab balance station, inertia keeps <strong>endolymph</strong> moving inside the <strong>semicircular canals</strong>, creating conflicting brain signals between vision and the vestibular system.'
+        },
+        {
+          prompt: 'Which statement about taste buds and the tongue is NOT true?',
+          correct: 'Taste buds and papillae are the exact same structures.',
+          wrongs: [
+            'Taste buds contain chemoreceptors called gustatory cells.',
+            'Young children typically have more taste buds and higher flavor sensitivity than adults.',
+            'Molecules must dissolve in saliva before taste buds can detect them.'
+          ],
+          exp: '<strong>Papillae</strong> are the raised bumps on the tongue, whereas <strong>taste buds</strong> are microscopic receptor organs tucked inside (some, like filiform papillae, have no taste buds at all!).'
+        },
+        {
+          prompt: 'In the Sensory Lab jellybean test, why was it much harder to identify flavors while pinching your nose shut, and why did chewing help once unpinched?',
+          correct: 'Flavor depends heavily on smell; chewing releases more volatile odor molecules up into the nasal cavity to reach olfactory chemoreceptors.',
+          wrongs: [
+            'Pinching your nose blocks saliva production on the tongue.',
+            'Chewing activates mechanoreceptors in the ossicles.',
+            'Olfactory accommodation only happens when eyes are closed.'
+          ],
+          exp: 'Your brain combines signals from <strong>gustatory</strong> (taste) and <strong>olfactory</strong> (smell) chemoreceptors to perceive complex flavors.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm5', 'Equilibrium, Smell & Taste',
+        item.prompt, null,
+        'Static balance = maculae + otoliths; Dynamic balance = semicircular canals + endolymph; Smell/Taste = chemoreceptors (papillae ≠ taste buds).',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    function genM5_EarDiagramLabel() {
+      const parts = [
+        { num: 1, name: 'Auricle (Pinna)', fn: 'outer ear cartilage flap that funnels sound waves into the ear canal', wrongs: ['Ear canal', 'Tympanic membrane', 'Temporal bone'] },
+        { num: 2, name: 'Ear canal (External auditory canal)', fn: 'tube guiding sound waves inward toward the eardrum', wrongs: ['Auditory (Eustachian) tube', 'Auricle', 'Cochlea'] },
+        { num: 3, name: 'Tympanic membrane', fn: 'eardrum that vibrates when struck by sound waves', wrongs: ['Oval window', 'Ossicles', 'Auricle'] },
+        { num: 4, name: 'Ossicles (Malleus, Incus, Stapes)', fn: 'three tiny jointed middle-ear bones that amplify vibrations to the inner ear', wrongs: ['Semicircular canals', 'Otoliths', 'Tympanic membrane'] },
+        { num: 5, name: 'Semicircular canals', fn: 'three right-angle fluid loops detecting rotational/dynamic balance', wrongs: ['Cochlea', 'Ossicles', 'Auditory tube'] },
+        { num: 6, name: 'Cochlea', fn: 'snail-shaped inner ear organ housing the Organ of Corti for hearing', wrongs: ['Semicircular canals', 'Vestibular nerve', 'Middle ear cavity'] },
+        { num: 7, name: 'Auditory / Vestibular nerve', fn: 'cranial nerve VIII fibers transmitting hearing and balance impulses to the brain', wrongs: ['Optic nerve', 'Auditory tube', 'Cochlea'] },
+        { num: 8, name: 'Auditory (Eustachian) tube', fn: 'tube connecting middle ear to throat to equalize air pressure', wrongs: ['Ear canal', 'Semicircular canals', 'Auditory nerve'] }
+      ];
+      const p = pickRandom(parts);
+      return buildQuestionObj(
+        'm5', 'Diagram 4: Ear Anatomy',
+        `Identify ear structure #${p.num} highlighted in red on the ear diagram below.`,
+        svgEarDiagram(p.num),
+        `Clue for #${p.num}: ${p.fn}.`,
+        p.name, p.wrongs,
+        `Structure <strong>#${p.num}</strong> is the <strong>${p.name}</strong> (${p.fn}).`
+      );
+    }
+
+    // =========================================================================
+    // 8. PROCEDURAL GENERATORS: MODULE 6 (PREFIX/SUFFIX MEDICAL DECODING)
+    // =========================================================================
+    const PREFIX_LIST = [
+      { term: 'astro-', def: 'star', ex: 'Astrocyte (star-shaped neuroglia supporting capillaries)' },
+      { term: 'audi- / oto-', def: 'hearing / ear', ex: 'Auditory nerve, otoliths, otosclerosis, otitis' },
+      { term: 'auto-', def: 'self', ex: 'Autonomic nervous system (self-regulating involuntary control)' },
+      { term: '-ellum', def: 'smaller', ex: 'Cerebellum ("little/smaller brain" below the cerebrum)' },
+      { term: 'cereb- / enceph-', def: 'brain', ex: 'Cerebrum, cerebrospinal fluid, encephalitis' },
+      { term: 'dendr-', def: 'treelike', ex: 'Dendrites (treelike receiving branches), dendrologist' },
+      { term: 'gli-', def: 'glue', ex: 'Neuroglia ("nerve glue" supporting neurons)' },
+      { term: 'inter-', def: 'between', ex: 'Interneuron (connects sensory and motor neurons inside CNS)' },
+      { term: 'mening-', def: 'membrane', ex: 'Meninges (3 protective membranes), meningitis' },
+      { term: 'neuro-', def: 'nerve', ex: 'Neuron, neurotransmitter, neurologist' },
+      { term: 'oligo-', def: 'few', ex: 'Oligodendrocyte (glial cell with few branching processes)' },
+      { term: 'opt-', def: 'vision', ex: 'Optic nerve, optometry, optic chiasm' },
+      { term: 'photo-', def: 'light', ex: 'Photoreceptors (rods & cones), photophobia' },
+      { term: 'polar-', def: 'end / opposite pole', ex: 'Multipolar/bipolar neuron, depolarization' }
+    ];
+
+    function genM6_PrefixDefinitions() {
+      const target = pickRandom(PREFIX_LIST);
+      const others = shuffleArray(PREFIX_LIST.filter(x => x.term !== target.term)).slice(0, 3).map(x => x.def);
+      return buildQuestionObj(
+        'm6', 'Prefix & Root Definitions',
+        `What is the anatomical meaning of the Unit 6 prefix, root, or suffix "${target.term}"?`,
+        `<div class="px-5 py-3 rounded-xl bg-white border border-slate-200 mono font-extrabold text-2xl text-purple-700">${target.term}</div>`,
+        `Think of a familiar Unit 6 word containing this root: ${target.ex}.`,
+        target.def, others,
+        `The root <strong>${target.term}</strong> means <strong>"${target.def}"</strong> — as seen in <em>${target.ex}</em>.`
+      );
+    }
+
+    function genM6_UnfamiliarWordDecoding() {
+      const bank = [
+        {
+          prompt: 'Based on your prefixes and roots, which occupation belongs in the field of BOTANY (the study of trees and plants)?',
+          correct: 'Dendrologist',
+          wrongs: ['Neurologist', 'Astrologist', 'Audiologist'],
+          exp: 'Since <strong>dendr-</strong> means <strong>treelike / tree</strong>, a <strong>dendrologist</strong> studies trees!'
+        },
+        {
+          prompt: 'The medical condition "meningoencephalopathy" refers to a disease affecting which two structures of the nervous system?',
+          correct: 'The protective membranes (meninges) and the brain',
+          wrongs: ['The myelin sheath and the spinal cord', 'The optic nerve and the retina', 'The ossicles and the cochlea'],
+          exp: 'Break the word into roots: <strong>mening-</strong> = membrane (meninges) + <strong>enceph-</strong> = brain (+ -pathy = disease).'
+        },
+        {
+          prompt: 'Using your root words, what does the clinical symptom "photophobia" literally describe?',
+          correct: 'An abnormal sensitivity or aversion to light',
+          wrongs: ['Loss of peripheral vision', 'Swelling of the optic nerve', 'Ringing in the inner ear'],
+          exp: '<strong>Photo-</strong> means <strong>light</strong> and <em>-phobia</em> means fear/sensitivity—often seen during concussions or migraines.'
+        },
+        {
+          prompt: 'A tumor called an "oligodendroglioma" originates from which type of cell?',
+          correct: 'A glial ("glue") cell with few treelike branches',
+          wrongs: ['A star-shaped muscle cell', 'A photoreceptor inside the fovea', 'A sensory hair cell in the maculae'],
+          exp: 'Combine the roots: <strong>oligo-</strong> (few) + <strong>dendr-</strong> (treelike) + <strong>gli-</strong> (glue/glial cell)!'
+        },
+        {
+          prompt: 'If "otosclerosis" involves abnormal bone hardening in the ear, and "otolith" means ear crystal, what does the root "oto-" mean?',
+          correct: 'Hearing / ear',
+          wrongs: ['Bone', 'Light', 'Balance membrane'],
+          exp: 'Both <strong>audi-</strong> and <strong>oto-</strong> mean <strong>hearing / ear</strong>.'
+        },
+        {
+          prompt: 'Using "-ellum" and "inter-", what do "cerebellum" and "interneuron" literally describe?',
+          correct: 'Smaller brain (-ellum) and a neuron positioned between (inter-) other neurons',
+          wrongs: [
+            'Inflamed brain and a neuron without myelin',
+            'Self-regulating brain and a star-shaped neuron',
+            'Outer membrane and a fast-conducting axon'
+          ],
+          exp: '<strong>Cereb- + -ellum</strong> = smaller brain; <strong>inter- + neuron</strong> = neuron connecting between sensory and motor pathways.'
+        }
+      ];
+      const item = pickRandom(bank);
+      return buildQuestionObj(
+        'm6', 'Decoding Unfamiliar Medical Terms',
+        item.prompt, null,
+        'Split the word into pieces using your 14 Unit 6 roots (dendr-, mening-, enceph-, photo-, oligo-, gli-, oto-, -ellum, inter-).',
+        item.correct, item.wrongs, item.exp
+      );
+    }
+
+    // =========================================================================
+    // 9. GENERATOR REGISTRY & ANTI-REPEAT ENGINE
+    // =========================================================================
+    const MODULE_GENERATORS = {
+      m1: [genM1_DivisionsAndScenarios, genM1_NeurogliaAndCells, genM1_NeuronDiagramAndPathway],
+      m2: [genM2_ActionPotentialAndPolarity, genM2_SynapseAndAddiction, genM2_ReflexArcSequence],
+      m3: [genM3_MeningesVentriclesCSF, genM3_CerebrumDiencephalonBrainstem, genM3_BrainDiagramLabel],
+      m4: [genM4_ReceptorsAndCutaneous, genM4_ExternalAndInternalEye, genM4_EyeDiagramLabel],
+      m5: [genM5_HearingAndOtosclerosis, genM5_BalanceSmellAndTaste, genM5_EarDiagramLabel],
+      m6: [genM6_PrefixDefinitions, genM6_UnfamiliarWordDecoding]
+    };
+
+    const recentPrompts = [];
+    function recordRecentPrompt(promptText) {
+      recentPrompts.push(promptText);
+      if (recentPrompts.length > 18) recentPrompts.shift();
+    }
+
+    function generateQuestionForModule(modId) {
+      let targetMod = modId;
+      if (modId === 'all') {
+        targetMod = pickRandom(['m1', 'm2', 'm3', 'm4', 'm5', 'm6']);
+      }
+      const fnList = MODULE_GENERATORS[targetMod] || MODULE_GENERATORS.m1;
+      let candidate = null;
+      for (let attempt = 0; attempt < 15; attempt++) {
+        const fn = pickRandom(fnList);
+        appState.lastGeneratorFn = fn;
+        candidate = fn();
+        if (!recentPrompts.includes(candidate.prompt)) {
+          break;
+        }
+      }
+      recordRecentPrompt(candidate.prompt);
+      return candidate;
+    }
+
+    // =========================================================================
+    // 10. UI CONTROLLERS: PRACTICE MODE
+    // =========================================================================
+    function selectModule(modId) {
+      appState.selectedModule = modId;
+      renderSidebarModules();
+      generateNextPracticeQuestion();
+    }
+
+    function generateNextPracticeQuestion() {
+      appState.currentQuestion = generateQuestionForModule(appState.selectedModule);
+      renderPracticeQuestion();
+    }
+
+    function generateSameTypeQuestion() {
+      if (appState.lastGeneratorFn) {
+        let candidate = null;
+        for (let attempt = 0; attempt < 12; attempt++) {
+          candidate = appState.lastGeneratorFn();
+          if (!recentPrompts.includes(candidate.prompt)) break;
+        }
+        recordRecentPrompt(candidate.prompt);
+        appState.currentQuestion = candidate;
+        renderPracticeQuestion();
+      } else {
+        generateNextPracticeQuestion();
+      }
+    }
+
+    function renderSidebarModules() {
+      const listEl = document.getElementById('moduleSelectorList');
+      listEl.innerHTML = MODULES.map(m => {
+        const active = appState.selectedModule === m.id;
+        return `
+          <button onclick="selectModule('${m.id}')" class="w-full text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+            active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
+          }">
+            <div>
+              <div class="text-xs font-bold">${m.title}</div>
+              <div class="text-[11px] ${active ? 'text-indigo-100' : 'text-slate-500'}">${m.desc}</div>
+            </div>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${active ? 'bg-indigo-800 text-indigo-100' : 'bg-slate-200 text-slate-700'}">${m.code}</span>
+          </button>
+        `;
+      }).join('');
+
+      const barsEl = document.getElementById('sidebarMasteryBars');
+      barsEl.innerHTML = ['m1','m2','m3','m4','m5','m6'].map(id => {
+        const st = appState.moduleStats[id] || { solved: 0, correct: 0 };
+        const pct = st.solved > 0 ? Math.round((st.correct / st.solved) * 100) : 0;
+        const isMastered = st.correct >= MASTERY_GOAL_PER_MODULE;
+        const barColor = isMastered ? 'bg-emerald-500' : st.correct > 0 ? 'bg-indigo-500' : 'bg-slate-300';
+        const progWidth = Math.min(100, Math.round((st.correct / MASTERY_GOAL_PER_MODULE) * 100));
+        const modObj = MODULES.find(x => x.id === id);
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-slate-700 truncate max-w-[165px]">${modObj.title}</span>
+              <span class="mono font-bold ${isMastered ? 'text-emerald-700' : 'text-slate-600'}">
+                ${isMastered ? '✓ Mastered' : `${st.correct}/${MASTERY_GOAL_PER_MODULE}`} (${st.correct}/${st.solved}${st.solved > 0 ? `, ${pct}%` : ''})
+              </span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden border border-slate-200">
+              <div class="${barColor} h-full transition-all duration-300" style="width: ${st.solved > 0 ? Math.max(progWidth, 8) : 0}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPracticeQuestion() {
+      const q = appState.currentQuestion;
+      if (!q) return;
+      const modObj = MODULES.find(m => m.id === q.moduleId) || MODULES[0];
+
+      document.getElementById('qModuleBadge').textContent = modObj.title;
+      document.getElementById('qSubtopicBadge').textContent = q.subtopic;
+      document.getElementById('qVariantSeed').textContent = '#' + q.id;
+      document.getElementById('qPromptText').textContent = q.prompt;
+
+      const visEl = document.getElementById('qVisualContainer');
+      if (q.visualHTML) {
+        visEl.innerHTML = q.visualHTML;
+        visEl.classList.remove('hidden');
+      } else {
+        visEl.innerHTML = '';
+        visEl.classList.add('hidden');
+      }
+
+      document.getElementById('hintBox').textContent = q.hint;
+      document.getElementById('hintBox').classList.add('hidden');
+      document.getElementById('qFeedbackBox').classList.add('hidden');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      document.getElementById('qOptionsList').innerHTML = q.options.map((opt, idx) => `
+        <button id="practiceOpt_${idx}" onclick="submitPracticeAnswer(${idx})" class="option-btn w-full text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+          <span class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed">${opt.text}</span>
+        </button>
+      `).join('');
+    }
+
+    function togglePracticeHint() {
+      document.getElementById('hintBox').classList.toggle('hidden');
+    }
+
+    function submitPracticeAnswer(chosenIdx) {
+      const q = appState.currentQuestion;
+      if (!q || q.answered) return;
+      q.answered = true;
+
+      const isRight = q.options[chosenIdx].isCorrect;
+      q.wasCorrect = isRight;
+
+      appState.totalSolved++;
+      if (!appState.moduleStats[q.moduleId]) appState.moduleStats[q.moduleId] = { solved: 0, correct: 0 };
+      appState.moduleStats[q.moduleId].solved++;
+
+      if (isRight) {
+        appState.totalCorrect++;
+        appState.moduleStats[q.moduleId].correct++;
+        appState.streak++;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+      } else {
+        appState.streak = 0;
+      }
+
+      saveState();
+      updateHeaderStats();
+      renderSidebarModules();
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, idx) => {
+        const btn = document.getElementById('practiceOpt_' + idx);
+        btn.disabled = true;
+        if (opt.isCorrect) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3';
+        } else if (idx === chosenIdx && !opt.isCorrect) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3';
+        } else {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50 opacity-60 flex items-start gap-3';
+        }
+      });
+
+      const fb = document.getElementById('qFeedbackBox');
+      fb.classList.remove('hidden');
+      if (isRight) {
+        fb.className = 'rounded-xl border-2 border-emerald-500 bg-emerald-50/90 p-4 space-y-2';
+        fb.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-emerald-900">✓ Correct! Great job!</span>
+            <span class="text-xs font-bold text-emerald-700">Streak: 🔥 ${appState.streak}</span>
+          </div>
+          <div class="text-xs sm:text-sm text-emerald-950 leading-relaxed">${q.explanation}</div>
+        `;
+      } else {
+        const rightIdx = q.options.findIndex(o => o.isCorrect);
+        fb.className = 'rounded-xl border-2 border-rose-500 bg-rose-50/90 p-4 space-y-2';
+        fb.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-rose-900">✕ Not quite — Correct Answer: (${letters[rightIdx]})</span>
+            <button onclick="generateSameTypeQuestion()" class="px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-600 text-white text-xs font-bold">🔁 Try Similar Question</button>
+          </div>
+          <div class="text-xs sm:text-sm text-rose-950 leading-relaxed">${q.explanation}</div>
+        `;
+      }
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('statSolved').textContent = appState.totalSolved;
+      const acc = appState.totalSolved > 0 ? Math.round((appState.totalCorrect / appState.totalSolved) * 100) : 0;
+      document.getElementById('statAccuracy').textContent = acc + '%';
+      document.getElementById('statStreak').textContent = '🔥 ' + appState.streak;
+
+      const masteredCount = getMasteredModulesCount();
+      const modBadge = document.getElementById('statModulesMastered');
+      modBadge.textContent = `${masteredCount} / 6`;
+      modBadge.className = masteredCount === 6
+        ? 'mono font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700'
+        : 'mono font-bold text-indigo-300 px-2 py-0.5 rounded bg-slate-700';
+
+      const frqCount = getFrqMasteredCount();
+      const frqEl = document.getElementById('statFrq');
+      frqEl.textContent = `${frqCount} / ${TOTAL_FRQS}`;
+      frqEl.className = frqCount >= 5
+        ? 'mono font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700'
+        : 'mono font-bold text-sky-300 px-2 py-0.5 rounded bg-slate-700';
+
+      const examBadge = document.getElementById('statMockExam');
+      if (appState.bestMockScore !== null) {
+        const examPct = Math.round((appState.bestMockScore / EXAM_SIZE) * 100);
+        examBadge.textContent = `${appState.bestMockScore}/${EXAM_SIZE} (${examPct}%)`;
+        examBadge.className = appState.bestMockScore >= 16
+          ? 'mono font-bold text-emerald-300 px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700'
+          : 'mono font-bold text-amber-300 px-2 py-0.5 rounded bg-slate-700';
+      } else {
+        examBadge.textContent = 'Not Taken';
+        examBadge.className = 'mono font-bold text-amber-300 px-2 py-0.5 rounded bg-slate-700';
+      }
+    }
+
+    // =========================================================================
+    // 11. UI CONTROLLERS: 20-QUESTION REPEATABLE MOCK EXAM
+    // =========================================================================
+    function startNewMockExam() {
+      // Proportional 20-question exam mirroring the real Unit 6 test:
+      // M1(3), M2(3), M3(5), M4(4), M5(3), M6(2) = 20 questions
+      const blueprint = [
+        genM1_DivisionsAndScenarios, genM1_NeurogliaAndCells, genM1_NeuronDiagramAndPathway,
+        genM2_ActionPotentialAndPolarity, genM2_SynapseAndAddiction, genM2_ReflexArcSequence,
+        genM3_MeningesVentriclesCSF, genM3_CerebrumDiencephalonBrainstem, genM3_CerebrumDiencephalonBrainstem, genM3_BrainDiagramLabel, genM3_BrainDiagramLabel,
+        genM4_ReceptorsAndCutaneous, genM4_ExternalAndInternalEye, genM4_ExternalAndInternalEye, genM4_EyeDiagramLabel,
+        genM5_HearingAndOtosclerosis, genM5_BalanceSmellAndTaste, genM5_EarDiagramLabel,
+        genM6_PrefixDefinitions, genM6_UnfamiliarWordDecoding
+      ];
+      appState.examQuestions = blueprint.map(fn => fn());
+      appState.examAnswers = {};
+      appState.examSubmitted = false;
+      appState.examSeconds = 0;
+
+      if (appState.examTimerId) clearInterval(appState.examTimerId);
+      appState.examTimerId = setInterval(() => {
+        if (!appState.examSubmitted && appState.activeMode === 'exam') {
+          appState.examSeconds++;
+          const m = String(Math.floor(appState.examSeconds / 60)).padStart(2, '0');
+          const s = String(appState.examSeconds % 60).padStart(2, '0');
+          document.getElementById('examTimerDisplay').textContent = `${m}:${s}`;
+        }
+      }, 1000);
+
+      document.getElementById('examResultsPanel').classList.add('hidden');
+      document.getElementById('submitExamBtn').classList.remove('hidden');
+      renderMockExamQuestions();
+      updateExamProgressNotice();
+    }
+
+    function renderMockExamQuestions() {
+      const container = document.getElementById('examQuestionsContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = appState.examQuestions.map((q, qIdx) => {
+        const modObj = MODULES.find(m => m.id === q.moduleId) || MODULES[0];
+        return `
+          <div id="examQBlock_${qIdx}" class="py-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-extrabold text-xs">Question ${qIdx + 1} of ${EXAM_SIZE}</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 font-bold text-xs">${modObj.title}</span>
+                <span class="text-xs text-slate-500">${q.subtopic}</span>
+              </div>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-slate-900">${q.prompt}</div>
+            ${q.visualHTML ? `<div class="bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col items-center justify-center overflow-x-auto">${q.visualHTML}</div>` : ''}
+            <div class="grid grid-cols-1 gap-2">
+              ${q.options.map((opt, oIdx) => `
+                <button id="examOpt_${qIdx}_${oIdx}" onclick="selectExamOption(${qIdx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 flex items-start gap-3 transition">
+                  <span class="w-6 h-6 rounded bg-slate-100 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[oIdx]}</span>
+                  <span class="text-xs sm:text-sm text-slate-800">${opt.text}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="examExp_${qIdx}" class="hidden rounded-xl border p-3.5 text-xs sm:text-sm"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectExamOption(qIdx, oIdx) {
+      if (appState.examSubmitted) return;
+      appState.examAnswers[qIdx] = oIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`examOpt_${qIdx}_${i}`);
+        btn.className = i === oIdx
+          ? 'w-full text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/80 flex items-start gap-3 transition'
+          : 'w-full text-left p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 flex items-start gap-3 transition';
+      }
+      updateExamProgressNotice();
+    }
+
+    function updateExamProgressNotice() {
+      const count = Object.keys(appState.examAnswers).length;
+      document.getElementById('examProgressNotice').textContent = `${count} of ${EXAM_SIZE} questions answered`;
+    }
+
+    function gradeMockExam() {
+      const answeredCount = Object.keys(appState.examAnswers).length;
+      if (answeredCount < EXAM_SIZE) {
+        if (!confirm(`You have answered ${answeredCount} of ${EXAM_SIZE} questions. Grade your mock exam now anyway?`)) return;
+      }
+      appState.examSubmitted = true;
+      let correctCount = 0;
+      const missedTopics = [];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      appState.examQuestions.forEach((q, qIdx) => {
+        const chosenIdx = appState.examAnswers[qIdx];
+        const isRight = chosenIdx !== undefined && q.options[chosenIdx].isCorrect;
+        if (isRight) {
+          correctCount++;
+        } else {
+          missedTopics.push(q.subtopic);
+        }
+
+        appState.totalSolved++;
+        appState.moduleStats[q.moduleId].solved++;
+        if (isRight) {
+          appState.totalCorrect++;
+          appState.moduleStats[q.moduleId].correct++;
+        }
+
+        q.options.forEach((opt, oIdx) => {
+          const btn = document.getElementById(`examOpt_${qIdx}_${oIdx}`);
+          btn.disabled = true;
+          if (opt.isCorrect) {
+            btn.className = 'w-full text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3';
+          } else if (oIdx === chosenIdx && !opt.isCorrect) {
+            btn.className = 'w-full text-left p-3 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3';
+          } else {
+            btn.className = 'w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-60 flex items-start gap-3';
+          }
+        });
+
+        const rightIdx = q.options.findIndex(o => o.isCorrect);
+        const expEl = document.getElementById(`examExp_${qIdx}`);
+        expEl.classList.remove('hidden');
+        expEl.className = isRight
+          ? 'rounded-xl border border-emerald-400 bg-emerald-50 p-3.5 text-xs sm:text-sm text-emerald-950'
+          : 'rounded-xl border border-rose-400 bg-rose-50 p-3.5 text-xs sm:text-sm text-rose-950';
+        expEl.innerHTML = `<strong>${isRight ? '✓ Correct!' : `✕ Incorrect — Correct Answer: (${letters[rightIdx]})`}</strong> ${q.explanation}`;
+      });
+
+      appState.mockExamsCompleted = (appState.mockExamsCompleted || 0) + 1;
+      appState.lastMockScore = correctCount;
+      appState.lastMockTimeSeconds = appState.examSeconds;
+      appState.lastMockMissedTopics = [...new Set(missedTopics)];
+      if (appState.bestMockScore === null || correctCount > appState.bestMockScore) {
+        appState.bestMockScore = correctCount;
+      }
+
+      saveState();
+      updateHeaderStats();
+      renderSidebarModules();
+
+      const pct = Math.round((correctCount / EXAM_SIZE) * 100);
+      const readinessMsg = pct >= 80
+        ? '🌟 Exam Ready (80%+ Target Met)! Review your FRQ prompts or submit your Readiness Ticket.'
+        : pct >= 70
+        ? '👍 Almost There! Review missed topics below and try another fresh 20-Q Mock Exam to hit 16/20 (80%+).'
+        : '📚 Keep Practicing! Drill missed topics in Practice mode and review the Visual Study Guide.';
+
+      const resPanel = document.getElementById('examResultsPanel');
+      resPanel.classList.remove('hidden');
+      resPanel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-700">Mock Exam Graded • Attempt #${appState.mockExamsCompleted}</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Score: ${correctCount} / ${EXAM_SIZE} (${pct}%) <span class="text-sm font-bold text-indigo-700 ml-2">Best: ${appState.bestMockScore}/${EXAM_SIZE}</span></div>
+            <p class="text-xs sm:text-sm font-medium text-slate-700 mt-1">${readinessMsg}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openMasteryTicketModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow flex items-center gap-1.5">
+              <span>🚀 Submit Readiness Ticket</span>
+            </button>
+            <button onclick="startNewMockExam()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow">↻ New 20-Q Mock Exam</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('submitExamBtn').classList.add('hidden');
+      resPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 12. UI CONTROLLERS: FREE-RESPONSE (FRQ) COACH (ALL 9 UNIT TEST FRQs)
+    // =========================================================================
+    const FRQ_PROMPTS = [
+      {
+        id: 1,
+        tag: 'Reflex Arc (5 Parts)',
+        prompt: 'Give a specific example of a sensory input that causes a motor response, and describe all 5 parts of the reflex arc involved.',
+        checklist: ['Receptor (detects stimulus)', 'Sensory / afferent neuron', 'Integration center (brain or spinal cord)', 'Motor / efferent neuron', 'Effector (specific muscle or gland)'],
+        model: 'Example: You see a pencil on your desk and pick it up. 1) <strong>Receptor:</strong> Photoreceptors in your retina detect light from the pencil. 2) <strong>Sensory neuron:</strong> The optic nerve sends the signal to the CNS. 3) <strong>Integration:</strong> The occipital and frontal lobes process the image and decide to grab it. 4) <strong>Motor neuron:</strong> Spinal motor nerves send the impulse to the arm. 5) <strong>Effector:</strong> Hand and finger muscles contract to pick up the pencil.'
+      },
+      {
+        id: 2,
+        tag: 'Synapse Sketch & Impulse Flow',
+        prompt: 'Sketch a chemical synapse on paper. Label the presynaptic terminal, postsynaptic terminal, synaptic cleft, and neurotransmitters, and draw an arrow showing which direction the action potential moves.',
+        hasSynapseSvg: true,
+        checklist: ['Presynaptic axon terminal labeled', 'Postsynaptic dendrite/terminal labeled', 'Synaptic cleft (gap) labeled', 'Neurotransmitters drawn inside cleft', 'Arrow pointing presynaptic → postsynaptic'],
+        model: 'An action potential travels down the <strong>presynaptic terminal</strong> (arrow pointing toward the cleft), opening Ca²⁺ channels so vesicles release <strong>neurotransmitters</strong> across the <strong>synaptic cleft</strong> to bind receptors on the <strong>postsynaptic terminal</strong>.'
+      },
+      {
+        id: 3,
+        tag: '4 Cerebral Lobes',
+        prompt: 'Write a key function of each of the 4 lobes of the cerebrum (Frontal, Parietal, Occipital, and Temporal).',
+        checklist: ['Frontal: voluntary movement, decision-making, planning, speech', 'Parietal: touch sensations, visual-spatial processing, body position', 'Occipital: visual processing & visual memory of objects', 'Temporal: hearing, smell, memory & language comprehension'],
+        model: '<strong>Frontal lobe:</strong> Controls voluntary movements, reasoning, planning, consequence prediction, and speech. <strong>Parietal lobe:</strong> Processes touch sensations, body position, and visual-spatial awareness. <strong>Occipital lobe:</strong> Handles visual processing and visual memory of objects. <strong>Temporal lobe:</strong> Processes sound, smell, word comprehension, and emotional memories.'
+      },
+      {
+        id: 4,
+        tag: 'General vs. Special Senses',
+        prompt: 'Why is touch NOT considered to be a "special sense"?',
+        checklist: ['Touch receptors are spread throughout the skin body-wide', 'Special senses have receptors concentrated in a single organ or small area'],
+        model: 'Touch is a <strong>general sense</strong> because cutaneous touch, temperature, pressure, and pain receptors are distributed all over the body in the skin, whereas <strong>special senses</strong> (vision, hearing, balance, smell, taste) have receptors concentrated inside specialized organs in the head.'
+      },
+      {
+        id: 5,
+        tag: 'Visual Blind Spot',
+        prompt: 'People often say they have a "blind spot" while driving. How is this like the blind spot in your eye, and why don\'t you notice your retinal blind spot?',
+        checklist: ['Optic nerve exit lacks photoreceptors', 'Both driving and eye blind spots are unperceived gaps', 'Both eyes cover different areas + brain fills in the missing image'],
+        model: 'Just like a driver cannot see a car in a mirror\'s blind spot, the spot on your retina where the <strong>optic nerve exits has no photoreceptors</strong>, creating a gap in vision. You don\'t notice it because your <strong>two eyes overlap</strong> (each blind spot affects a different spot) and your <strong>brain fills in</strong> the missing background.'
+      },
+      {
+        id: 6,
+        tag: 'Eyeglasses vs. Eye Lens Refraction',
+        prompt: 'Explain how eyeglasses and the lens inside your eye function in a similar way to help you see clearly.',
+        checklist: ['Both refract (bend) incoming light waves', 'Goal is focusing light precisely onto the retina', 'Fixes eyeballs that are too long (myopia) or too short (hyperopia)'],
+        model: 'Both eyeglasses and the eye\'s internal lens <strong>refract (bend) light waves</strong> so they converge sharply onto the <strong>retina</strong>. If an eyeball is too long (myopia) or too short (hyperopia), eyeglass lenses adjust the refraction angle so the focal point lands cleanly on the retina for a crisp image.'
+      },
+      {
+        id: 7,
+        tag: 'Action Potential Threshold',
+        prompt: 'Explain why crossing the voltage threshold (−55 mV) is important in conducting an action potential.',
+        checklist: ['Sub-threshold impulses fail to trigger an action potential', 'Crossing threshold fires an all-or-none impulse', 'Impulse travels full-strength all the way down the axon (never stops partway)'],
+        model: 'If a stimulus is too weak to cross the <strong>voltage threshold (−55 mV)</strong>, no action potential is generated. As soon as threshold is crossed, the neuron fires an <strong>all-or-none</strong> impulse that travels full-strength down the entire length of the axon—never partway.'
+      },
+      {
+        id: 8,
+        tag: 'Cerebrospinal Fluid (CSF) Cycle',
+        prompt: 'Describe the formation, movement, and reabsorption of cerebrospinal fluid (CSF), including the key structures involved.',
+        checklist: ['Formed by choroid plexuses from blood', 'Circulates through 4 ventricles (lateral, 3rd, 4th) & subarachnoid space', 'Reabsorbed by arachnoid granulations into dural venous blood'],
+        model: '<strong>CSF</strong> is extracted from blood by the <strong>choroid plexuses</strong>, circulates through the <strong>ventricles</strong> (two lateral, third, fourth) and <strong>subarachnoid space</strong> to cushion and nourish the brain, and is reabsorbed through <strong>arachnoid granulations</strong> into the dural venous blood supply.'
+      },
+      {
+        id: 9,
+        tag: 'Clinical Otosclerosis',
+        prompt: 'A hearing aid amplifies sound waves received by the tympanic membrane. If a patient has otosclerosis (fused middle-ear ossicles), would a hearing aid be helpful? Explain why or why not.',
+        checklist: ['State clearly: No, it would NOT be helpful', 'Fused ossicles cannot vibrate/move mechanically', 'Amplified eardrum vibrations still cannot pass to the oval window / cochlea'],
+        model: '<strong>No, a standard hearing aid will not help.</strong> Even if sound waves hitting the tympanic membrane are amplified, the <strong>fused ossicles cannot vibrate</strong>, blocking mechanical sound transmission from reaching the oval window and cochlea.'
+      }
+    ];
+
+    function renderFrqCoach() {
+      const container = document.getElementById('frqContainer');
+      const badge = document.getElementById('frqProgressBadge');
+      if (badge) badge.textContent = `${getFrqMasteredCount()} / ${TOTAL_FRQS}`;
+      if (!container) return;
+
+      container.innerHTML = FRQ_PROMPTS.map(item => {
+        const isDone = Boolean(appState.frqChecked[item.id]);
+        const draft = appState.frqDrafts[item.id] || '';
+        return `
+          <div class="rounded-2xl border ${isDone ? 'border-emerald-400 bg-emerald-50/30' : 'border-slate-200 bg-slate-50/50'} p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">FRQ #${item.id}</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">${item.tag}</span>
+              </div>
+              <button onclick="toggleFrqMastered(${item.id})" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+                isDone ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
+              }">
+                ${isDone ? '✓ Mastered' : 'Mark Prompt Mastered'}
+              </button>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900">${item.prompt}</p>
+            <textarea oninput="saveFrqDraft(${item.id}, this.value)" rows="3" placeholder="Draft your full-sentence answer here before checking the rubric..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-indigo-500">${escapeHTML(draft)}</textarea>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleFrqAnswer(${item.id})" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
+                👁️ Reveal Model Answer &amp; Rubric Checklist
+              </button>
+            </div>
+            <div id="frqAnswerBox_${item.id}" class="hidden rounded-xl border border-indigo-200 bg-white p-4 space-y-3 text-xs sm:text-sm">
+              ${item.hasSynapseSvg ? `<div class="flex justify-center">${svgSynapseOrAP('synapse')}</div>` : ''}
+              <div>
+                <div class="font-extrabold text-indigo-900 mb-1">Key Grading Points Required:</div>
+                <ul class="list-disc pl-5 text-slate-700 space-y-0.5 text-xs">
+                  ${item.checklist.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed">
+                <strong>Model Answer:</strong> ${item.model}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function saveFrqDraft(id, text) {
+      appState.frqDrafts[id] = text;
+      saveState();
+    }
+
+    function toggleFrqAnswer(id) {
+      const el = document.getElementById(`frqAnswerBox_${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleFrqMastered(id) {
+      appState.frqChecked[id] = !appState.frqChecked[id];
+      saveState();
+      updateHeaderStats();
+      renderFrqCoach();
+    }
+
+    // =========================================================================
+    // 13. MODE SWITCHER, REFERENCE MODAL, READINESS TICKET & SETTINGS
+    // =========================================================================
+    function switchMode(mode) {
+      appState.activeMode = mode;
+      document.getElementById('viewPractice').classList.toggle('hidden', mode !== 'practice');
+      document.getElementById('viewExam').classList.toggle('hidden', mode !== 'exam');
+      document.getElementById('viewFrq').classList.toggle('hidden', mode !== 'frq');
+      document.getElementById('viewGuide').classList.toggle('hidden', mode !== 'guide');
+
+      const activeClass = 'px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition';
+      const inactiveClass = 'px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition';
+
+      document.getElementById('tabPractice').className = mode === 'practice' ? activeClass : inactiveClass;
+      document.getElementById('tabExam').className = mode === 'exam' ? activeClass : inactiveClass;
+      document.getElementById('tabFrq').className = mode === 'frq' ? activeClass : inactiveClass;
+      document.getElementById('tabGuide').className = mode === 'guide' ? activeClass : inactiveClass;
+
+      if (mode === 'exam' && appState.examQuestions.length === 0) {
+        startNewMockExam();
+      }
+      if (mode === 'frq') {
+        renderFrqCoach();
+      }
+    }
+
+    function drillModuleFromGuide(modId) {
+      switchMode('practice');
+      selectModule(modId);
+    }
+
+    function renderPrefixTable() {
+      const tbody = document.getElementById('prefixTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = PREFIX_LIST.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 mono font-bold text-indigo-700">${p.term}</td>
+          <td class="p-2.5 font-semibold text-slate-900 ${appState.honorsHideDefs ? 'blur-def' : ''}">${p.def}</td>
+          <td class="p-2.5 text-slate-600">${p.ex}</td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleHonorsSelfQuiz() {
+      appState.honorsHideDefs = !appState.honorsHideDefs;
+      const btn = document.getElementById('toggleHonorBlurBtn');
+      if (btn) {
+        btn.textContent = appState.honorsHideDefs
+          ? '👁️ Show All Definitions'
+          : '🫣 Honors Self-Quiz: Hide Definitions';
+      }
+      renderPrefixTable();
+    }
+
+    function toggleReferenceModal() {
+      const modal = document.getElementById('referenceModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        renderPrefixTable();
+      }
+    }
+
+    function computeVerificationStamp() {
+      const cleanName = (appState.studentName || 'STUDENT').trim().toUpperCase();
+      const masteredCount = getMasteredModulesCount();
+      const bestExam = appState.bestMockScore !== null ? appState.bestMockScore : 0;
+      const frqCount = getFrqMasteredCount();
+      const rawStr = `${cleanName}-${masteredCount}-${bestExam}-${frqCount}-${appState.totalCorrect}-${appState.totalSolved}`;
+      let hash = 2166136261;
+      for (let i = 0; i < rawStr.length; i++) {
+        hash ^= rawStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const shortHash = (hash >>> 0).toString(16).toUpperCase().slice(0, 6).padStart(6, '0');
+      const examTag = appState.bestMockScore !== null ? `E${appState.bestMockScore}OF${EXAM_SIZE}` : 'NOEXAM';
+      return `U6REV-M${masteredCount}OF6-${examTag}-F${frqCount}OF${TOTAL_FRQS}-${shortHash}`;
+    }
+
+    function getReadinessStatusText() {
+      const masteredCount = getMasteredModulesCount();
+      const bestExam = appState.bestMockScore;
+      const frqCount = getFrqMasteredCount();
+      if (bestExam !== null && bestExam >= 16 && masteredCount >= 4) {
+        return `EXAM READY (${bestExam}/${EXAM_SIZE} Exam | ${masteredCount}/6 Topics | ${frqCount}/9 FRQs)`;
+      } else if (bestExam !== null && bestExam >= 16) {
+        return `EXAM READY - MOCK PASSED (${bestExam}/${EXAM_SIZE} Exam | ${masteredCount}/6 Topics)`;
+      } else if (bestExam !== null) {
+        return `MOCK COMPLETED (${bestExam}/${EXAM_SIZE} Exam | ${masteredCount}/6 Topics)`;
+      } else {
+        return `IN PROGRESS (No Mock Exam | ${masteredCount}/6 Topics | ${frqCount}/9 FRQs)`;
+      }
+    }
+
+    function openMasteryTicketModal() {
+      const acc = appState.totalSolved > 0 ? Math.round((appState.totalCorrect / appState.totalSolved) * 100) : 0;
+      const masteredCount = getMasteredModulesCount();
+      const frqCount = getFrqMasteredCount();
+      const code = computeVerificationStamp();
+      const hasExam = appState.bestMockScore !== null;
+      const examPct = hasExam ? Math.round((appState.bestMockScore / EXAM_SIZE) * 100) : 0;
+      const isExamReady = hasExam && appState.bestMockScore >= 16;
+
+      const rowsHTML = ['m1','m2','m3','m4','m5','m6'].map(id => {
+        const st = appState.moduleStats[id] || { solved: 0, correct: 0 };
+        const pct = st.solved > 0 ? Math.round((st.correct / st.solved) * 100) : 0;
+        const isModMastered = st.correct >= MASTERY_GOAL_PER_MODULE;
+        const modObj = MODULES.find(m => m.id === id);
+        return `
+          <div class="flex items-center justify-between py-1.5 border-b border-slate-100">
+            <span class="font-medium text-slate-800">${modObj.title}</span>
+            <div class="flex items-center gap-2">
+              <span class="mono font-bold text-slate-700">${st.correct} / ${st.solved} (${pct}%)</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isModMastered ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                ${isModMastered ? '✓ Mastered' : `${st.correct}/${MASTERY_GOAL_PER_MODULE} Goal`}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('masteryTicketBody').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Your First Name *</label>
+            <input id="ticketNameInput" type="text" value="${escapeHTML(appState.studentName)}" placeholder="Enter your name..." oninput="saveStudentName(this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:outline-none focus:border-indigo-600" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Class Track</label>
+            <select id="ticketSectionInput" onchange="saveStudentSection(this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-bold text-xs focus:outline-none focus:border-indigo-600">
+              <option value="Anatomy & Physiology" ${appState.studentSection === 'Anatomy & Physiology' ? 'selected' : ''}>Anatomy &amp; Physiology</option>
+              <option value="Honors Anatomy & Physiology" ${appState.studentSection === 'Honors Anatomy & Physiology' ? 'selected' : ''}>Honors Anatomy &amp; Physiology</option>
+            </select>
+          </div>
+          <div class="sm:text-right flex flex-col justify-center">
+            <div class="text-[10px] font-bold uppercase text-slate-500">Verification Code</div>
+            <div class="mono font-extrabold text-indigo-700 text-xs mt-0.5">${code}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl border ${isExamReady ? 'bg-emerald-50 border-emerald-300' : hasExam ? 'bg-amber-50 border-amber-300' : 'bg-rose-50 border-rose-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${isExamReady ? 'text-emerald-800' : hasExam ? 'text-amber-800' : 'text-rose-800'}">1. 20-Question Mock Exam</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isExamReady ? 'bg-emerald-200 text-emerald-900' : hasExam ? 'bg-amber-200 text-amber-900' : 'bg-rose-200 text-rose-900'}">
+                ${isExamReady ? '✓ 80%+ Target Met' : hasExam ? 'Completed' : 'Not Taken Yet'}
+              </span>
+            </div>
+            <div class="text-base font-extrabold text-slate-900 mt-1 mono">
+              ${hasExam ? `Best: ${appState.bestMockScore} / ${EXAM_SIZE} (${examPct}%)` : `0 / ${EXAM_SIZE} (Take Mock Exam)`}
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5">
+              ${hasExam ? `Attempts: ${appState.mockExamsCompleted} • Latest: ${appState.lastMockScore}/${EXAM_SIZE}` : 'Switch to "20-Q Mock Exam" tab to complete a practice test.'}
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl border ${masteredCount === 6 ? 'bg-emerald-50 border-emerald-300' : 'bg-indigo-50 border-indigo-200'}">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${masteredCount === 6 ? 'text-emerald-800' : 'text-indigo-800'}">2. Readiness Areas &amp; FRQs</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${masteredCount === 6 ? 'bg-emerald-200 text-emerald-900' : 'bg-indigo-200 text-indigo-900'}">
+                ${masteredCount}/6 Topics • ${frqCount}/${TOTAL_FRQS} FRQs
+              </span>
+            </div>
+            <div class="text-base font-extrabold text-slate-900 mt-1 mono">${masteredCount} / 6 Modules Mastered</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Total Practice: ${appState.totalCorrect}/${appState.totalSolved} (${acc}% Accuracy • 🔥 ${appState.bestStreak} Streak)</div>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <div class="font-bold text-slate-800 mb-1">Breakdown by Unit 6 Readiness Area (Goal: 3+ Correct Each):</div>
+          <div class="bg-white rounded-xl border border-slate-200 px-3 py-1">
+            ${rowsHTML}
+          </div>
+        </div>
+
+        <div class="no-print">
+          <label class="block font-bold text-slate-800 mb-1">Quick Reflection for Your Teacher (Optional):</label>
+          <input id="ticketReflectionInput" type="text" value="${escapeHTML(appState.studentReflection)}" oninput="saveStudentReflection(this.value)" placeholder="Which Unit 6 topic do you feel most confident about, and what do you still want to review?" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-indigo-600" />
+        </div>
+      `;
+      document.getElementById('masteryTicketModal').classList.remove('hidden');
+    }
+
+    function closeMasteryTicketModal() {
+      document.getElementById('masteryTicketModal').classList.add('hidden');
+    }
+
+    function buildSubmissionPayload() {
+      const name = (appState.studentName || '').trim();
+      const acc = appState.totalSolved > 0 ? Math.round((appState.totalCorrect / appState.totalSolved) * 100) : 0;
+      const masteredCount = getMasteredModulesCount();
+      const frqCount = getFrqMasteredCount();
+      const stamp = computeVerificationStamp();
+      const statusText = getReadinessStatusText();
+      const hasExam = appState.bestMockScore !== null;
+      const bestExamPct = hasExam ? Math.round((appState.bestMockScore / EXAM_SIZE) * 100) : 0;
+
+      const mockScoreStr = hasExam
+        ? `${appState.bestMockScore} / ${EXAM_SIZE} (${bestExamPct}%) [Attempts: ${appState.mockExamsCompleted}]`
+        : 'Not Taken Yet';
+
+      const completedSummary = `${masteredCount}/6 Topics | ${frqCount}/9 FRQs | Practice: ${appState.totalCorrect}/${appState.totalSolved} (${acc}%, Streak: ${appState.bestStreak}) | Mock Exam: ${mockScoreStr}`;
+
+      const moduleBreakdown = ['m1','m2','m3','m4','m5','m6'].map((id, i) => {
+        const st = appState.moduleStats[id] || { solved: 0, correct: 0 };
+        const mark = st.correct >= MASTERY_GOAL_PER_MODULE ? '✓' : '⏳';
+        return `M${i + 1}: ${st.correct}/${st.solved} ${mark}`;
+      }).join(' | ');
+
+      const missedStr = appState.lastMockMissedTopics && appState.lastMockMissedTopics.length > 0
+        ? `Mock Exam Missed Topics: ${appState.lastMockMissedTopics.join(', ')}`
+        : hasExam ? `Mock Exam Missed Topics: None (${EXAM_SIZE}/${EXAM_SIZE}!)` : 'Mock Exam not taken yet';
+
+      const reflectionStr = appState.studentReflection
+        ? `${missedStr} | Student Note: "${appState.studentReflection.trim()}"`
+        : missedStr;
+
+      return {
+        studentName: name,
+        studentSection: appState.studentSection || 'Anatomy & Physiology',
+        paperScore: mockScoreStr,
+        status: statusText,
+        verificationStamp: stamp,
+        completedSummary: completedSummary,
+        mathSummary: moduleBreakdown,
+        reflectionsSummary: reflectionStr
+      };
+    }
+
+    async function submitReviewToGoogleSheet() {
+      const scriptUrl = localStorage.getItem('anatomy_u6_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+      if (!appState.studentName || appState.studentName.trim() === '') {
+        showToast('Please enter your first name before submitting!', '⚠️');
+        const nameEl = document.getElementById('ticketNameInput') || document.getElementById('studentNameInput');
+        if (nameEl) nameEl.focus();
+        return;
+      }
+
+      if (!scriptUrl) {
+        copyMasterySummary();
+        showToast('Readiness Ticket copied! Paste it to your teacher or print this ticket.', '📋');
+        return;
+      }
+
+      if (appState.bestMockScore === null) {
+        const proceedNoExam = confirm('You have not completed a 20-Question Mock Exam yet. Submit your current practice progress anyway?');
+        if (!proceedNoExam) return;
+      }
+
+      const payload = buildSubmissionPayload();
+      const btn = document.getElementById('submitDigitalBtn');
+      const btnText = document.getElementById('submitDigitalBtnText');
+      if (btn) btn.disabled = true;
+      if (btnText) btnText.textContent = 'Submitting to Google Sheet...';
+
+      try {
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        }
+        if (btnText) btnText.textContent = '✓ Submitted! (Click to Submit Updated Score)';
+        showToast('Progress & Mock Exam submitted to your teacher\'s Google Sheet!', '🎉');
+      } catch (err) {
+        console.error('Submission error:', err);
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.textContent = 'Retry Submission';
+        copyMasterySummary();
+        showToast('Network issue—summary copied to clipboard instead!', '📋');
+      }
+    }
+
+    function copyMasterySummary() {
+      const payload = buildSubmissionPayload();
+      const lines = [
+        `ANATOMY & PHYSIOLOGY • UNIT 6 NERVOUS SYSTEM & SENSES READINESS TICKET`,
+        `Student: ${payload.studentName || 'Student'} (${payload.studentSection})`,
+        `Readiness Status: ${payload.status}`,
+        `Verification Code: ${payload.verificationStamp}`,
+        `Summary: ${payload.completedSummary}`,
+        `Module Breakdown: ${payload.mathSummary}`,
+        `Details: ${payload.reflectionsSummary}`
+      ];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines.join('\n')).catch(() => {});
+      }
+      showToast('Readiness Summary copied to clipboard!', '📋');
+    }
+
+    function toggleScriptUrlModal() {
+      const modal = document.getElementById('scriptUrlModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('scriptUrlInput').value = localStorage.getItem('anatomy_u6_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+      }
+    }
+
+    function saveScriptUrlFromModal() {
+      const input = document.getElementById('scriptUrlInput').value.trim();
+      if (input) {
+        localStorage.setItem('anatomy_u6_review_script_url', input);
+        showToast('Google Sheet Web App URL saved!', '✓');
+      } else {
+        localStorage.removeItem('anatomy_u6_review_script_url');
+        showToast('Cleared Google Sheet Web App URL (clipboard/print mode)', 'ℹ');
+      }
+      toggleScriptUrlModal();
+    }
+
+    let toastTimeout = null;
+    function showToast(msg, icon = '✓') {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4000);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.onload = function() {
+      window.addEventListener('keydown', function (e) {
+        if (e.ctrlKey && e.shiftKey && (e.key === 'S' || e.key === 's')) {
+          e.preventDefault();
+          toggleScriptUrlModal();
+        }
+      });
+      loadState();
+      document.getElementById('studentNameInput').value = appState.studentName;
+      const secEl = document.getElementById('studentSectionInput');
+      if (secEl) secEl.value = appState.studentSection || 'Anatomy & Physiology';
+      updateHeaderStats();
+      renderSidebarModules();
+      renderFrqCoach();
+      generateNextPracticeQuestion();
+    };
+  </script>
+</body>
+</html>
