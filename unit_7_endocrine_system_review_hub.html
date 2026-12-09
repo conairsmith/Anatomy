@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomy &amp; Physiology — Unit 7: Endocrine System Review Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .option-btn {
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .blur-quiz-hidden {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+
+    .blur-quiz-hidden:hover {
+      filter: blur(0px);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        stroke-width: 2.5;
+        opacity: 1;
+      }
+      50% {
+        stroke-width: 4.5;
+        opacity: 0.7;
+      }
+    }
+
+    .svg-pulse {
+      animation: pulseRing 1.8s ease-in-out infinite;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-600 flex items-center justify-center text-xl shadow-lg">
+          🧬
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+            Unit 7: Endocrine System Review Hub
+          </h1>
+          <p class="text-xs text-slate-400">
+            SPAS Anatomy &amp; Physiology &bull; Glands, Hormones, Feedback Loops &amp; Test Prep
+          </p>
+        </div>
+      </div>
+
+      <!-- Student Info + Utilities -->
+      <div class="flex flex-wrap items-center gap-2">
+        <input
+          id="studentNameInput"
+          type="text"
+          placeholder="Your Full Name"
+          oninput="saveStudentName(this.value)"
+          class="bg-slate-800 border border-slate-700 text-white text-xs rounded-lg px-2.5 py-1.5 w-36 focus:outline-none focus:ring-2 focus:ring-teal-400 placeholder-slate-400"
+        />
+        <select
+          id="studentSectionSelect"
+          onchange="saveStudentSection(this.value)"
+          class="bg-slate-800 border border-slate-700 text-white text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-teal-400"
+        >
+          <option value="">Section...</option>
+          <option value="Anatomy Regular">Anatomy Regular</option>
+          <option value="Anatomy Honors">Anatomy Honors</option>
+          <option value="Period 1">Period 1</option>
+          <option value="Period 2">Period 2</option>
+          <option value="Period 3">Period 3</option>
+          <option value="Period 4">Period 4</option>
+        </select>
+
+        <button
+          onclick="toggleReferenceModal()"
+          class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition"
+        >
+          <span>🔤</span>
+          <span>Prefix &amp; Hormone Ref</span>
+        </button>
+
+        <button
+          onclick="openMasteryTicketModal()"
+          class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow transition"
+        >
+          <span>🏆</span>
+          <span>Readiness Ticket</span>
+        </button>
+
+        <button
+          onclick="resetAllStats()"
+          title="Reset local progress"
+          class="bg-slate-800 hover:bg-rose-700 border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg transition"
+        >
+          🔄 Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Bar + Progress Strip -->
+    <div class="bg-slate-800/80 border-t border-slate-700/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button id="tab-practice" onclick="switchMode('practice')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-teal-500 text-slate-950 shadow">
+            ⚡ Unlimited Practice
+          </button>
+          <button id="tab-exam" onclick="switchMode('exam')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:bg-slate-700">
+            🎯 20-Q Mock Exam
+          </button>
+          <button id="tab-frq" onclick="switchMode('frq')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:bg-slate-700">
+            ✍️ FRQ Coach (6)
+          </button>
+          <button id="tab-guide" onclick="switchMode('guide')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:bg-slate-700">
+            📘 Visual Study Guide
+          </button>
+        </div>
+
+        <!-- Live Mastery Counters -->
+        <div class="flex items-center gap-4 text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Modules Mastered:</span>
+            <span id="hdrModulesMastered" class="font-bold text-teal-300">0/6</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">Best Mock:</span>
+            <span id="hdrBestExam" class="font-bold text-amber-300">—</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-400">FRQs:</span>
+            <span id="hdrFrqMastered" class="font-bold text-emerald-300">0/6</span>
+          </div>
+          <div class="hidden md:flex items-center gap-1.5">
+            <span class="text-slate-400">Accuracy:</span>
+            <span id="hdrAccuracy" class="font-bold text-sky-300">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- MODE 1: UNLIMITED TOPIC PRACTICE -->
+    <section id="mode-practice" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sidebar Module Selector -->
+        <aside class="lg:col-span-4 space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-extrabold text-slate-800 uppercase tracking-wide">Topic Modules</h2>
+              <span class="text-[11px] font-semibold text-slate-500">Goal: 3 streak/topic</span>
+            </div>
+            <div id="moduleSidebarList" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-xs text-teal-900 space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5">
+              <span>💡</span>
+              <span>Test Blueprint Reminder</span>
+            </div>
+            <p class="text-teal-800 leading-relaxed">
+              Unit 7 Test covers <strong>13 Multiple Choice</strong>, <strong>12 Hormone Matching</strong>, <strong>2 Root Terms</strong>, <strong>9 Body Diagram Labels</strong>, and <strong>3 Free-Response</strong> (choose from 6 prompts).
+            </p>
+          </div>
+        </aside>
+
+        <!-- Active Practice Card -->
+        <div class="lg:col-span-8">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2">
+                <span id="practiceModuleBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Module</span>
+                <span id="practiceSubtopicLabel" class="text-xs font-semibold text-slate-500">Subtopic</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="togglePracticeHint()"
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition"
+                >
+                  💡 Hint
+                </button>
+                <button
+                  onclick="generateSameTypeQuestion()"
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+                >
+                  🔁 Same Question Type
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Visual + Stem -->
+            <div id="practiceVisualContainer" class="hidden bg-slate-50 rounded-xl border border-slate-200 p-4 flex justify-center"></div>
+
+            <div id="practiceHintBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900"></div>
+
+            <div>
+              <h3 id="practicePrompt" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></h3>
+            </div>
+
+            <!-- Options -->
+            <div id="practiceOptions" class="grid grid-cols-1 gap-2.5"></div>
+
+            <!-- Feedback Banner -->
+            <div id="practiceFeedback" class="hidden rounded-xl p-4 text-sm space-y-2"></div>
+
+            <!-- Footer Navigation -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <div id="practiceStatsLine" class="text-xs text-slate-500 font-medium"></div>
+              <div class="flex gap-2">
+                <button
+                  id="btnPracticeNext"
+                  onclick="generateNextPracticeQuestion()"
+                  class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow transition"
+                >
+                  Next Random Question →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 2: 20-QUESTION MOCK EXAM -->
+    <section id="mode-exam" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">🎯 20-Question Unit 7 Mock Exam</h2>
+            <p class="text-xs text-slate-500">Balanced across Glands/Diagram, Mechanisms, Feedback Loops, Pituitary/Thyroid, Blood Sugar/Stress, and Terms.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-100 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 mono">
+              ⏱ <span id="examTimerDisplay">00:00</span>
+            </div>
+            <button
+              onclick="startNewMockExam()"
+              class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow transition"
+            >
+              🔄 Generate Fresh 20-Q Exam
+            </button>
+          </div>
+        </div>
+
+        <div id="examResultBanner" class="hidden mt-4 rounded-2xl p-5 border"></div>
+
+        <div id="examQuestionsContainer" class="mt-6 space-y-6"></div>
+
+        <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div id="examAnsweredCounter" class="text-xs font-semibold text-slate-600">0 / 20 answered</div>
+          <button
+            id="btnGradeExam"
+            onclick="gradeMockExam()"
+            class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow transition"
+          >
+            ✅ Grade My 20-Q Mock Exam
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE 3: FREE-RESPONSE (FRQ) COACH -->
+    <section id="mode-frq" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">✍️ Free-Response (FRQ) Coach — Test Prompts #28–#33</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              On the real Unit 7 Test, you will pick <strong>3 of these 6 prompts</strong>. Practice all 6 here; drafts auto-save to your browser.
+            </p>
+          </div>
+          <div class="text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            Completed: <span id="frqMasteredBadge">0 / 6</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="frqListContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- MODE 4: VISUAL STUDY GUIDE -->
+    <section id="mode-guide" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <h2 class="text-lg font-extrabold text-slate-900">📘 Unit 7 Endocrine System — Visual Study Guide</h2>
+        <p class="text-xs text-slate-500 mt-0.5">High-yield anchor sheets, gland coordinates (#1–#9), feedback pathways, and top test-day misconception alerts.</p>
+      </div>
+
+      <div id="studyGuideGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Reference Modal: Prefixes, Suffixes & Hormone Quick Table -->
+  <div id="referenceModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">🔤 Endocrine Prefix/Suffix &amp; Hormone Reference</h3>
+          <p class="text-xs text-slate-500">Test Terms #26–27 + Day 1–2 Roots + Key Secreting Glands</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btnToggleBlurQuiz"
+            onclick="toggleHonorsSelfQuiz()"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition"
+          >
+            👁️ Self-Quiz Blur: OFF
+          </button>
+          <button
+            onclick="toggleReferenceModal()"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700"
+          >
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-6 text-xs">
+        <!-- Roots Table -->
+        <div>
+          <h4 class="font-extrabold text-slate-800 uppercase tracking-wide mb-2">8 Core Unit 7 Prefixes &amp; Suffixes</h4>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr>
+                  <th class="p-2.5 font-bold">Root / Affix</th>
+                  <th class="p-2.5 font-bold">Meaning</th>
+                  <th class="p-2.5 font-bold">Anatomy / Everyday Examples</th>
+                </tr>
+              </thead>
+              <tbody id="referenceRootsTbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Master Hormone Reference Strip -->
+        <div>
+          <h4 class="font-extrabold text-slate-800 uppercase tracking-wide mb-2">High-Yield Hormones &amp; Secreting Glands (Test Matching #14–#25)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-teal-800">Anterior Pituitary (6 major)</div>
+              <p class="text-slate-600 mt-0.5"><strong>GH</strong> (bones/muscles), <strong>MSH</strong> (melanin), <strong>FSH</strong> (egg/sperm), <strong>LH</strong> (sex hormone release), <strong>TSH</strong> (thyroid), <strong>ACTH</strong> (adrenal cortex), <strong>PRL</strong> (milk).</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-indigo-800">Posterior Pituitary (2 stored)</div>
+              <p class="text-slate-600 mt-0.5"><strong>ADH</strong> (water retention in kidneys), <strong>Oxytocin</strong> (uterine contractions / positive feedback). Made by hypothalamus!</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-amber-800">Thyroid &amp; Parathyroid (Ca²⁺ Antagonists)</div>
+              <p class="text-slate-600 mt-0.5"><strong>Thyroxine (T4)</strong> (metabolism; needs iodine). <strong>Calcitonin</strong> (lowers blood Ca²⁺). <strong>PTH</strong> (raises blood Ca²⁺ out of bones).</p>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-rose-800">Adrenal, Pancreas, Pineal &amp; Gonads</div>
+              <p class="text-slate-600 mt-0.5"><strong>Epinephrine</strong> (adrenal medulla, fight/flight). <strong>Insulin / Glucagon</strong> (pancreas glucose). <strong>Melatonin</strong> (pineal sleep). <strong>Progesterone</strong> (ovaries menstrual cycle).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Readiness Ticket & Google Sheet Submission Modal -->
+  <div id="masteryTicketModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">🏆 Unit 7 Endocrine Readiness Ticket</h3>
+          <p class="text-xs text-slate-400">Summary &amp; verification stamp for Mr. Smith</p>
+        </div>
+        <button onclick="closeMasteryTicketModal()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div id="ticketBodyContent" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2"></div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Student Reflection (Optional — What topic feels strongest or needs 1 more review?)</label>
+          <textarea
+            id="studentReflectionInput"
+            rows="2"
+            oninput="saveStudentReflection(this.value)"
+            placeholder="e.g., I nailed the diagram #1-9 and Ca2+ negative feedback, reviewing Type 1 vs Type 2 diabetes..."
+            class="w-full rounded-xl border border-slate-300 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500"
+          ></textarea>
+        </div>
+
+        <div id="sheetSubmitStatus" class="hidden rounded-xl p-3 text-xs font-semibold"></div>
+
+        <!-- Optional Sheet Script URL Config -->
+        <div id="scriptUrlConfigBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-amber-900">Google Apps Script Web App URL (Teacher Sheet Endpoint)</div>
+          <input
+            id="scriptUrlInput"
+            type="text"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="w-full rounded-lg border border-amber-300 p-2 text-xs bg-white"
+          />
+          <div class="flex justify-end gap-2">
+            <button onclick="saveScriptUrlFromModal()" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-bold">Save URL</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button
+            onclick="toggleScriptUrlModal()"
+            class="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline"
+          >
+            ⚙️ Configure Sheet URL
+          </button>
+          <div class="flex gap-2">
+            <button
+              onclick="copyMasterySummary()"
+              class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold transition"
+            >
+              📋 Copy Summary
+            </button>
+            <button
+              onclick="submitReviewToGoogleSheet()"
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow transition"
+            >
+              📤 Send to Teacher
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE, CONSTANTS & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'spas_anatomy_u7_endocrine_review_v1';
+    const TOTAL_FRQS = 6;
+    const EXAM_SIZE = 20;
+    const MASTERY_GOAL_PER_MODULE = 3;
+    const DEFAULT_GOOGLE_SCRIPT_URL = '';
+
+    const MODULES = [
+      {
+        id: 'all',
+        code: 'ALL',
+        title: 'All Topics (Mixed Review)',
+        desc: 'Randomized practice across all 6 Unit 7 Endocrine modules & diagrams.',
+        color: 'teal'
+      },
+      {
+        id: 'm1',
+        code: 'MOD 1',
+        title: 'Endocrine vs. Nervous & Gland Map',
+        desc: 'Ductless vs. exocrine, speed/duration, and full-body glands #1–#9.',
+        color: 'emerald'
+      },
+      {
+        id: 'm2',
+        code: 'MOD 2',
+        title: 'Hormone Action, Receptors & Secretion',
+        desc: 'Lipid vs. water-soluble, target receptors, hyper- vs. hyposecretion.',
+        color: 'sky'
+      },
+      {
+        id: 'm3',
+        code: 'MOD 3',
+        title: 'Feedback Loops, Stimuli & Stress',
+        desc: 'Negative vs. positive feedback, Ca²⁺ control, humoral/neural/hormonal, stress.',
+        color: 'indigo'
+      },
+      {
+        id: 'm4',
+        code: 'MOD 4',
+        title: 'Pituitary, Thyroid & Metabolism',
+        desc: 'Anterior vs. posterior pituitary, GH/MSH/FSH/LH/ADH/OT, thyroxine & goiter.',
+        color: 'amber'
+      },
+      {
+        id: 'm5',
+        code: 'MOD 5',
+        title: 'Blood Sugar, Diabetes & Adrenals',
+        desc: 'Insulin vs. glucagon, Type 1 vs. Type 2 diabetes, pineal, thymus & gonads.',
+        color: 'rose'
+      },
+      {
+        id: 'm6',
+        code: 'MOD 6',
+        title: 'Terminology & Clinical Cases',
+        desc: '8 roots (-crine, endo-, exo-, trop-, ad-, renal-, hyper-, hypo-) & disorders.',
+        color: 'violet'
+      }
+    ];
+
+    const ROOTS_DATA = [
+      { root: '-crine', meaning: 'to secrete', example: 'endocrine (secrete inward), exocrine (secrete outward)' },
+      { root: 'endo-', meaning: 'inside / within', example: 'endocrine (internal into blood), endoskeleton (internal skeleton)' },
+      { root: 'exo-', meaning: 'outside / outward', example: 'exocrine (into ducts/surfaces), exoskeleton (external skeleton)' },
+      { root: 'trop-', meaning: 'to turn, change, or stimulate', example: 'tropic hormone (stimulates another endocrine gland, e.g. TSH, ACTH)' },
+      { root: 'ad-', meaning: 'toward, near, or on top of', example: 'adrenal gland (located right on top of each kidney)' },
+      { root: 'renal-', meaning: 'pertaining to the kidney', example: 'adrenal (on top of kidney), renal cortex' },
+      { root: 'hyper-', meaning: 'over, excessive, or above normal', example: 'hypersecretion, hyperglycemia, hypercritical (overly critical)' },
+      { root: 'hypo-', meaning: 'under, below, or too little', example: 'hyposecretion, hypothalamus (below thalamus), hypoglycemia' }
+    ];
+
+    const FRQ_DATA = [
+      {
+        id: 1,
+        testNum: '#28',
+        title: 'Hypersecretion vs. Hyposecretion of a Chosen Hormone',
+        prompt: 'Choose one specific hormone studied in this unit. Identify its secreting gland, and explain the physiological effects of BOTH hypersecretion (too much) and hyposecretion (too little).',
+        rubric: [
+          'Names a valid hormone + its exact secreting gland (e.g., Growth Hormone / Anterior Pituitary, Insulin / Pancreas, or Thyroxine / Thyroid).',
+          'Clearly defines and explains the effect of hypersecretion (e.g., GH → gigantism in children / acromegaly in adults; Insulin → hypoglycemia; Thyroxine → Graves disease / hyperthyroidism).',
+          'Clearly defines and explains the effect of hyposecretion (e.g., GH → pituitary dwarfism; Insulin → diabetes mellitus / hyperglycemia; Thyroxine → hypothyroidism / goiter or myxedema).'
+        ],
+        modelAnswer: 'Example 1 (Growth Hormone): Secreted by the anterior pituitary. Hypersecretion during childhood causes pituitary gigantism (excessive bone/body growth; acromegaly in adults). Hyposecretion during childhood results in pituitary dwarfism (stunted growth with normal body proportions).\n\nExample 2 (Insulin): Secreted by the pancreas. Hypersecretion drops blood glucose dangerously low (hypoglycemia, dizziness, shock). Hyposecretion causes diabetes mellitus with chronically high blood glucose (hyperglycemia), excessive thirst, and frequent urination.'
+      },
+      {
+        id: 2,
+        testNum: '#29',
+        title: 'Why Hormones Are Essential Despite Emotional Side Effects',
+        prompt: 'People often complain about hormones because they can influence moods and emotions. Explain why hormones are vital to survival and cannot simply be eliminated.',
+        rubric: [
+          'Acknowledges that hormones affect mood/behavior, AND states their primary role in regulating essential body processes.',
+          'Explicitly connects hormones to maintaining homeostasis (growth, metabolism, blood glucose, water/calcium balance, stress response, reproduction).'
+        ],
+        modelAnswer: 'Although hormones can trigger mood swings or emotional shifts, they are the chemical messengers responsible for regulating nearly every slow, long-term body process needed to stay alive and maintain homeostasis—including blood sugar (insulin/glucagon), blood calcium (PTH/calcitonin), water retention (ADH), growth (GH), metabolic rate (thyroxine), and stress response (epinephrine/cortisol). Without hormones, cells and organs could not coordinate metabolism, fluid balance, or survival responses.'
+      },
+      {
+        id: 3,
+        testNum: '#30',
+        title: 'Matching Four Hormones to Their Secreting Glands',
+        prompt: 'Choose 4 hormones from the Test Matching list (GH, MSH, LH, FSH, Oxytocin, PTH, ADH, Melatonin, Calcitonin, Epinephrine, Glucagon, Progesterone) and correctly identify the exact endocrine gland that secretes each one.',
+        rubric: [
+          'Lists 4 distinct hormones from the unit.',
+          'Matches each hormone to its accurate specific gland (bonus precision: specifying Anterior vs. Posterior Pituitary and Adrenal Medulla vs. Cortex).'
+        ],
+        modelAnswer: 'Valid Hormone → Gland pairings:\n• GH, MSH, FSH, LH → Anterior pituitary\n• Oxytocin, ADH → Posterior pituitary (produced by hypothalamus, released by posterior pituitary)\n• Calcitonin → Thyroid gland\n• PTH (Parathyroid hormone) → Parathyroid glands\n• Glucagon → Pancreas\n• Epinephrine → Adrenal medulla\n• Melatonin → Pineal gland\n• Progesterone → Ovaries (gonads)'
+      },
+      {
+        id: 4,
+        testNum: '#31',
+        title: 'Target Cell Specificity — Why Hormones Don\'t Affect Every Cell',
+        prompt: 'Hormones travel throughout the entire body in the bloodstream, yet each hormone only alters specific cells. Explain why hormones do not affect every cell they contact.',
+        rubric: [
+          'Explains that hormones are secreted in small quantities and are highly specific.',
+          'Identifies target cell receptors (surface membrane receptors for water-soluble or intracellular receptors for lipid-soluble hormones): only cells with the matching receptor bind the hormone and respond.'
+        ],
+        modelAnswer: 'Even though hormones circulate broadly in the blood, they are released in tiny quantities and are chemically specific—like a key fitting only one lock. Only target cells that possess the specific matching protein receptors (either on the plasma membrane for water-soluble hormones or inside the cytoplasm/nucleus for lipid-soluble steroid hormones) can bind that hormone and trigger a cellular response. Cells lacking the matching receptor ignore it.'
+      },
+      {
+        id: 5,
+        testNum: '#32',
+        title: 'Negative vs. Positive Feedback Loops (With Human Examples)',
+        prompt: 'Compare and contrast negative feedback loops and positive feedback loops in the endocrine system, and provide one accurate human example of each.',
+        rubric: [
+          'Defines negative feedback: stimulus triggers a response that reverses/reduces the initial change to restore homeostasis.',
+          'Gives a valid negative feedback example (blood calcium with Calcitonin/PTH, blood glucose with Insulin/Glucagon, or TRH → TSH → T4).',
+          'Defines positive feedback: response amplifies/pushes the variable further away from baseline until a specific endpoint occurs.',
+          'Gives a valid positive feedback example (Oxytocin increasing uterine contractions during childbirth / labor, or suckling-milk letdown).'
+        ],
+        modelAnswer: 'Negative feedback reverses a deviation from set point to maintain stability/homeostasis—for example, when blood glucose rises after a meal, the pancreas secretes insulin so cells absorb glucose, lowering blood sugar back to normal (and glucagon does the reverse when glucose is low; or calcitonin/PTH for calcium). Positive feedback amplifies the initial stimulus, driving the system further in the same direction until an event completes—such as oxytocin during childbirth, where cervical stretching triggers more oxytocin release and stronger uterine contractions until the baby is delivered.'
+      },
+      {
+        id: 6,
+        testNum: '#33',
+        title: 'Endocrine vs. Exocrine Glands (+ Dual-Function Pancreas)',
+        prompt: 'Compare and contrast endocrine glands and exocrine glands (structure, transport pathway, and target scope), and name one organ that functions as both.',
+        rubric: [
+          'Explains endocrine glands are ductless and secrete hormones directly into the bloodstream to travel to distant target organs.',
+          'Explains exocrine glands use ducts to carry non-hormonal secretions (sweat, saliva, digestive enzymes) onto body surfaces or into body cavities locally.',
+          'Correctly identifies the Pancreas as a mixed organ containing both endocrine cells (insulin/glucagon into blood) and exocrine acinar cells (digestive enzymes via pancreatic duct into small intestine).'
+        ],
+        modelAnswer: 'Endocrine glands are ductless glands that release hormones directly into interstitial fluid and the bloodstream so they can act on specific distant target cells (e.g., thyroid, pituitary). Exocrine glands secrete substances through tubes/ducts onto epithelial surfaces or into body cavities to act locally (e.g., sweat glands, salivary glands, stomach digestive glands). The Pancreas is a classic mixed gland: its endocrine islets secrete insulin and glucagon into the blood, while its exocrine tissue secretes digestive enzymes through ducts into the small intestine.'
+      }
+    ];
+
+    let appState = loadState();
+    let currentModule = 'all';
+    let currentPracticeQ = null;
+    let currentGeneratorKey = null;
+    let currentPracticeAnswered = false;
+    let currentExam = [];
+    let currentExamAnswers = {};
+    let currentExamGraded = false;
+    let examTimerInterval = null;
+    let examElapsedSeconds = 0;
+    let honorsBlurEnabled = false;
+
+    function defaultState() {
+      return {
+        studentName: '',
+        studentSection: '',
+        reflection: '',
+        moduleStats: {
+          m1: { attempts: 0, correct: 0, streak: 0, mastered: false },
+          m2: { attempts: 0, correct: 0, streak: 0, mastered: false },
+          m3: { attempts: 0, correct: 0, streak: 0, mastered: false },
+          m4: { attempts: 0, correct: 0, streak: 0, mastered: false },
+          m5: { attempts: 0, correct: 0, streak: 0, mastered: false },
+          m6: { attempts: 0, correct: 0, streak: 0, mastered: false }
+        },
+        bestExamScore: null,
+        examsCompleted: 0,
+        frqDrafts: {},
+        frqMastered: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        return {
+          ...def,
+          ...parsed,
+          moduleStats: { ...def.moduleStats, ...(parsed.moduleStats || {}) },
+          frqDrafts: parsed.frqDrafts || {},
+          frqMastered: parsed.frqMastered || {}
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not persist state to localStorage', e);
+      }
+      updateHeaderCounters();
+      renderModuleSidebar();
+    }
+
+    // =========================================================================
+    // 2. INLINE SVG DIAGRAM ENGINES
+    // =========================================================================
+
+    /**
+     * Renders Test Diagram 1 (Full-Body Endocrine Glands #1-#9) with an optional highlighted pointer.
+     * Official Unit 7 Test Key Mapping:
+     * 1 = Hypothalamus, 2 = Pituitary gland, 3 = Pineal gland, 4 = Thyroid,
+     * 5 = Pancreas, 6 = Ovaries, 7 = Thymus, 8 = Adrenal gland, 9 = Testes (inset)
+     */
+    function svgEndocrineBodyDiagram(highlightNum = null) {
+      const nodes = [
+        { num: 1, x: 162, y: 54,  labelSide: 'left',  lx: 68,  ly: 46  }, // Hypothalamus
+        { num: 2, x: 170, y: 63,  labelSide: 'left',  lx: 68,  ly: 72  }, // Pituitary
+        { num: 3, x: 184, y: 49,  labelSide: 'right', lx: 290, ly: 49  }, // Pineal
+        { num: 4, x: 175, y: 106, labelSide: 'right', lx: 290, ly: 106 }, // Thyroid
+        { num: 7, x: 175, y: 138, labelSide: 'left',  lx: 68,  ly: 138 }, // Thymus
+        { num: 8, x: 158, y: 182, labelSide: 'left',  lx: 68,  ly: 182 }, // Adrenal gland
+        { num: 5, x: 178, y: 196, labelSide: 'right', lx: 290, ly: 196 }, // Pancreas
+        { num: 6, x: 160, y: 244, labelSide: 'right', lx: 290, ly: 244 }, // Ovaries
+        { num: 9, x: 266, y: 292, labelSide: 'right', lx: 312, ly: 292 }  // Testes inset
+      ];
+
+      const callouts = nodes.map(n => {
+        const isHi = Number(highlightNum) === n.num;
+        const badgeFill = isHi ? '#0d9488' : '#ffffff';
+        const badgeStroke = isHi ? '#0f766e' : '#334155';
+        const textFill = isHi ? '#ffffff' : '#0f172a';
+        const lineColor = isHi ? '#0d9488' : '#64748b';
+        const pulseCls = isHi ? 'svg-pulse' : '';
+        return `
+          <line x1="${n.x}" y1="${n.y}" x2="${n.lx}" y2="${n.ly}" stroke="${lineColor}" stroke-width="${isHi ? 2.5 : 1.4}" stroke-dasharray="${isHi ? '' : '3,2'}" />
+          <circle cx="${n.x}" cy="${n.y}" r="${isHi ? 5 : 3.5}" fill="${isHi ? '#14b8a6' : '#475569'}" />
+          <circle cx="${n.lx}" cy="${n.ly}" r="12" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="2" class="${pulseCls}" />
+          <text x="${n.lx}" y="${n.ly + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="${textFill}">${n.num}</text>
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 360 330" class="w-full max-w-sm h-auto select-none" aria-label="Endocrine System Numbered Diagram">
+          <rect x="0" y="0" width="360" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <!-- Head & Torso Silhouette -->
+          <circle cx="175" cy="54" r="32" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.8" />
+          <rect x="163" y="83" width="24" height="26" fill="#e2e8f0" />
+          <path d="M126 112 Q175 98 224 112 L218 258 Q175 270 132 258 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.8" />
+          <!-- Brain region -->
+          <path d="M151 54 Q152 30 175 30 Q198 30 198 54 Q194 64 175 64 Q156 64 151 54 Z" fill="#fbcfe8" stroke="#be185d" stroke-width="1.2" />
+          <!-- Hypothalamus + Pituitary + Pineal -->
+          <ellipse cx="163" cy="54" rx="6" ry="4" fill="#f59e0b" />
+          <circle cx="170" cy="63" r="4" fill="#d97706" />
+          <circle cx="184" cy="49" r="3.5" fill="#7c3aed" />
+          <!-- Thyroid butterfly -->
+          <path d="M164 102 Q175 112 186 102 Q188 114 175 114 Q162 114 164 102 Z" fill="#fb7185" stroke="#be123c" stroke-width="1.2" />
+          <!-- Thymus -->
+          <path d="M165 130 L185 130 L182 148 L168 148 Z" fill="#a78bfa" stroke="#5b21b6" stroke-width="1.1" />
+          <!-- Kidneys & Adrenals -->
+          <ellipse cx="156" cy="195" rx="9" ry="13" fill="#b45309" opacity="0.55" />
+          <ellipse cx="194" cy="195" rx="9" ry="13" fill="#b45309" opacity="0.55" />
+          <path d="M148 184 Q156 175 164 184 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.2" />
+          <path d="M186 184 Q194 175 202 184 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.2" />
+          <!-- Pancreas -->
+          <path d="M162 198 Q182 188 196 196 Q186 206 164 204 Z" fill="#34d399" stroke="#047857" stroke-width="1.2" />
+          <!-- Ovaries -->
+          <ellipse cx="158" cy="244" rx="7" ry="5" fill="#f472b6" stroke="#9d174d" stroke-width="1.1" />
+          <ellipse cx="192" cy="244" rx="7" ry="5" fill="#f472b6" stroke="#9d174d" stroke-width="1.1" />
+          <!-- Male Inset Box for #9 Testes -->
+          <rect x="234" y="264" width="60" height="52" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+          <text x="264" y="276" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Male Inset</text>
+          <ellipse cx="256" cy="296" rx="6" ry="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.1" />
+          <ellipse cx="272" cy="296" rx="6" ry="8" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.1" />
+          ${callouts}
+        </svg>
+      `;
+    }
+
+    function svgHormoneMechanismDiagram(type = 'compare') {
+      return `
+        <svg viewBox="0 0 420 175" class="w-full max-w-md h-auto select-none" aria-label="Hormone Mechanism Diagram">
+          <rect x="0" y="0" width="420" height="175" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+          <!-- Left: Lipid-Soluble -->
+          <rect x="10" y="10" width="194" height="155" rx="10" fill="${type === 'lipid' ? '#ecfeff' : '#ffffff'}" stroke="${type === 'lipid' ? '#0891b2' : '#cbd5e1'}" stroke-width="1.5" />
+          <text x="107" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0e7490">Lipid-Soluble (Steroid)</text>
+          <line x1="22" y1="62" x2="192" y2="62" stroke="#94a3b8" stroke-width="5" stroke-dasharray="4,2" />
+          <text x="107" y="54" text-anchor="middle" font-size="8.5" fill="#475569">Plasma Membrane</text>
+          <circle cx="107" cy="40" r="8" fill="#06b6d4" />
+          <path d="M107 49 L107 86" stroke="#0891b2" stroke-width="2" />
+          <rect x="82" y="88" width="50" height="22" rx="6" fill="#cffafe" stroke="#0891b2" />
+          <text x="107" y="102" text-anchor="middle" font-size="8.5" font-weight="700" fill="#155e75">Inside Receptor</text>
+          <path d="M107 110 L107 132" stroke="#0891b2" stroke-width="2" />
+          <rect x="52" y="133" width="110" height="22" rx="6" fill="#0891b2" />
+          <text x="107" y="147" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Direct Gene / Protein Change</text>
+
+          <!-- Right: Water-Soluble -->
+          <rect x="216" y="10" width="194" height="155" rx="10" fill="${type === 'water' ? '#fef3c7' : '#ffffff'}" stroke="${type === 'water' ? '#d97706' : '#cbd5e1'}" stroke-width="1.5" />
+          <text x="313" y="28" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">Water-Soluble (Peptide)</text>
+          <line x1="228" y1="62" x2="398" y2="62" stroke="#94a3b8" stroke-width="5" stroke-dasharray="4,2" />
+          <circle cx="313" cy="42" r="8" fill="#f59e0b" />
+          <rect x="288" y="54" width="50" height="18" rx="4" fill="#fde68a" stroke="#d97706" />
+          <text x="313" y="66" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">Membrane Receptor</text>
+          <path d="M313 74 L313 96" stroke="#d97706" stroke-width="2" />
+          <rect x="260" y="96" width="106" height="24" rx="6" fill="#fef3c7" stroke="#d97706" />
+          <text x="313" y="111" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">2nd Messenger (e.g., cAMP)</text>
+          <path d="M313 120 L313 135" stroke="#d97706" stroke-width="2" />
+          <rect x="258" y="135" width="110" height="20" rx="6" fill="#d97706" />
+          <text x="313" y="148" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">Fast Enzyme Cascade</text>
+        </svg>
+      `;
+    }
+
+    function svgFeedbackLoopDiagram(mode = 'ca') {
+      if (mode === 'positive') {
+        return `
+          <svg viewBox="0 0 380 140" class="w-full max-w-sm h-auto select-none" aria-label="Positive Feedback Oxytocin Diagram">
+            <rect x="0" y="0" width="380" height="140" rx="12" fill="#fff1f2" stroke="#fda4af" />
+            <text x="190" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#9f1239">Positive Feedback Loop (Childbirth)</text>
+            <rect x="18" y="42" width="100" height="44" rx="8" fill="#ffffff" stroke="#e11d48" />
+            <text x="68" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#881337">Baby presses</text>
+            <text x="68" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#881337">on cervix</text>
+            <path d="M120 64 L142 64" stroke="#e11d48" stroke-width="2" />
+            <rect x="144" y="42" width="100" height="44" rx="8" fill="#ffffff" stroke="#e11d48" />
+            <text x="194" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#881337">Post. Pituitary</text>
+            <text x="194" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#be123c">releases Oxytocin</text>
+            <path d="M246 64 L268 64" stroke="#e11d48" stroke-width="2" />
+            <rect x="270" y="42" width="94" height="44" rx="8" fill="#e11d48" />
+            <text x="317" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Stronger</text>
+            <text x="317" y="74" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Contractions</text>
+            <path d="M317 88 Q190 128 68 88" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="4,2" />
+            <text x="190" y="124" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9f1239">Amplifies further away from baseline until birth!</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 380 150" class="w-full max-w-sm h-auto select-none" aria-label="Negative Feedback Blood Calcium Diagram">
+          <rect x="0" y="0" width="380" height="150" rx="12" fill="#f0fdf4" stroke="#86efac" />
+          <text x="190" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Negative Feedback: Blood Calcium (Ca²⁺)</text>
+          <rect x="18" y="34" width="154" height="42" rx="8" fill="#ffffff" stroke="#0d9488" />
+          <text x="95" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#115e59">High Blood Ca²⁺ → Thyroid</text>
+          <text x="95" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">Calcitonin → Bones store Ca²⁺</text>
+
+          <rect x="208" y="34" width="154" height="42" rx="8" fill="#ffffff" stroke="#d97706" />
+          <text x="285" y="51" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Low Blood Ca²⁺ → Parathyroid</text>
+          <text x="285" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">PTH → Bones release Ca²⁺</text>
+
+          <rect x="112" y="96" width="156" height="36" rx="8" fill="#166534" />
+          <text x="190" y="118" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">Restores Homeostasis (~9–11 mg/dL)</text>
+          <path d="M95 76 L150 96" stroke="#0d9488" stroke-width="2" />
+          <path d="M285 76 L230 96" stroke="#d97706" stroke-width="2" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. QUESTION BUILDER & UNIT 7 PROCEDURAL QUESTION BANKS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Always creates a 4-option MCQ object (1 correct + 3 distractors)
+     * so mock exam buttons [0..3] never hit null DOM nodes.
+     */
+    function buildQuestionObj(moduleId, subtopic, prompt, visualHTML, hint, correctText, distractors, explanation) {
+      const safeDistractors = distractors.slice(0, 3);
+      const tagged = [
+        { text: correctText, isCorrect: true },
+        ...safeDistractors.map(d => ({ text: d, isCorrect: false }))
+      ];
+      const mixed = shuffleArray(tagged);
+      return {
+        moduleId,
+        subtopic,
+        prompt,
+        visualHTML: visualHTML || '',
+        hint,
+        options: mixed.map(o => o.text),
+        correctIdx: mixed.findIndex(o => o.isCorrect),
+        explanation
+      };
+    }
+
+    const DIAGRAM_LABELS = [
+      { num: 1, name: 'Hypothalamus', role: 'Link between nervous & endocrine systems; regulates pituitary' },
+      { num: 2, name: 'Pituitary gland', role: '"Master gland" secreting GH, TSH, FSH, LH, MSH, ADH, and Oxytocin' },
+      { num: 3, name: 'Pineal gland', role: 'Secretes melatonin to regulate sleep/wake cycles' },
+      { num: 4, name: 'Thyroid gland', role: 'Secretes thyroxine (T4) for metabolism and calcitonin to lower blood Ca²⁺' },
+      { num: 5, name: 'Pancreas', role: 'Dual endocrine/exocrine gland secreting insulin and glucagon' },
+      { num: 6, name: 'Ovaries', role: 'Female gonads secreting estrogen and progesterone' },
+      { num: 7, name: 'Thymus', role: 'Develops T-cells / immune system during childhood' },
+      { num: 8, name: 'Adrenal gland', role: 'On top of kidneys; medulla secretes epinephrine, cortex secretes cortisol' },
+      { num: 9, name: 'Testes', role: 'Male gonads producing sperm and secreting testosterone' }
+    ];
+
+    const QUESTION_GENERATORS = {
+      // ---------------- MODULE 1: Endocrine vs Nervous & Diagram #1-#9 ----------------
+      m1_diagram: () => {
+        const target = DIAGRAM_LABELS[Math.floor(Math.random() * DIAGRAM_LABELS.length)];
+        const pool = shuffleArray(DIAGRAM_LABELS.filter(x => x.num !== target.num)).slice(0, 3).map(x => x.name);
+        return buildQuestionObj(
+          'm1',
+          'Diagram Identification (#1–#9)',
+          `Look at the highlighted number (${target.num}) on the Endocrine System diagram. Which gland is labeled #${target.num}?`,
+          svgEndocrineBodyDiagram(target.num),
+          `Hint: Think about its location and function: ${target.role}.`,
+          target.name,
+          pool,
+          `Label #${target.num} on the Unit 7 Test diagram is the **${target.name}** (${target.role}).`
+        );
+      },
+
+      m1_nervous_vs_endocrine: () => buildQuestionObj(
+        'm1',
+        'Endocrine vs. Nervous System',
+        'Compared to the nervous system, the endocrine system uses ______, and its effects are generally ______ and longer-lasting.',
+        '',
+        'Hint: Think hormones in blood vs. electrical nerve impulses across synapses.',
+        'hormones; slower to start and longer-lasting',
+        [
+          'electrical impulses; faster and shorter-lived',
+          'neurotransmitters; confined strictly to skeletal muscles',
+          'exocrine ducts; instantaneous and localized'
+        ],
+        'Test Q#2: The endocrine system releases chemical **hormones** into the bloodstream, acting **slower** than electrical nervous signals but producing longer-lasting, widespread effects.'
+      ),
+
+      m1_endocrine_vs_exocrine: () => buildQuestionObj(
+        'm1',
+        'Endocrine vs. Exocrine Glands',
+        'How does an endocrine gland differ structurally from an exocrine gland?',
+        '',
+        'Hint: Check whether ducts are present or absent.',
+        'Endocrine glands are ductless and secrete hormones directly into the bloodstream; exocrine glands use ducts onto surfaces/cavities.',
+        [
+          'Endocrine glands use long ducts to carry sweat and saliva; exocrine glands are ductless.',
+          'Endocrine glands only operate inside the brain; exocrine glands only operate in the digestive tract.',
+          'Endocrine glands produce digestive enzymes; exocrine glands produce steroid hormones.'
+        ],
+        'Test Q#33 / Quick Check: **Endocrine** glands are **ductless** and secrete hormones into blood (`endo-` = inside), whereas **exocrine** glands release non-hormonal secretions through **ducts** (`exo-` = outside).'
+      ),
+
+      m1_dual_pancreas: () => buildQuestionObj(
+        'm1',
+        'Dual-Function Organ',
+        'Which abdominal organ contains BOTH endocrine cells (secreting insulin/glucagon into blood) AND exocrine cells (secreting digestive enzymes into ducts)?',
+        svgEndocrineBodyDiagram(5),
+        'Hint: Highlighted as #5 on the diagram.',
+        'Pancreas',
+        ['Adrenal cortex', 'Thyroid gland', 'Pineal gland'],
+        'Test Q#33: The **pancreas** (#5) is both an endocrine gland (islets secreting insulin & glucagon) and an exocrine gland (digestive enzymes sent via ducts to the small intestine).'
+      ),
+
+      m1_hypothalamus_pituitary: () => buildQuestionObj(
+        'm1',
+        'Master Control Pair',
+        'Which brain region connects the nervous system to the endocrine system and directly regulates the pituitary gland?',
+        svgEndocrineBodyDiagram(1),
+        'Hint: Label #1 just above the pituitary.',
+        'Hypothalamus',
+        ['Pineal gland', 'Thymus', 'Parathyroid gland'],
+        'Test Q#4: The **hypothalamus** (#1) is the major link between the nervous and endocrine systems and controls pituitary hormone release.'
+      ),
+
+      // ---------------- MODULE 2: Hormone Action, Receptors & Secretion ----------------
+      m2_lipid_vs_water: () => buildQuestionObj(
+        'm2',
+        'Lipid vs. Water-Soluble Hormones',
+        'Which statement accurately contrasts lipid-soluble (steroid) hormones with water-soluble (peptide/protein) hormones?',
+        svgHormoneMechanismDiagram('compare'),
+        'Hint: Recall what can cross the hydrophobic phospholipid bilayer without help.',
+        'Lipid-soluble hormones cross the membrane to bind intracellular receptors directly; water-soluble hormones bind surface receptors and require a second messenger.',
+        [
+          'Water-soluble hormones dissolve straight through the lipid bilayer into the nucleus; lipid-soluble hormones require cAMP second messengers.',
+          'Both lipid-soluble and water-soluble hormones bind only to DNA inside the mitochondria without receptors.',
+          'Water-soluble hormones travel permanently attached to bone mineral; lipid-soluble hormones act inside exocrine ducts.'
+        ],
+        'Test Q#3: **Lipid-soluble** hormones pass through the plasma membrane directly to intracellular receptors; **water-soluble** hormones cannot cross the lipid bilayer and rely on membrane receptors + **second messengers** (such as cAMP).'
+      ),
+
+      m2_target_receptors: () => buildQuestionObj(
+        'm2',
+        'Target Cell Specificity',
+        'Even though hormones circulate throughout the entire bloodstream, they only trigger responses in specific target cells because those target cells have matching ______.',
+        '',
+        'Hint: Think "lock and key" molecules on or inside target cells.',
+        'Receptors',
+        ['Exocrine ducts', 'Axon terminals', 'Melanin granules'],
+        'Test Q#8 & FRQ #31: Hormones are very specific—only target cells expressing the matching **receptors** can bind the hormone and respond.'
+      ),
+
+      m2_hypersecretion: () => buildQuestionObj(
+        'm2',
+        'Hyper- vs. Hyposecretion',
+        'A benign tumor in the adrenal medulla causes the gland to release excessive amounts of epinephrine into the blood. What is this condition called?',
+        '',
+        'Hint: Prefix `hyper-` means over / above normal.',
+        'Hypersecretion',
+        ['Hyposecretion', 'Exocrine blockage', 'Negative inhibition'],
+        'Test Q#1: Producing too much of a hormone (such as excess epinephrine from an adrenal medulla tumor) is **hypersecretion**.'
+      ),
+
+      m2_hormone_essential: () => buildQuestionObj(
+        'm2',
+        'Why Hormones Are Essential',
+        'Despite sometimes affecting mood and emotions, hormones cannot simply be removed from the body because they primarily ______.',
+        '',
+        'Hint: Recall Test FRQ #29 & Quick Check: Body Control.',
+        'Regulate essential body processes (growth, metabolism, blood sugar, fluid/Ca²⁺ balance) to maintain homeostasis',
+        [
+          'Generate all nerve action potentials in skeletal muscle axons directly',
+          'Carry oxygen gas from the alveoli to systemic tissues instead of hemoglobin',
+          'Replace the need for digestive enzymes throughout the gastrointestinal tract'
+        ],
+        'Test Q#29: Hormones coordinate critical slow-to-medium body processes needed to maintain **homeostasis**.'
+      ),
+
+      // ---------------- MODULE 3: Feedback Loops, Stimuli & Stress ----------------
+      m3_three_stimuli: () => buildQuestionObj(
+        'm3',
+        'Endocrine Gland Control Mechanisms',
+        'Changing levels of ions or nutrients directly in the blood (such as low Ca²⁺ stimulating PTH or high glucose stimulating insulin) is known as ______ control.',
+        '',
+        'Hint: "Humor" in biology refers to body fluids like blood.',
+        'Humoral control',
+        ['Neural control', 'Exocrine control', 'Autonomic suppression'],
+        'Test Q#7: Endocrine glands respond to three main stimuli: **humoral** (blood ion/nutrient levels), **neural** (nerve fibers like adrenal medulla), and **hormonal** (other hormones like TSH).'
+      ),
+
+      m3_ca_antagonists: () => buildQuestionObj(
+        'm3',
+        'Calcium Homeostasis Loop',
+        'Calcitonin lowers blood calcium levels. Which hormone has the opposing (antagonistic) effect by stimulating bones to release calcium into the bloodstream?',
+        svgFeedbackLoopDiagram('ca'),
+        'Hint: Secreted by the four tiny glands on the back of the thyroid.',
+        'Parathyroid hormone (PTH)',
+        ['Melatonin', 'Progesterone', 'Growth hormone (GH)'],
+        'Test Q#6 & #19: **Parathyroid hormone (PTH)** increases blood calcium by pulling Ca²⁺ out of bones, opposing **calcitonin** from the thyroid.'
+      ),
+
+      m3_neg_vs_pos_feedback: () => buildQuestionObj(
+        'm3',
+        'Negative vs. Positive Feedback',
+        'What best distinguishes a positive feedback loop (like oxytocin in childbirth) from a negative feedback loop (like insulin/calcitonin)?',
+        svgFeedbackLoopDiagram('positive'),
+        'Hint: Does it reverse the change back to set point, or push it further away?',
+        'Positive feedback amplifies the stimulus further away from baseline until an endpoint occurs; negative feedback reverses changes back toward homeostasis.',
+        [
+          'Positive feedback only uses lipid-soluble hormones; negative feedback only uses nerve impulses.',
+          'Positive feedback keeps body temperature constant; negative feedback happens only during injury.',
+          'Positive feedback stops hormone secretion permanently; negative feedback requires exocrine ducts.'
+        ],
+        'Test Q#32 & Digging Deeper: Feedback Loops: **Negative feedback** stabilizes homeostasis by reversing deviations; **positive feedback** amplifies the stimulus (e.g., oxytocin intensifying uterine contractions until birth).'
+      ),
+
+      m3_stress_epinephrine: () => buildQuestionObj(
+        'm3',
+        'Acute Stress Response',
+        'During an immediate "fight-or-flight" threat, sympathetic nerve impulses trigger the adrenal medulla to rapidly release ______.',
+        svgEndocrineBodyDiagram(8),
+        'Hint: Matching Q#23 / Homeostatic Imbalance: Stress.',
+        'Epinephrine (adrenaline)',
+        ['Melatonin', 'Calcitonin', 'FSH'],
+        'Test Q#23 & Stress Activity: Neural stimulation of the adrenal medulla triggers immediate release of **epinephrine** (short-term fight-or-flight: increased heart rate, blood flow to muscles, and blood glucose).'
+      ),
+
+      // ---------------- MODULE 4: Pituitary, Thyroid & Metabolism ----------------
+      m4_pituitary_nick: () => buildQuestionObj(
+        'm4',
+        'Master Gland',
+        'Which gland is traditionally called the "master gland" because its tropic hormones control the thyroid, adrenal cortex, and gonads?',
+        svgEndocrineBodyDiagram(2),
+        'Hint: Highlighted as #2 on the diagram.',
+        'Pituitary gland',
+        ['Pineal gland', 'Thymus', 'Pancreas'],
+        'Test Q#5: The **pituitary gland** (#2) secretes tropic hormones that direct numerous other endocrine glands.'
+      ),
+
+      m4_anterior_not_t4: () => buildQuestionObj(
+        'm4',
+        'Anterior Pituitary Hormones',
+        'Which of the following hormones is NOT secreted by the anterior pituitary gland?',
+        '',
+        'Hint: Look for the thyroid metabolism hormone from #4.',
+        'Thyroxine (T4)',
+        ['Growth hormone (GH)', 'Follicle-stimulating hormone (FSH)', 'Luteinizing hormone (LH)'],
+        'Test Q#9 & #12: The **anterior pituitary** secretes GH, MSH, FSH, LH, TSH, ACTH, and PRL. **Thyroxine (T4)** is secreted by the **thyroid gland**.'
+      ),
+
+      m4_iodine_goiter: () => buildQuestionObj(
+        'm4',
+        'Thyroid & Dietary Minerals',
+        'A painless enlargement of the ______ gland in the neck, called a goiter, commonly results from a dietary deficiency of ______.',
+        svgEndocrineBodyDiagram(4),
+        'Hint: Test Q#10 — needed to synthesize thyroxine.',
+        'Thyroid; iodine',
+        ['Parathyroid; vitamin D', 'Adrenal; sodium', 'Pancreas; potassium'],
+        'Test Q#10: Without enough **iodine**, the **thyroid** cannot synthesize thyroxine; high TSH over-stimulates the gland, causing a **goiter**.'
+      ),
+
+      m4_matching_pituitary: () => {
+        const items = [
+          { q: 'stimulates growth of bones and skeletal muscles', a: 'Growth hormone (GH)', d: ['Melatonin', 'Calcitonin', 'Glucagon'], ref: '#14' },
+          { q: 'stimulates melanocytes in the skin to produce melanin pigment', a: 'Melanocyte-stimulating hormone (MSH)', d: ['Oxytocin (OT)', 'Antidiuretic hormone (ADH)', 'Epinephrine'], ref: '#15' },
+          { q: 'triggers release of sex hormones (testosterone / estrogen & ovulation)', a: 'Luteinizing hormone (LH)', d: ['Parathyroid hormone (PTH)', 'Insulin', 'Melatonin'], ref: '#16' },
+          { q: 'stimulates development of egg follicles in ovaries and sperm in testes', a: 'Follicle-stimulating hormone (FSH)', d: ['Calcitonin', 'Epinephrine', 'Thyroxine'], ref: '#17' },
+          { q: 'stimulates strong uterine contractions during childbirth', a: 'Oxytocin (OT)', d: ['Growth hormone (GH)', 'Glucagon', 'Melatonin'], ref: '#18' },
+          { q: 'promotes water retention by the kidneys to conserve body water', a: 'Antidiuretic hormone (ADH)', d: ['Thyroxine (T4)', 'Calcitonin', 'Progesterone'], ref: '#20' }
+        ];
+        const pick = items[Math.floor(Math.random() * items.length)];
+        return buildQuestionObj(
+          'm4',
+          `Pituitary Hormone Matching (${pick.ref})`,
+          `Which pituitary hormone ${pick.q}?`,
+          '',
+          'Hint: Distinguish Anterior (GH, MSH, FSH, LH) from Posterior (ADH, Oxytocin).',
+          pick.a,
+          pick.d,
+          `Test Matching ${pick.ref}: **${pick.a}** ${pick.q}.`
+        );
+      },
+
+      // ---------------- MODULE 5: Blood Sugar, Diabetes & Adrenals ----------------
+      m5_pancreas_pair: () => buildQuestionObj(
+        'm5',
+        'Pancreatic Blood Sugar Hormones',
+        'Which gland secretes the two antagonistic hormones ______ and ______ to keep blood glucose within a healthy range?',
+        svgEndocrineBodyDiagram(5),
+        'Hint: Test Q#11 — one lowers blood sugar after meals, one raises it during fasting.',
+        'Pancreas; insulin and glucagon',
+        [
+          'Thyroid; calcitonin and thyroxine',
+          'Adrenal cortex; oxytocin and ADH',
+          'Pituitary; melatonin and prolactin'
+        ],
+        'Test Q#11: The **pancreas** (#5) secretes **insulin** (lowers high blood glucose) and **glucagon** (raises low blood glucose by stimulating glycogen breakdown).'
+      ),
+
+      m5_glucagon_action: () => buildQuestionObj(
+        'm5',
+        'Glucagon Function',
+        'Between meals when blood sugar drops, alpha cells in the pancreas release glucagon. What does glucagon do?',
+        '',
+        'Hint: Matching Q#24 — when glucose is "gone", glucagon restores it.',
+        'Signals the liver to break down glycogen and raise blood glucose levels',
+        [
+          'Forces muscle cells to absorb calcium out of the bloodstream',
+          'Causes kidneys to retain less water so urine becomes concentrated',
+          'Blocks uterine contractions and induces daytime sleepiness'
+        ],
+        'Test Q#24: **Glucagon** raises blood glucose back to normal when levels fall too low.'
+      ),
+
+      m5_diabetes_types: () => buildQuestionObj(
+        'm5',
+        'Type 1 vs. Type 2 Diabetes',
+        'How does Type 1 diabetes mellitus differ from Type 2 diabetes mellitus?',
+        '',
+        'Hint: Think insulin production deficiency vs. cellular insulin resistance.',
+        'Type 1 is caused by little/no insulin production (autoimmune beta-cell loss); Type 2 is caused by target cell insulin resistance.',
+        [
+          'Type 1 is excess glucagon from the thyroid; Type 2 is excess ADH from the kidney.',
+          'Type 1 only lowers blood sugar dangerously low; Type 2 prevents parathyroid hormone release.',
+          'Type 1 is treated only with melatonin supplements; Type 2 requires thyroid surgery.'
+        ],
+        'Digging Deeper & Data Analysis: Diabetes: In **Type 1**, the pancreas fails to make insulin; in **Type 2**, target cells fail to respond properly to insulin (insulin resistance).'
+      ),
+
+      m5_thymus_pineal_ovaries: () => {
+        const cards = [
+          {
+            sub: 'Thymus & Immunity (Q#13)',
+            q: 'Which gland (#7 in the upper chest) is largest during childhood and helps develop T-lymphocytes for the immune system?',
+            vis: svgEndocrineBodyDiagram(7),
+            hint: 'Location: behind the sternum / upper thorax.',
+            ans: 'Thymus',
+            dist: ['Pineal gland', 'Parathyroid gland', 'Adrenal medulla'],
+            exp: 'Test Q#13: The **thymus** (#7) matures T-cells essential for adaptive immune defense.'
+          },
+          {
+            sub: 'Pineal Gland & Melatonin (Q#21)',
+            q: 'Which hormone secreted by the pineal gland (#3) regulates circadian sleep/wake cycles as darkness falls?',
+            vis: svgEndocrineBodyDiagram(3),
+            hint: 'Think of the hormone commonly associated with sleep.',
+            ans: 'Melatonin',
+            dist: ['Oxytocin', 'Parathyroid hormone', 'Progesterone'],
+            exp: 'Test Q#21: **Melatonin** from the **pineal gland** (#3) helps govern sleep/wake cycles.'
+          },
+          {
+            sub: 'Ovaries & Progesterone (Q#25)',
+            q: 'Which ovarian hormone prepares the uterine lining and regulates stages of the menstrual cycle and pregnancy?',
+            vis: svgEndocrineBodyDiagram(6),
+            hint: 'Name literally starts with "pro-" + "gestation".',
+            ans: 'Progesterone',
+            dist: ['Glucagon', 'Calcitonin', 'MSH'],
+            exp: 'Test Q#25: **Progesterone** from the **ovaries** (#6) regulates the menstrual cycle and prepares/maintains the uterus for pregnancy.'
+          }
+        ];
+        const c = cards[Math.floor(Math.random() * cards.length)];
+        return buildQuestionObj('m5', c.sub, c.q, c.vis, c.hint, c.ans, c.dist, c.exp);
+      },
+
+      // ---------------- MODULE 6: Terminology & Clinical Cases ----------------
+      m6_roots_meaning: () => {
+        const pick = ROOTS_DATA[Math.floor(Math.random() * ROOTS_DATA.length)];
+        const dist = shuffleArray(ROOTS_DATA.filter(r => r.root !== pick.root)).slice(0, 3).map(r => r.meaning);
+        return buildQuestionObj(
+          'm6',
+          'Medical Prefixes & Suffixes',
+          `What does the Unit 7 medical root "${pick.root}" mean (as used in "${pick.example.split('(')[0].trim()}")?`,
+          '',
+          `Hint: Think about words like ${pick.example}.`,
+          pick.meaning,
+          dist,
+          `Unit 7 Terminology: **${pick.root}** means **"${pick.meaning}"** (e.g., ${pick.example}).`
+        );
+      },
+
+      m6_endo_vs_exoskeleton: () => buildQuestionObj(
+        'm6',
+        'Test Term #26: Root Application',
+        'Using your knowledge of "endo-" and "exo-", what is the difference between an endoskeleton (like humans) and an exoskeleton (like beetles)?',
+        '',
+        'Hint: Apply the exact meanings of `endo-` (inside) and `exo-` (outside).',
+        'An endoskeleton is inside the body, while an exoskeleton is on the outside of the body.',
+        [
+          'An endoskeleton secretes hormones into blood, while an exoskeleton uses sweat ducts.',
+          'An endoskeleton grows faster than bone, while an exoskeleton melts during hypothermia.',
+          'An endoskeleton surrounds only the brain, while an exoskeleton surrounds only the pituitary.'
+        ],
+        'Test Q#26: `endo-` = inside (**endoskeleton is internal**), whereas `exo-` = outside (**exoskeleton is on the outside of the body**).'
+      ),
+
+      m6_hypercritical: () => buildQuestionObj(
+        'm6',
+        'Test Term #27: Prefix "hyper-"',
+        'Based on the prefix "hyper-" studied in this unit, what does it mean if a coach or critic is described as "hypercritical"?',
+        '',
+        'Hint: `hyper-` = over, excessive, or above normal.',
+        'They criticize excessively or more than normal (overly critical).',
+        [
+          'They criticize far too little or avoid giving feedback altogether.',
+          'They work quietly behind the scenes inside an organization.',
+          'They stimulate other team members to become calmer under stress.'
+        ],
+        'Test Q#27: Because `hyper-` means over/excessive, **hypercritical** means **overly critical / criticizing more than normal**.'
+      ),
+
+      m6_malfunction_cases: () => {
+        const cases = [
+          {
+            q: 'A 10-year-old patient shows unusually stunted height with normal body proportions due to hyposecretion of Growth Hormone. What disorder matches this?',
+            a: 'Pituitary dwarfism',
+            d: ['Pituitary gigantism', 'Goiter from iodine excess', 'Type 1 diabetes'],
+            exp: 'Quick Check: Endocrine Malfunction: Childhood **hyposecretion** of GH causes **pituitary dwarfism** (excess GH in childhood causes gigantism).'
+          },
+          {
+            q: 'A patient presents with low blood sugar (hypoglycemia), sweating, and shakiness due to a pancreatic beta-cell tumor causing hypersecretion of insulin. Which root fits the cause?',
+            a: 'Hypersecretion (excessive insulin driving too much glucose into cells)',
+            d: ['Hyposecretion (too little insulin leaving glucose trapped in blood)', 'Exocrine obstruction (blocked salivary ducts)', 'Pineal insufficiency (loss of daytime melatonin)'],
+            exp: 'Too much insulin (**hypersecretion**) clears blood glucose too aggressively, causing dangerously low blood sugar (hypoglycemia).'
+          }
+        ];
+        const c = cases[Math.floor(Math.random() * cases.length)];
+        return buildQuestionObj('m6', 'Clinical Malfunction Case', c.q, '', 'Hint: Check whether the hormone level is above (`hyper-`) or below (`hypo-`) normal.', c.a, c.d, c.exp);
+      }
+    };
+
+    const MODULE_GENERATOR_MAP = {
+      m1: ['m1_diagram', 'm1_nervous_vs_endocrine', 'm1_endocrine_vs_exocrine', 'm1_dual_pancreas', 'm1_hypothalamus_pituitary'],
+      m2: ['m2_lipid_vs_water', 'm2_target_receptors', 'm2_hypersecretion', 'm2_hormone_essential'],
+      m3: ['m3_three_stimuli', 'm3_ca_antagonists', 'm3_neg_vs_pos_feedback', 'm3_stress_epinephrine'],
+      m4: ['m4_pituitary_nick', 'm4_anterior_not_t4', 'm4_iodine_goiter', 'm4_matching_pituitary'],
+      m5: ['m5_pancreas_pair', 'm5_glucagon_action', 'm5_diabetes_types', 'm5_thymus_pineal_ovaries'],
+      m6: ['m6_roots_meaning', 'm6_endo_vs_exoskeleton', 'm6_hypercritical', 'm6_malfunction_cases']
+    };
+
+    // =========================================================================
+    // 4. MODE SWITCHING & PRACTICE LOGIC
+    // =========================================================================
+    function switchMode(mode) {
+      ['practice', 'exam', 'frq', 'guide'].forEach(m => {
+        const sec = document.getElementById(`mode-${m}`);
+        const tab = document.getElementById(`tab-${m}`);
+        if (m === mode) {
+          sec.classList.remove('hidden');
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-teal-500 text-slate-950 shadow';
+        } else {
+          sec.classList.add('hidden');
+          tab.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-300 hover:bg-slate-700';
+        }
+      });
+
+      if (mode === 'exam' && currentExam.length === 0) {
+        startNewMockExam();
+      }
+      if (mode === 'frq') renderFrqCoach();
+      if (mode === 'guide') renderStudyGuide();
+    }
+
+    function selectModule(modId) {
+      currentModule = modId;
+      renderModuleSidebar();
+      generateNextPracticeQuestion();
+    }
+
+    function drillModuleFromGuide(modId) {
+      currentModule = modId;
+      switchMode('practice');
+      renderModuleSidebar();
+      generateNextPracticeQuestion();
+    }
+
+    function renderModuleSidebar() {
+      const container = document.getElementById('moduleSidebarList');
+      container.innerHTML = MODULES.map(m => {
+        const active = m.id === currentModule;
+        const stat = appState.moduleStats[m.id];
+        let badgeHTML = '';
+        if (m.id === 'all') {
+          badgeHTML = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">MIX</span>`;
+        } else if (stat.mastered) {
+          badgeHTML = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Mastered</span>`;
+        } else {
+          badgeHTML = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${stat.streak}/${MASTERY_GOAL_PER_MODULE} streak</span>`;
+        }
+        return `
+          <button
+            onclick="selectModule('${m.id}')"
+            class="w-full text-left p-3 rounded-xl border transition flex items-start justify-between gap-2 ${
+              active
+                ? 'bg-teal-50/90 border-teal-400 ring-2 ring-teal-500/20'
+                : 'bg-white border-slate-200 hover:bg-slate-50'
+            }"
+          >
+            <div>
+              <div class="text-xs font-extrabold ${active ? 'text-teal-900' : 'text-slate-800'}">${m.title}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">${m.desc}</div>
+            </div>
+            <div class="shrink-0">${badgeHTML}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickRandomKeyForModule(modId) {
+      if (modId === 'all') {
+        const allKeys = Object.values(MODULE_GENERATOR_MAP).flat();
+        return allKeys[Math.floor(Math.random() * allKeys.length)];
+      }
+      const keys = MODULE_GENERATOR_MAP[modId];
+      return keys[Math.floor(Math.random() * keys.length)];
+    }
+
+    function generateNextPracticeQuestion() {
+      const key = pickRandomKeyForModule(currentModule);
+      currentGeneratorKey = key;
+      renderPracticeQuestion(QUESTION_GENERATORS[key]());
+    }
+
+    function generateSameTypeQuestion() {
+      if (!currentGeneratorKey || !QUESTION_GENERATORS[currentGeneratorKey]) {
+        generateNextPracticeQuestion();
+        return;
+      }
+      renderPracticeQuestion(QUESTION_GENERATORS[currentGeneratorKey]());
+    }
+
+    function renderPracticeQuestion(q) {
+      currentPracticeQ = q;
+      currentPracticeAnswered = false;
+
+      const modInfo = MODULES.find(m => m.id === q.moduleId);
+      document.getElementById('practiceModuleBadge').textContent = modInfo ? modInfo.code : 'U7';
+      document.getElementById('practiceSubtopicLabel').textContent = q.subtopic;
+      document.getElementById('practicePrompt').textContent = q.prompt;
+
+      const vis = document.getElementById('practiceVisualContainer');
+      if (q.visualHTML) {
+        vis.innerHTML = q.visualHTML;
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      const hintBox = document.getElementById('practiceHintBox');
+      hintBox.textContent = q.hint;
+      hintBox.classList.add('hidden');
+
+      const feedback = document.getElementById('practiceFeedback');
+      feedback.classList.add('hidden');
+      feedback.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const optBox = document.getElementById('practiceOptions');
+      optBox.innerHTML = q.options.map((opt, idx) => `
+        <button
+          id="practice-opt-${idx}"
+          onclick="submitPracticeAnswer(${idx})"
+          class="option-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:border-teal-400 hover:bg-teal-50/40 flex items-start gap-3 text-sm"
+        >
+          <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+          <span class="text-slate-800 font-medium">${opt}</span>
+        </button>
+      `).join('');
+
+      updatePracticeStatsLine();
+    }
+
+    function togglePracticeHint() {
+      document.getElementById('practiceHintBox').classList.toggle('hidden');
+    }
+
+    function submitPracticeAnswer(chosenIdx) {
+      if (currentPracticeAnswered || !currentPracticeQ) return;
+      currentPracticeAnswered = true;
+
+      const isCorrect = chosenIdx === currentPracticeQ.correctIdx;
+      const stat = appState.moduleStats[currentPracticeQ.moduleId];
+      if (stat) {
+        stat.attempts += 1;
+        if (isCorrect) {
+          stat.correct += 1;
+          stat.streak += 1;
+          if (stat.streak >= MASTERY_GOAL_PER_MODULE) stat.mastered = true;
+        } else {
+          stat.streak = 0;
+        }
+      }
+
+      currentPracticeQ.options.forEach((_, idx) => {
+        const btn = document.getElementById(`practice-opt-${idx}`);
+        if (!btn) return;
+        btn.disabled = true;
+        if (idx === currentPracticeQ.correctIdx) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-3 text-sm';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-start gap-3 text-sm';
+        } else {
+          btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50 opacity-60 flex items-start gap-3 text-sm';
+        }
+      });
+
+      const fb = document.getElementById('practiceFeedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'rounded-xl p-4 text-sm space-y-1.5 bg-emerald-50 border border-emerald-200 text-emerald-950';
+        fb.innerHTML = `<div class="font-extrabold">✅ Correct! (${stat.streak}/${MASTERY_GOAL_PER_MODULE} streak in ${currentPracticeQ.moduleId.toUpperCase()})</div><div>${currentPracticeQ.explanation}</div>`;
+      } else {
+        fb.className = 'rounded-xl p-4 text-sm space-y-1.5 bg-rose-50 border border-rose-200 text-rose-950';
+        fb.innerHTML = `<div class="font-extrabold">❌ Not quite — streak reset to 0</div><div>${currentPracticeQ.explanation}</div>`;
+      }
+
+      saveState();
+      updatePracticeStatsLine();
+    }
+
+    function updatePracticeStatsLine() {
+      const mId = currentModule === 'all' ? (currentPracticeQ ? currentPracticeQ.moduleId : 'm1') : currentModule;
+      const st = appState.moduleStats[mId];
+      if (!st) return;
+      const pct = st.attempts ? Math.round((st.correct / st.attempts) * 100) : 0;
+      document.getElementById('practiceStatsLine').textContent =
+        `${mId.toUpperCase()} Stats: ${st.correct}/${st.attempts} (${pct}%) • Current Streak: ${st.streak}/${MASTERY_GOAL_PER_MODULE}`;
+    }
+
+    // =========================================================================
+    // 5. 20-QUESTION MOCK EXAM ENGINE
+    // =========================================================================
+    function startNewMockExam() {
+      const modOrder = ['m1', 'm1', 'm1', 'm1', 'm2', 'm2', 'm2', 'm3', 'm3', 'm3', 'm4', 'm4', 'm4', 'm4', 'm5', 'm5', 'm5', 'm6', 'm6', 'm6'];
+      const seenPrompts = new Set();
+      currentExam = [];
+
+      modOrder.forEach(modId => {
+        let q = null;
+        for (let tries = 0; tries < 10; tries++) {
+          const key = pickRandomKeyForModule(modId);
+          const candidate = QUESTION_GENERATORS[key]();
+          if (!seenPrompts.has(candidate.prompt) || tries === 9) {
+            seenPrompts.add(candidate.prompt);
+            q = candidate;
+            break;
+          }
+        }
+        currentExam.push(q);
+      });
+
+      currentExamAnswers = {};
+      currentExamGraded = false;
+
+      document.getElementById('examResultBanner').classList.add('hidden');
+      document.getElementById('btnGradeExam').disabled = false;
+      document.getElementById('btnGradeExam').classList.remove('opacity-50');
+      document.getElementById('examAnsweredCounter').textContent = `0 / ${EXAM_SIZE} answered`;
+
+      startExamTimer();
+      renderMockExamQuestions();
+    }
+
+    function startExamTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examElapsedSeconds = 0;
+      updateExamTimerDisplay();
+      examTimerInterval = setInterval(() => {
+        if (!currentExamGraded) {
+          examElapsedSeconds += 1;
+          updateExamTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function updateExamTimerDisplay() {
+      const m = String(Math.floor(examElapsedSeconds / 60)).padStart(2, '0');
+      const s = String(examElapsedSeconds % 60).padStart(2, '0');
+      document.getElementById('examTimerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function renderMockExamQuestions() {
+      const container = document.getElementById('examQuestionsContainer');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = currentExam.map((q, qIdx) => `
+        <div id="exam-card-${qIdx}" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full">Question ${qIdx + 1} of ${EXAM_SIZE}</span>
+            <span class="text-[11px] font-semibold text-slate-500">${q.subtopic}</span>
+          </div>
+          ${q.visualHTML ? `<div class="bg-white rounded-xl border border-slate-200 p-3 flex justify-center">${q.visualHTML}</div>` : ''}
+          <div class="text-sm sm:text-base font-bold text-slate-900">${q.prompt}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map((opt, oIdx) => `
+              <button
+                id="exam-q-${qIdx}-opt-${oIdx}"
+                onclick="selectExamOption(${qIdx}, ${oIdx})"
+                class="option-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-teal-400 flex items-start gap-2.5 text-xs sm:text-sm"
+              >
+                <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${letters[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="exam-exp-${qIdx}" class="hidden text-xs rounded-xl p-3"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectExamOption(qIdx, oIdx) {
+      if (currentExamGraded) return;
+      currentExamAnswers[qIdx] = oIdx;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`exam-q-${qIdx}-opt-${i}`);
+        if (!btn) continue;
+        if (i === oIdx) {
+          btn.className = 'option-btn text-left p-3 rounded-xl border-2 border-teal-500 bg-teal-50 flex items-start gap-2.5 text-xs sm:text-sm font-semibold';
+        } else {
+          btn.className = 'option-btn text-left p-3 rounded-xl border border-slate-200 bg-white hover:border-teal-400 flex items-start gap-2.5 text-xs sm:text-sm';
+        }
+      }
+
+      const answeredCount = Object.keys(currentExamAnswers).length;
+      document.getElementById('examAnsweredCounter').textContent = `${answeredCount} / ${EXAM_SIZE} answered`;
+    }
+
+    function gradeMockExam() {
+      if (currentExamGraded) return;
+      currentExamGraded = true;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+
+      let score = 0;
+      currentExam.forEach((q, qIdx) => {
+        const chosen = currentExamAnswers[qIdx];
+        const isCorrect = chosen === q.correctIdx;
+        if (isCorrect) score += 1;
+
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`exam-q-${qIdx}-opt-${i}`);
+          if (!btn) continue;
+          btn.disabled = true;
+          if (i === q.correctIdx) {
+            btn.className = 'text-left p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 flex items-start gap-2.5 text-xs sm:text-sm font-semibold';
+          } else if (i === chosen && !isCorrect) {
+            btn.className = 'text-left p-3 rounded-xl border-2 border-rose-400 bg-rose-50 flex items-start gap-2.5 text-xs sm:text-sm';
+          } else {
+            btn.className = 'text-left p-3 rounded-xl border border-slate-200 bg-slate-50 opacity-60 flex items-start gap-2.5 text-xs sm:text-sm';
+          }
+        }
+
+        const expEl = document.getElementById(`exam-exp-${qIdx}`);
+        expEl.classList.remove('hidden');
+        expEl.className = isCorrect
+          ? 'text-xs rounded-xl p-3 bg-emerald-50 border border-emerald-200 text-emerald-900'
+          : 'text-xs rounded-xl p-3 bg-rose-50 border border-rose-200 text-rose-900';
+        expEl.innerHTML = `<strong>${isCorrect ? '✅ Correct:' : '❌ Review:'}</strong> ${q.explanation}`;
+      });
+
+      const pct = Math.round((score / EXAM_SIZE) * 100);
+      appState.examsCompleted += 1;
+      if (appState.bestExamScore === null || score > appState.bestExamScore) {
+        appState.bestExamScore = score;
+      }
+      saveState();
+
+      const banner = document.getElementById('examResultBanner');
+      banner.classList.remove('hidden');
+      banner.className = pct >= 80
+        ? 'mt-4 rounded-2xl p-5 border bg-emerald-50 border-emerald-300 text-emerald-950'
+        : 'mt-4 rounded-2xl p-5 border bg-amber-50 border-amber-300 text-amber-950';
+      banner.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-lg font-extrabold">Mock Exam Result: ${score} / ${EXAM_SIZE} (${pct}%)</div>
+            <div class="text-xs mt-0.5">Time: ${document.getElementById('examTimerDisplay').textContent} &bull; Scroll down to review every explanation.</div>
+          </div>
+          <button onclick="startNewMockExam()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Take Another Exam</button>
+        </div>
+      `;
+
+      document.getElementById('btnGradeExam').disabled = true;
+      document.getElementById('btnGradeExam').classList.add('opacity-50');
+    }
+
+    // =========================================================================
+    // 6. FRQ COACH (#28 - #33)
+    // =========================================================================
+    function renderFrqCoach() {
+      const container = document.getElementById('frqListContainer');
+      container.innerHTML = FRQ_DATA.map(f => {
+        const draft = appState.frqDrafts[f.id] || '';
+        const isMastered = Boolean(appState.frqMastered[f.id]);
+        return `
+          <div class="bg-white rounded-2xl border ${isMastered ? 'border-emerald-300' : 'border-slate-200'} shadow-sm p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800">Test FRQ ${f.testNum}</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${f.title}</h3>
+              </div>
+              <button
+                onclick="toggleFrqMastered(${f.id})"
+                class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                  isMastered
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-slate-100 hover:bg-emerald-50 text-slate-700 border-slate-200'
+                }"
+              >
+                ${isMastered ? '✅ Mastered' : '☐ Mark Mastered'}
+              </button>
+            </div>
+
+            <p class="text-sm text-slate-700 leading-relaxed">${f.prompt}</p>
+
+            <textarea
+              rows="3"
+              oninput="saveFrqDraft(${f.id}, this.value)"
+              placeholder="Write your full free-response draft here before checking the rubric..."
+              class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+            >${draft}</textarea>
+
+            <div>
+              <button
+                onclick="toggleFrqAnswer(${f.id})"
+                class="text-xs font-bold text-teal-700 hover:text-teal-900 underline"
+              >
+                📖 Show / Hide Rubric &amp; Model Answer
+              </button>
+            </div>
+
+            <div id="frq-ans-${f.id}" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
+              <div>
+                <div class="font-extrabold text-slate-800 uppercase tracking-wide mb-1">Grading Rubric Checklist:</div>
+                <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                  ${f.rubric.map(r => `<li>${r}</li>`).join('')}
+                </ul>
+              </div>
+              <div class="border-t border-slate-200 pt-2">
+                <div class="font-extrabold text-emerald-800 uppercase tracking-wide mb-1">High-Scoring Model Answer:</div>
+                <p class="text-slate-700 whitespace-pre-line leading-relaxed">${f.modelAnswer}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const done = Object.values(appState.frqMastered).filter(Boolean).length;
+      document.getElementById('frqMasteredBadge').textContent = `${done} / ${TOTAL_FRQS}`;
+    }
+
+    function saveFrqDraft(id, text) {
+      appState.frqDrafts[id] = text;
+      saveState();
+    }
+
+    function toggleFrqAnswer(id) {
+      document.getElementById(`frq-ans-${id}`).classList.toggle('hidden');
+    }
+
+    function toggleFrqMastered(id) {
+      appState.frqMastered[id] = !appState.frqMastered[id];
+      saveState();
+      renderFrqCoach();
+    }
+
+    // =========================================================================
+    // 7. VISUAL STUDY GUIDE (6 ANCHOR CARDS)
+    // =========================================================================
+    function renderStudyGuide() {
+      const cards = [
+        {
+          modId: 'm1',
+          badge: 'MOD 1 • DIAGRAM KEY #1–#9',
+          title: 'Endocrine Glands Full-Body Map',
+          visual: svgEndocrineBodyDiagram(null),
+          bullets: [
+            '<strong>#1 Hypothalamus</strong> &bull; <strong>#2 Pituitary</strong> &bull; <strong>#3 Pineal</strong>',
+            '<strong>#4 Thyroid</strong> &bull; <strong>#7 Thymus</strong> (chest) &bull; <strong>#8 Adrenal</strong> (on kidneys)',
+            '<strong>#5 Pancreas</strong> (both endocrine + exocrine) &bull; <strong>#6 Ovaries</strong> &bull; <strong>#9 Testes</strong>',
+            '<strong>Endocrine vs Nervous:</strong> Hormones travel in blood &rarr; slower onset, longer-lasting effects.'
+          ],
+          alert: 'Misconception Alert: Adrenal sits ON TOP of the kidney (#8), not below the liver! And the Pancreas (#5) is BOTH endocrine and exocrine.'
+        },
+        {
+          modId: 'm2',
+          badge: 'MOD 2 • HORMONE ACTION',
+          title: 'Lipid-Soluble vs. Water-Soluble',
+          visual: svgHormoneMechanismDiagram('compare'),
+          bullets: [
+            '<strong>Lipid-Soluble (Steroids / T3-T4):</strong> Diffuse right through the lipid bilayer &rarr; bind intracellular receptor &rarr; alter gene transcription.',
+            '<strong>Water-Soluble (Peptides/Proteins):</strong> Bind surface plasma membrane receptors &rarr; trigger a <strong>second messenger</strong> (e.g., cAMP).',
+            '<strong>Target Specificity:</strong> Hormones circulate everywhere, but only cells with matching <strong>receptors</strong> respond.'
+          ],
+          alert: 'Misconception Alert: Too much hormone = HYPERsecretion; too little = HYPOsecretion. Water-soluble hormones NEVER cross the lipid membrane themselves.'
+        },
+        {
+          modId: 'm3',
+          badge: 'MOD 3 • HOMEOSTASIS & FEEDBACK',
+          title: 'Feedback Loops & 3 Stimuli',
+          visual: svgFeedbackLoopDiagram('ca'),
+          bullets: [
+            '<strong>3 Gland Stimuli:</strong> Humoral (blood ion/glucose levels), Neural (nerves &rarr; adrenal medulla), Hormonal (tropic hormones).',
+            '<strong>Negative Feedback:</strong> Reverses deviations back to normal (Calcitonin vs. PTH for Ca²⁺; Insulin vs. Glucagon for glucose).',
+            '<strong>Positive Feedback:</strong> Amplifies stimulus until completion (Oxytocin in childbirth contractions).'
+          ],
+          alert: 'Misconception Alert: "Negative" feedback does NOT mean bad—it means REVERSING the change back to balance!'
+        },
+        {
+          modId: 'm4',
+          badge: 'MOD 4 • PITUITARY & THYROID',
+          title: 'Pituitary Lobes & Metabolism',
+          visual: '',
+          bullets: [
+            '<strong>Anterior Pituitary (6+):</strong> GH (bones/muscles), MSH (melanin), FSH (egg/sperm), LH (sex hormone release), TSH, ACTH, Prolactin.',
+            '<strong>Posterior Pituitary (2 stored):</strong> ADH (kidney water retention) & Oxytocin (uterine contractions).',
+            '<strong>Thyroid Gland:</strong> Thyroxine/T4 (metabolism; <strong>iodine deficiency causes goiter</strong>) + Calcitonin.'
+          ],
+          alert: 'Test Trap (#12): Thyroxine (T4) is secreted by the THYROID, NOT the anterior pituitary (the anterior pituitary secretes TSH!).'
+        },
+        {
+          modId: 'm5',
+          badge: 'MOD 5 • BLOOD SUGAR & SPECIAL GLANDS',
+          title: 'Pancreas, Diabetes, Pineal & Thymus',
+          visual: '',
+          bullets: [
+            '<strong>Insulin (lowers glucose)</strong> vs. <strong>Glucagon (raises glucose)</strong> from the Pancreas.',
+            '<strong>Type 1 Diabetes:</strong> Lack of insulin production. <strong>Type 2 Diabetes:</strong> Target cells become insulin-resistant.',
+            '<strong>Pineal:</strong> Melatonin (sleep/wake). <strong>Thymus:</strong> Immune T-cell development. <strong>Adrenal Medulla:</strong> Epinephrine (fight-or-flight).'
+          ],
+          alert: 'Memory Trick: "GlucaGON" brings glucose back when glucose is GONE!'
+        },
+        {
+          modId: 'm6',
+          badge: 'MOD 6 • TERMINOLOGY & CLINICAL CASES',
+          title: 'Medical Roots & Secretion Disorders',
+          visual: '',
+          bullets: [
+            '<strong>endo-</strong> (inside) vs. <strong>exo-</strong> (outside) &rarr; Endoskeleton = internal, Exoskeleton = external.',
+            '<strong>-crine</strong> (secrete), <strong>trop-</strong> (stimulate), <strong>ad-</strong> (near/on top of), <strong>renal-</strong> (kidney).',
+            '<strong>hyper-</strong> (over/excessive &rarr; hypercritical = overly critical) vs. <strong>hypo-</strong> (under/too little).'
+          ],
+          alert: 'Test Day Tip (#26–27): Always define BOTH roots clearly in complete sentences on Test Questions #26 and #27!'
+        }
+      ];
+
+      document.getElementById('studyGuideGrid').innerHTML = cards.map(c => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full">${c.badge}</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">${c.title}</h3>
+            ${c.visual ? `<div class="flex justify-center">${c.visual}</div>` : ''}
+            <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              ${c.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 font-medium">
+              ⚠️ ${c.alert}
+            </div>
+          </div>
+          <div>
+            <button
+              onclick="drillModuleFromGuide('${c.modId}')"
+              class="w-full py-2 rounded-xl bg-slate-900 hover:bg-teal-600 text-white text-xs font-bold transition"
+            >
+              Practice This Module →
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. REFERENCE MODAL, STUDENT INPUTS & READINESS TICKET
+    // =========================================================================
+    function toggleReferenceModal() {
+      const modal = document.getElementById('referenceModal');
+      modal.classList.toggle('hidden');
+      renderReferenceRoots();
+    }
+
+    function toggleHonorsSelfQuiz() {
+      honorsBlurEnabled = !honorsBlurEnabled;
+      const btn = document.getElementById('btnToggleBlurQuiz');
+      btn.textContent = honorsBlurEnabled ? '👁️ Self-Quiz Blur: ON (hover to peek)' : '👁️ Self-Quiz Blur: OFF';
+      renderReferenceRoots();
+    }
+
+    function renderReferenceRoots() {
+      const blurCls = honorsBlurEnabled ? 'blur-quiz-hidden cursor-pointer' : '';
+      document.getElementById('referenceRootsTbody').innerHTML = ROOTS_DATA.map(r => `
+        <tr>
+          <td class="p-2.5 font-extrabold text-teal-800 mono">${r.root}</td>
+          <td class="p-2.5 font-semibold text-slate-800"><span class="${blurCls}">${r.meaning}</span></td>
+          <td class="p-2.5 text-slate-600"><span class="${blurCls}">${r.example}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function saveStudentName(val) {
+      appState.studentName = val;
+      saveState();
+    }
+
+    function saveStudentSection(val) {
+      appState.studentSection = val;
+      saveState();
+    }
+
+    function saveStudentReflection(val) {
+      appState.reflection = val;
+      saveState();
+    }
+
+    function computeMasterySummary() {
+      const modKeys = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
+      const masteredCount = modKeys.filter(k => appState.moduleStats[k].mastered).length;
+      const frqCount = Object.values(appState.frqMastered).filter(Boolean).length;
+      const totalAttempts = modKeys.reduce((acc, k) => acc + appState.moduleStats[k].attempts, 0);
+      const totalCorrect = modKeys.reduce((acc, k) => acc + appState.moduleStats[k].correct, 0);
+      const accPct = totalAttempts ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+      const examTag = appState.bestExamScore !== null ? `E${appState.bestExamScore}OF${EXAM_SIZE}` : 'ENONE';
+      const rawSeed = `${appState.studentName || 'anon'}-${masteredCount}-${examTag}-${frqCount}-${totalCorrect}`;
+      let hash = 0;
+      for (let i = 0; i < rawSeed.length; i++) {
+        hash = ((hash << 5) - hash) + rawSeed.charCodeAt(i);
+        hash |= 0;
+      }
+      const shortHash = Math.abs(hash).toString(36).toUpperCase().slice(0, 5).padStart(5, '0');
+      const stamp = `U7REV-M${masteredCount}OF6-${examTag}-F${frqCount}OF${TOTAL_FRQS}-${shortHash}`;
+      return { masteredCount, frqCount, totalAttempts, totalCorrect, accPct, stamp };
+    }
+
+    function updateHeaderCounters() {
+      const { masteredCount, frqCount, totalAttempts, accPct } = computeMasterySummary();
+      document.getElementById('hdrModulesMastered').textContent = `${masteredCount}/6`;
+      document.getElementById('hdrBestExam').textContent = appState.bestExamScore !== null ? `${appState.bestExamScore}/${EXAM_SIZE}` : '—';
+      document.getElementById('hdrFrqMastered').textContent = `${frqCount}/${TOTAL_FRQS}`;
+      document.getElementById('hdrAccuracy').textContent = totalAttempts ? `${accPct}%` : '—';
+    }
+
+    function openMasteryTicketModal() {
+      const { masteredCount, frqCount, totalAttempts, totalCorrect, accPct, stamp } = computeMasterySummary();
+      const name = appState.studentName.trim() || 'Student Name Not Entered';
+      const section = appState.studentSection || 'Section Not Selected';
+
+      document.getElementById('ticketBodyContent').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Student:</span><span class="font-bold text-slate-900">${name} (${section})</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Topic Modules Mastered:</span><span class="font-bold text-emerald-700">${masteredCount} / 6</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Practice Accuracy:</span><span class="font-bold text-slate-900">${totalCorrect} / ${totalAttempts} (${accPct}%)</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">Best 20-Q Mock Exam:</span><span class="font-bold text-amber-700">${appState.bestExamScore !== null ? appState.bestExamScore + ' / ' + EXAM_SIZE : 'Not taken yet'}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">FRQ Coach Mastered:</span><span class="font-bold text-indigo-700">${frqCount} / ${TOTAL_FRQS}</span></div>
+        <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+          <span class="text-slate-500">Verification Stamp:</span>
+          <span class="mono font-bold text-teal-800 bg-teal-100 px-2 py-0.5 rounded">${stamp}</span>
+        </div>
+      `;
+      document.getElementById('studentReflectionInput').value = appState.reflection || '';
+      document.getElementById('sheetSubmitStatus').classList.add('hidden');
+      document.getElementById('masteryTicketModal').classList.remove('hidden');
+    }
+
+    function closeMasteryTicketModal() {
+      document.getElementById('masteryTicketModal').classList.add('hidden');
+    }
+
+    function toggleScriptUrlModal() {
+      const box = document.getElementById('scriptUrlConfigBox');
+      box.classList.toggle('hidden');
+      const existing = localStorage.getItem('anatomy_u7_review_script_url') || localStorage.getItem('anatomy_u6_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+      document.getElementById('scriptUrlInput').value = existing;
+    }
+
+    function saveScriptUrlFromModal() {
+      const url = document.getElementById('scriptUrlInput').value.trim();
+      localStorage.setItem('anatomy_u7_review_script_url', url);
+      document.getElementById('scriptUrlConfigBox').classList.add('hidden');
+    }
+
+    function buildSummaryPlainText() {
+      const s = computeMasterySummary();
+      return [
+        `SPAS Anatomy Unit 7 (Endocrine System) Readiness Ticket`,
+        `Student: ${appState.studentName || 'Unknown'} (${appState.studentSection || 'N/A'})`,
+        `Modules Mastered: ${s.masteredCount}/6`,
+        `Practice Accuracy: ${s.totalCorrect}/${s.totalAttempts} (${s.accPct}%)`,
+        `Best 20-Q Mock Exam: ${appState.bestExamScore !== null ? s.bestExamScore + '/' + EXAM_SIZE : 'N/A'}`,
+        `FRQs Mastered: ${s.frqCount}/${TOTAL_FRQS}`,
+        `Stamp: ${s.stamp}`,
+        `Reflection: ${appState.reflection || 'None'}`
+      ].join('\n');
+    }
+
+    function copyMasterySummary() {
+      const txt = buildSummaryPlainText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showTicketStatus('📋 Copied Readiness Summary to clipboard!', 'bg-emerald-50 text-emerald-800 border border-emerald-200');
+        }).catch(() => {
+          showTicketStatus('Summary ready — copy manually if clipboard permission is blocked.', 'bg-amber-50 text-amber-800 border border-amber-200');
+        });
+      }
+    }
+
+    function showTicketStatus(msg, cls) {
+      const el = document.getElementById('sheetSubmitStatus');
+      el.className = `rounded-xl p-3 text-xs font-semibold ${cls}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function submitReviewToGoogleSheet() {
+      const scriptUrl = localStorage.getItem('anatomy_u7_review_script_url') || localStorage.getItem('anatomy_u6_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+      if (!scriptUrl) {
+        showTicketStatus('⚠️ No Google Sheet Web App URL configured yet. Click "Configure Sheet URL" or use Copy Summary.', 'bg-amber-50 text-amber-900 border border-amber-200');
+        return;
+      }
+      const s = computeMasterySummary();
+      const payload = {
+        unit: 'Unit 7: Endocrine System',
+        studentName: appState.studentName || 'Anonymous',
+        section: appState.studentSection || 'N/A',
+        modulesMastered: `${s.masteredCount}/6`,
+        accuracy: `${s.accPct}%`,
+        bestExam: appState.bestExamScore !== null ? `${appState.bestExamScore}/${EXAM_SIZE}` : 'N/A',
+        frqMastered: `${s.frqCount}/${TOTAL_FRQS}`,
+        reflection: appState.reflection || '',
+        stamp: s.stamp,
+        submittedAt: new Date().toISOString()
+      };
+      try {
+        await fetch(scriptUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        showTicketStatus(`✅ Submitted to teacher sheet! Verification stamp: ${s.stamp}`, 'bg-emerald-50 text-emerald-800 border border-emerald-200');
+      } catch (err) {
+        showTicketStatus(`❌ Submission error: ${err.message}. Use Copy Summary as backup.`, 'bg-rose-50 text-rose-800 border border-rose-200');
+      }
+    }
+
+    function resetAllStats() {
+      if (!confirm('Reset all Unit 7 practice streaks, mock exam scores, and saved FRQ drafts?')) return;
+      appState = defaultState();
+      saveState();
+      document.getElementById('studentNameInput').value = '';
+      document.getElementById('studentSectionSelect').value = '';
+      generateNextPracticeQuestion();
+      renderFrqCoach();
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    (function init() {
+      document.getElementById('studentNameInput').value = appState.studentName || '';
+      document.getElementById('studentSectionSelect').value = appState.studentSection || '';
+      updateHeaderCounters();
+      renderModuleSidebar();
+      renderReferenceRoots();
+      renderFrqCoach();
+      renderStudyGuide();
+      generateNextPracticeQuestion();
+    })();
+  </script>
+</body>
+</html>
