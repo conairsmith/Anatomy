@@ -463,7 +463,7 @@
     const TOTAL_FRQS = 6;
     const EXAM_SIZE = 20;
     const MASTERY_GOAL_PER_MODULE = 3;
-    const DEFAULT_GOOGLE_SCRIPT_URL = '';
+    const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzRX-NOgNCJQOptua1X1LJkt92CPDNsTviQH8gtTisnCZCH1PVxf19VlRSZZ7RZ9sHhw/exec';
 
     const MODULES = [
       {
@@ -1872,7 +1872,7 @@
     function toggleScriptUrlModal() {
       const box = document.getElementById('scriptUrlConfigBox');
       box.classList.toggle('hidden');
-      const existing = localStorage.getItem('anatomy_u7_review_script_url') || localStorage.getItem('anatomy_u6_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+      const existing = localStorage.getItem('anatomy_u7_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
       document.getElementById('scriptUrlInput').value = existing;
     }
 
@@ -1915,23 +1915,28 @@
     }
 
     async function submitReviewToGoogleSheet() {
-      const scriptUrl = localStorage.getItem('anatomy_u7_review_script_url') || localStorage.getItem('anatomy_u6_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
+      const scriptUrl = localStorage.getItem('anatomy_u7_review_script_url') || DEFAULT_GOOGLE_SCRIPT_URL;
       if (!scriptUrl) {
         showTicketStatus('⚠️ No Google Sheet Web App URL configured yet. Click "Configure Sheet URL" or use Copy Summary.', 'bg-amber-50 text-amber-900 border border-amber-200');
         return;
       }
       const s = computeMasterySummary();
+      const modKeys = ['m1','m2','m3','m4','m5','m6'];
+      const hasExam = appState.bestExamScore !== null;
+      const examPct = hasExam ? Math.round((appState.bestExamScore / EXAM_SIZE) * 100) : 0;
+      const examStr = hasExam ? ` / ${EXAM_SIZE} (${examPct}%) [Attempts: ${appState.examsCompleted}]` : 'Not Taken Yet';
+      const breakdown = modKeys.map((k,i) => { const st = appState.moduleStats[k]; return `M${i+1}: ${st.correct}/${st.attempts} ${st.mastered ? '✓' : '⏳'}`; }).join(' | ');
       const payload = {
+        sheetName: 'Anatomy U7 Endocrine Review',
         unit: 'Unit 7: Endocrine System',
         studentName: appState.studentName || 'Anonymous',
-        section: appState.studentSection || 'N/A',
-        modulesMastered: `${s.masteredCount}/6`,
-        accuracy: `${s.accPct}%`,
-        bestExam: appState.bestExamScore !== null ? `${appState.bestExamScore}/${EXAM_SIZE}` : 'N/A',
-        frqMastered: `${s.frqCount}/${TOTAL_FRQS}`,
-        reflection: appState.reflection || '',
-        stamp: s.stamp,
-        submittedAt: new Date().toISOString()
+        studentSection: appState.studentSection || 'N/A',
+        paperScore: '[U7] ' + examStr,
+        status: `U7 ${s.masteredCount}/6 Topics | ${s.frqCount}/${TOTAL_FRQS} FRQs`,
+        verificationStamp: s.stamp,
+        completedSummary: `Practice: ${s.totalCorrect}/${s.totalAttempts} (${s.accPct}%) | Mock Exam: ${examStr}`,
+        mathSummary: breakdown,
+        reflectionsSummary: appState.reflection || ''
       };
       try {
         await fetch(scriptUrl, {
