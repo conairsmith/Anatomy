@@ -567,9 +567,10 @@
 <header class="topbar">
   <div>
     <div class="topbar-title">Anatomy &amp; Physiology &mdash; Diagnostic Practice Midterm</div>
-    <div class="topbar-sub">Units 1&ndash;6 Review Check &bull; Mirrors Real Midterm Concepts (67 Points Total, Not Graded)</div>
+    <div class="topbar-sub">Units 1&ndash;6 Review Check &bull; Fresh Questions Each Attempt (67 Points Total, Not Graded)</div>
   </div>
   <div class="topbar-stats">
+    <span class="pill" id="attemptPill">Attempt #1</span>
     <span class="pill" id="progressPill">0 / 67 Answered</span>
     <span class="pill" id="timerPill">00:00</span>
     <button class="pill-btn secondary" type="button" onclick="scrollToEl('part2Diagrams')">Jump to Diagrams</button>
@@ -587,7 +588,7 @@
     <div style="border-top:1px solid var(--border); padding-top:10px; font-size:0.78rem; color:var(--muted);">
       <div><span style="display:inline-block;width:10px;height:10px;background:#ccfbf1;border:1px solid #14b8a6;border-radius:2px;"></span> Answered</div>
       <div style="margin-top:3px;"><span style="display:inline-block;width:12px;height:12px;background:#f59e0b;color:#fff;border-radius:50%;text-align:center;line-height:12px;font-size:9px;font-weight:700;">?</span> Marked Unsure</div>
-      <button class="btn-outline" type="button" style="width:100%; margin-top:10px; font-size:0.78rem;" onclick="resetExamProgress()">Reset My Answers</button>
+      <button class="btn-outline" type="button" style="width:100%; margin-top:10px; font-size:0.78rem;" onclick="startNewAttempt(false)">&#128260; New Attempt (Fresh Qs)</button>
     </div>
   </aside>
 
@@ -595,11 +596,11 @@
   <main>
     <div class="hero-banner">
       <h1>Anatomy &amp; Physiology Practice Midterm (Diagnostic Review)</h1>
-      <p>Practice across all 6 midterm units (Histology, Integumentary, Skeletal, Muscular, Nervous &amp; Senses, and Endocrine). Every question is tagged by concept so we can pinpoint exactly what to review before Thursday's exam.</p>
+      <p>Practice across all 6 midterm units (Histology, Integumentary, Skeletal, Muscular, Nervous &amp; Senses, and Endocrine). Every question is tagged by concept so your Personalized Review Hub automatically adapts to what you need before Thursday's exam.</p>
     </div>
 
     <div class="diag-notice">
-      <strong>Diagnostic Notice (Un-graded Check):</strong> This practice midterm is <strong>not for a grade</strong>. Answer on your own first so your data is accurate, click <strong>"Mark Unsure"</strong> whenever you feel stuck or are guessing, and click <strong>Submit Diagnostic Midterm</strong> at the bottom to send your concept data to Mr. Smith's tracker and unlock your personal study checklist.
+      <strong>Diagnostic Notice (Un-graded Check):</strong> This practice midterm is <strong>not for a grade</strong>. Select your name below, answer on your own first, click <strong>"Mark Unsure"</strong> whenever you feel stuck, and click <strong>Submit Diagnostic Midterm</strong> at the bottom to send your concept data to Mr. Smith's tracker and unlock your Personalized Review Hub.
     </div>
 
     <!-- DIAGNOSTIC REPORT PANEL (hidden until submit) -->
@@ -635,19 +636,23 @@
           <button class="pill-btn" type="button" onclick="sendSubmissionToSheet(true)">Update / Re-send to Tracker</button>
           <button class="btn-outline" type="button" onclick="copyReportSummary()">Copy Summary</button>
         </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid #e2e8f0;">
+          <a id="openReviewHubBtn" class="btn-primary" style="text-decoration:none; display:inline-block; background:#4338ca;" href="./anatomy_midterm_review.html" target="_blank">&#127919; Open My Personalized Review Hub</a>
+          <button class="btn-outline" type="button" style="border-color:#0f766e; color:#0f766e;" onclick="startNewAttempt(true)">&#128260; Retake Practice Midterm (New Questions)</button>
+        </div>
       </div>
     </section>
 
-    <!-- STUDENT INFO -->
+    <!-- STUDENT INFO (DROPDOWN FOR JUNE & JUSTIN) -->
     <section class="card">
       <div class="student-form">
         <div>
-          <label class="field-label" for="studentName">Student First &amp; Last Name</label>
-          <input type="text" id="studentName" list="studentNameList" placeholder="Enter your full name" oninput="saveStudentMeta()" />
-          <datalist id="studentNameList">
-            <option value="June"></option>
-            <option value="Justin Kim"></option>
-          </datalist>
+          <label class="field-label" for="studentName">Student Name</label>
+          <select id="studentName" onchange="onStudentSelectChange()">
+            <option value="">-- Select Student --</option>
+            <option value="June">June</option>
+            <option value="Justin">Justin</option>
+          </select>
         </div>
         <div>
           <label class="field-label" for="studentSection">Class Section</label>
@@ -687,7 +692,7 @@
     <section class="submit-bar" id="submitBar">
       <div>
         <div style="font-weight:700; font-size:1.05rem;">Ready to Check Your Midterm Readiness?</div>
-        <div style="font-size:0.85rem; color:#cbd5e1;" id="submitReadinessText">Complete all 67 items, then submit to log your diagnostic results to Mr. Smith's tracker and view missed concepts.</div>
+        <div style="font-size:0.85rem; color:#cbd5e1;" id="submitReadinessText">Complete all 67 items, then submit to log your diagnostic results to Mr. Smith's tracker and launch your Personalized Review Hub.</div>
       </div>
       <button class="btn-primary" type="button" id="submitBtn" onclick="submitDiagnosticMidterm()">Submit Diagnostic Midterm</button>
     </section>
@@ -702,6 +707,7 @@
 // =========================================================================
 const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzRX-NOgNCJQOptua1X1LJkt92CPDNsTviQH8gtTisnCZCH1PVxf19VlRSZZ7RZ9sHhw/exec";
 const STORAGE_KEY = "spas_anatomy_midterm_practice_v1";
+const LOCAL_DIAG_HISTORY_KEY = "spas_anatomy_midterm_diag_history_v1";
 
 const UNITS = {
   "U1": { name: "U1: Histology & Body Organization", short: "Histology", maxPts: 10 },
@@ -712,45 +718,41 @@ const UNITS = {
   "U6": { name: "U6: Endocrine System", short: "Endocrine", maxPts: 9 }
 };
 
+function normalizeStudentSelectValue(raw) {
+  const clean = String(raw || "").trim().toLowerCase();
+  if (!clean) return "";
+  if (clean.startsWith("june")) return "June";
+  if (clean.startsWith("justin")) return "Justin";
+  return "";
+}
+
 // =========================================================================
 // 2. CUSTOM INLINE SVGs FOR PART 1 MULTIPLE CHOICE
 // =========================================================================
-// SVG 1: Epithelial Microanatomy (Simple Columnar w/ Goblet Cell + Basement Membrane)
 const SVG_EPITHELIUM = `
 <svg width="360" height="175" viewBox="0 0 360 175">
   <rect x="6" y="6" width="348" height="163" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <!-- Underlying Connective Tissue -->
   <rect x="40" y="132" width="260" height="28" fill="#fef2f2" stroke="#94a3b8"/>
   <text x="170" y="150" font-size="10" fill="#64748b" text-anchor="middle">Underlying Connective Tissue (Blood Supply)</text>
-  <!-- Basement Membrane Z -->
   <rect x="40" y="123" width="260" height="9" fill="#f59e0b" stroke="#0f172a" stroke-width="1"/>
-  <!-- Apical Microvilli W & Columnar Cells Y -->
   <g fill="#dbeafe" stroke="#1e293b" stroke-width="1.3">
     <rect x="40" y="40" width="44" height="83"/>
     <rect x="84" y="40" width="44" height="83"/>
-    <!-- Goblet Cell X -->
     <path d="M128,40 L172,40 L166,85 Q155,95 155,123 L145,123 Q145,95 134,85 Z" fill="#fef9c3"/>
     <rect x="172" y="40" width="44" height="83"/>
     <rect x="216" y="40" width="44" height="83"/>
     <rect x="260" y="40" width="40" height="83"/>
   </g>
-  <!-- Microvilli brush border on top -->
   <path d="M40,40 Q44,32 48,40 Q52,32 56,40 Q60,32 64,40 Q68,32 72,40 Q76,32 80,40 Q84,32 88,40 Q92,32 96,40 Q100,32 104,40 Q108,32 112,40 Q116,32 120,40 Q124,32 128,40 M172,40 Q176,32 180,40 Q184,32 188,40 Q192,32 196,40 Q200,32 204,40 Q208,32 212,40 Q216,32 220,40 Q224,32 228,40 Q232,32 236,40 Q240,32 244,40 Q248,32 252,40 Q256,32 260,40 Q264,32 268,40 Q272,32 276,40 Q280,32 284,40 Q288,32 292,40 Q296,32 300,40" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-  <!-- Basal Oval Nuclei -->
   <g fill="#334155">
-    <ellipse cx="62" cy="102" rx="6" ry="11"/>
-    <ellipse cx="106" cy="102" rx="6" ry="11"/>
-    <ellipse cx="150" cy="111" rx="4" ry="7"/>
-    <ellipse cx="194" cy="102" rx="6" ry="11"/>
-    <ellipse cx="238" cy="102" rx="6" ry="11"/>
-    <ellipse cx="280" cy="102" rx="6" ry="11"/>
+    <ellipse cx="62" cy="102" rx="6" ry="11"/><ellipse cx="106" cy="102" rx="6" ry="11"/>
+    <ellipse cx="150" cy="111" rx="4" ry="7"/><ellipse cx="194" cy="102" rx="6" ry="11"/>
+    <ellipse cx="238" cy="102" rx="6" ry="11"/><ellipse cx="280" cy="102" rx="6" ry="11"/>
   </g>
-  <!-- Mucus granules in Goblet cell -->
   <g fill="#eab308" opacity="0.75">
     <circle cx="144" cy="54" r="4"/><circle cx="156" cy="56" r="4.5"/><circle cx="150" cy="68" r="4"/>
     <circle cx="143" cy="64" r="3.5"/><circle cx="157" cy="72" r="3.5"/>
   </g>
-  <!-- Callouts W, X, Y, Z -->
   <line x1="72" y1="33" x2="54" y2="19" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="44" cy="18" r="10" fill="#0f172a"/><text x="44" y="22" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">W</text>
   <line x1="150" y1="45" x2="150" y2="21" stroke="#0f172a" stroke-width="1.3"/>
@@ -761,54 +763,38 @@ const SVG_EPITHELIUM = `
   <circle cx="332" cy="127" r="10" fill="#b45309"/><text x="332" y="131" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Z</text>
 </svg>`;
 
-// SVG 2: Skin Cross Section (1=Hair Shaft, 2=Epidermis, 3=Sebaceous Gland, 4=Sweat Gland, 5=Hypodermis)
 const SVG_SKIN = `
 <svg width="360" height="215" viewBox="0 0 360 215">
   <rect x="6" y="6" width="348" height="203" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <!-- Skin layers -->
-  <!-- Epidermis (wavy bottom) -->
   <path d="M55,58 L275,58 L275,84 Q255,76 235,84 Q215,92 195,84 Q175,76 155,84 Q135,92 115,84 Q95,76 75,84 L55,84 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2"/>
-  <!-- Dermis -->
   <path d="M55,84 L75,84 Q95,76 115,84 Q135,92 155,84 Q175,76 195,84 Q215,92 235,84 Q255,76 275,84 L275,155 L55,155 Z" fill="#fecaca" stroke="#991b1b" stroke-width="1.1"/>
-  <!-- Hypodermis adipose layer -->
   <rect x="55" y="155" width="220" height="40" fill="#fef08a" stroke="#a16207" stroke-width="1.2"/>
   <g fill="#fde047" stroke="#ca8a04" stroke-width="0.9">
     <circle cx="72" cy="175" r="10"/><circle cx="95" cy="175" r="10"/><circle cx="118" cy="175" r="10"/>
     <circle cx="141" cy="175" r="10"/><circle cx="164" cy="175" r="10"/><circle cx="187" cy="175" r="10"/>
     <circle cx="210" cy="175" r="10"/><circle cx="233" cy="175" r="10"/><circle cx="256" cy="175" r="10"/>
   </g>
-  <!-- Hair follicle + Hair shaft (1) -->
   <path d="M126,142 Q132,150 138,142 L141,62 L131,14 L125,14 L127,62 Z" fill="#475569" stroke="#0f172a" stroke-width="1.2"/>
-  <!-- Sebaceous Gland (3) attached to follicle -->
   <path d="M139,94 Q162,88 164,104 Q162,118 140,111 Z" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>
   <circle cx="151" cy="100" r="2.5" fill="#d97706"/><circle cx="155" cy="106" r="2.5" fill="#d97706"/>
-  <!-- Coiled Eccrine Sweat Gland (4) -->
   <path d="M214,58 L214,122 C202,126 202,140 214,142 C226,144 226,128 214,132 C204,135 207,148 220,145" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
-  <!-- Callouts 1..5 -->
   <line x1="128" y1="30" x2="90" y2="24" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="78" cy="24" r="10" fill="#0f172a"/><text x="78" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
-
   <line x1="275" y1="70" x2="306" y2="70" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="318" cy="70" r="10" fill="#0f172a"/><text x="318" y="74" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
-
   <line x1="158" y1="103" x2="306" y2="103" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="318" cy="103" r="10" fill="#0f766e"/><text x="318" y="107" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
-
   <line x1="224" y1="136" x2="306" y2="136" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="318" cy="136" r="10" fill="#1d4ed8"/><text x="318" y="140" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
-
   <line x1="275" y1="175" x2="306" y2="175" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="318" cy="175" r="10" fill="#b45309"/><text x="318" y="179" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
 </svg>`;
 
-// SVG 3: Neuron Diagram (P=Dendrites, Q=Cell Body/Soma, R=Myelin Sheath, S=Node of Ranvier, T=Axon Terminals)
 const SVG_NEURON = `
 <svg width="420" height="165" viewBox="0 0 420 165">
   <rect x="6" y="6" width="408" height="153" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <!-- Soma Q -->
   <polygon points="95,62 122,76 122,94 95,108 72,96 72,74" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.6"/>
   <circle cx="96" cy="85" r="10" fill="#1e3a8a"/>
-  <!-- Dendrites P -->
   <g stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round">
     <path d="M72,74 L46,54 M58,63 L42,67 M46,54 L36,42 M46,54 L53,39"/>
     <path d="M72,85 L38,85 M52,85 L40,95 M52,85 L43,75"/>
@@ -816,86 +802,62 @@ const SVG_NEURON = `
     <path d="M95,62 L88,40 M88,40 L76,29 M88,40 L99,28"/>
     <path d="M95,108 L90,130 M90,130 L78,142 M90,130 L103,141"/>
   </g>
-  <!-- Axon shaft -->
   <line x1="122" y1="85" x2="345" y2="85" stroke="#1e293b" stroke-width="4"/>
-  <!-- Myelin Sheath segments R -->
   <g fill="#fde68a" stroke="#b45309" stroke-width="1.4">
     <rect x="136" y="73" width="44" height="24" rx="8"/>
     <rect x="192" y="73" width="44" height="24" rx="8"/>
     <rect x="248" y="73" width="44" height="24" rx="8"/>
     <rect x="304" y="73" width="38" height="24" rx="8"/>
   </g>
-  <!-- Axon Terminals T -->
   <g stroke="#1e293b" stroke-width="2" fill="none">
-    <path d="M345,85 L378,62 M365,71 L384,74"/>
-    <path d="M345,85 L386,85"/>
-    <path d="M345,85 L378,108 M365,99 L384,96"/>
+    <path d="M345,85 L378,62 M365,71 L384,74"/><path d="M345,85 L386,85"/><path d="M345,85 L378,108 M365,99 L384,96"/>
   </g>
   <g fill="#0f766e">
     <circle cx="380" cy="61" r="3.5"/><circle cx="386" cy="74" r="3.5"/><circle cx="388" cy="85" r="3.5"/>
     <circle cx="386" cy="96" r="3.5"/><circle cx="380" cy="109" r="3.5"/>
   </g>
-  <!-- Callouts P, Q, R, S, T -->
   <line x1="46" y1="45" x2="26" y2="28" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="22" cy="24" r="10" fill="#0f172a"/><text x="22" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">P</text>
-
   <line x1="96" y1="95" x2="120" y2="132" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="126" cy="138" r="10" fill="#1d4ed8"/><text x="126" y="142" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Q</text>
-
   <line x1="214" y1="73" x2="214" y2="34" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="214" cy="24" r="10" fill="#b45309"/><text x="214" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">R</text>
-
   <line x1="242" y1="89" x2="242" y2="130" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="242" cy="138" r="10" fill="#0f766e"/><text x="242" y="142" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">S</text>
-
   <line x1="382" y1="60" x2="394" y2="34" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="395" cy="24" r="10" fill="#0f172a"/><text x="395" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">T</text>
 </svg>`;
 
-// SVG 4: Mid-Sagittal Brain & Pituitary (1=Cerebral lobe, 2=Corpus callosum, 3=Hypothalamus, 4=Pituitary gland, 5=Cerebellum, 6=Brain stem)
 const SVG_BRAIN = `
 <svg width="370" height="215" viewBox="0 0 370 215">
   <rect x="6" y="6" width="358" height="203" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-  <!-- Outer Cerebrum silhouette -->
   <path d="M84,126 C64,122 56,98 68,72 C82,40 128,22 182,22 C240,22 276,50 282,92 C284,112 270,126 250,130 C236,132 222,124 206,122 L145,122 C125,134 100,132 84,126 Z" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
-  <!-- Corpus Callosum (2) -->
   <path d="M112,92 C114,68 142,58 182,60 C216,62 232,74 234,94 C226,96 220,90 214,82 C204,74 162,72 134,82 C124,86 118,96 112,92 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
-  <!-- Thalamus oval -->
   <ellipse cx="176" cy="98" rx="22" ry="13" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
-  <!-- Hypothalamus (3) -->
   <path d="M148,104 Q158,120 144,126 L138,116 Q142,108 148,104 Z" fill="#99f6e4" stroke="#0f766e" stroke-width="1.4"/>
-  <!-- Pituitary Gland (4) hanging via infundibulum -->
   <line x1="143" y1="125" x2="140" y2="136" stroke="#be123c" stroke-width="2"/>
   <ellipse cx="140" cy="144" rx="11" ry="8" fill="#fecdd3" stroke="#be123c" stroke-width="1.6"/>
-  <!-- Brain Stem (6) -->
   <path d="M174,112 L196,114 C202,130 202,148 198,192 L176,192 C178,162 174,142 168,126 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
-  <!-- Cerebellum (5) -->
   <path d="M204,132 C226,122 260,126 266,148 C270,168 242,182 214,174 C204,170 200,148 204,132 Z" fill="#ddd6fe" stroke="#5b21b6" stroke-width="1.5"/>
   <path d="M210,152 L248,142 M214,152 L246,158 M222,150 L236,134" stroke="#6d28d9" stroke-width="1.2"/>
-  <!-- Callouts 1..6 -->
   <line x1="94" y1="54" x2="54" y2="38" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="44" cy="36" r="10" fill="#0f172a"/><text x="44" y="40" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
-
   <line x1="184" y1="64" x2="294" y2="34" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="306" cy="32" r="10" fill="#b45309"/><text x="306" y="36" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
-
   <line x1="142" y1="115" x2="56" y2="115" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="44" cy="115" r="10" fill="#0f766e"/><text x="44" y="119" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
-
   <line x1="129" y1="146" x2="56" y2="156" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="44" cy="156" r="10" fill="#be123c"/><text x="44" y="160" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
-
   <line x1="258" y1="152" x2="296" y2="152" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="308" cy="152" r="10" fill="#6d28d9"/><text x="308" y="156" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
-
   <line x1="194" y1="182" x2="296" y2="186" stroke="#0f172a" stroke-width="1.3"/>
   <circle cx="308" cy="186" r="10" fill="#334155"/><text x="308" y="190" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
 </svg>`;
 
 // =========================================================================
-// 3. PART 1 MULTIPLE CHOICE QUESTIONS (50 CONCEPT-TAGGED QUESTIONS)
+// 3. PART 1 MULTIPLE CHOICE BANK (50 QUESTIONS × FORM A + FORM B ALT)
 // =========================================================================
-const MC_QUESTIONS = [
+const BASE_MC_BANK = [
   // ================= UNIT 1: HISTOLOGY & BODY ORGANIZATION (Q1–Q10) =================
   {
     id: "Q1", unit: "U1", concept: "4 Primary Tissue Categories", pts: 1,
@@ -907,7 +869,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Connective, vascular, cartilaginous, and muscular" }
     ],
     ans: "A",
-    explain: "All human organs are constructed from the 4 primary tissues: epithelial, connective, muscular, and nervous. Vascular, skeletal, adipose, and osseous are subtypes of connective tissue."
+    explain: "All human organs are constructed from the 4 primary tissues: epithelial, connective, muscular, and nervous. Vascular, skeletal, adipose, and osseous are subtypes of connective tissue.",
+    alt: {
+      prompt: "A histology student sorts tissue slides into the 4 fundamental human body tissue categories. Which tissue below is <strong>NOT</strong> one of the 4 primary categories, because it is actually a subtype of connective tissue?",
+      options: [
+        { k: "A", t: "Epithelial tissue" },
+        { k: "B", t: "Muscular tissue" },
+        { k: "C", t: "Cartilage / osseous tissue" },
+        { k: "D", t: "Nervous tissue" }
+      ],
+      ans: "C",
+      explain: "Cartilage and bone (osseous) are specialized connective tissues, alongside epithelial, muscular, and nervous tissues."
+    }
   },
   {
     id: "Q2", unit: "U1", concept: "Epithelial Classification & Goblet Cells", pts: 1,
@@ -920,7 +893,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Transitional epithelium" }
     ],
     ans: "C",
-    explain: "Figure A shows a single row (simple) of tall, brick-like cells (columnar) interspersed with mucus-secreting goblet cells (X) — classic simple columnar epithelium."
+    explain: "Figure A shows a single row (simple) of tall, brick-like cells (columnar) interspersed with mucus-secreting goblet cells (X) — classic simple columnar epithelium.",
+    alt: {
+      prompt: "Look at <strong>Figure A</strong> above. What is the specific name and role of the pale chalice-shaped cell labeled <strong>X</strong> tucked between cells <strong>Y</strong>?",
+      options: [
+        { k: "A", t: "Osteocyte &mdash; mineralizes the tissue" },
+        { k: "B", t: "Goblet cell &mdash; secretes lubricating protective mucus onto the free surface" },
+        { k: "C", t: "Melanocyte &mdash; shields epithelial nuclei from ultraviolet rays" },
+        { k: "D", t: "Fibrocyte &mdash; anchors collagen fibers inside blood plasma" }
+      ],
+      ans: "B",
+      explain: "Structure X is a unicellular exocrine goblet cell releasing mucus onto the apical surface (W) to protect and lubricate the intestinal or respiratory lining."
+    }
   },
   {
     id: "Q3", unit: "U1", concept: "Epithelial Polarity & Basement Membrane", pts: 1,
@@ -932,7 +916,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Z (basal lamina anchor)" }
     ],
     ans: "D",
-    explain: "Structure Z is the acellular basement membrane sitting between the basal surface of epithelial cells and the vascular connective tissue beneath."
+    explain: "Structure Z is the acellular basement membrane sitting between the basal surface of epithelial cells and the vascular connective tissue beneath.",
+    alt: {
+      prompt: "Because the epithelial cells (<strong>Y</strong>) in <strong>Figure A</strong> have no direct blood vessels of their own (avascular), how do they stay alive? Across which surface and structure do nutrients diffuse from below?",
+      options: [
+        { k: "A", t: "Across the apical free surface (W) directly from food waste" },
+        { k: "B", t: "Across the basal surface and basement membrane (Z) from capillaries in the underlying connective tissue" },
+        { k: "C", t: "Through hollow excretory ducts inside goblet cells (X)" },
+        { k: "D", t: "Through neuroglia spanning the epidermis" }
+      ],
+      ans: "B",
+      explain: "Epithelial tissues are avascular; oxygen and nutrients diffuse upward from underlying vascular connective tissue across the basement membrane (Z) into the basal cell surface."
+    }
   },
   {
     id: "Q4", unit: "U1", concept: "Simple vs. Stratified Epithelial Function", pts: 1,
@@ -944,7 +939,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Simple squamous epithelium is rich in blood vessels, whereas stratified squamous is avascular." }
     ],
     ans: "B",
-    explain: "One ultra-thin flat layer (simple squamous) minimizes diffusion distance; many stacked layers (stratified squamous) resist mechanical wear and sloughing."
+    explain: "One ultra-thin flat layer (simple squamous) minimizes diffusion distance; many stacked layers (stratified squamous) resist mechanical wear and sloughing.",
+    alt: {
+      prompt: "Kidney tubules specialize in rapid secretion and filtration, whereas the tough outer layer of skin must withstand constant scraping. Which pair of epithelial tissues fits these two locations?",
+      options: [
+        { k: "A", t: "Kidney tubules = simple cuboidal; outer skin = stratified squamous" },
+        { k: "B", t: "Kidney tubules = stratified squamous; outer skin = simple squamous" },
+        { k: "C", t: "Kidney tubules = transitional; outer skin = pseudostratified columnar" },
+        { k: "D", t: "Kidney tubules = stratified columnar; outer skin = simple cuboidal" }
+      ],
+      ans: "A",
+      explain: "Single-layered simple cuboidal cells excel at secretion/absorption in kidney tubules, while multi-layered stratified squamous provides heavy protection on skin."
+    }
   },
   {
     id: "Q5", unit: "U1", concept: "Transitional vs. Pseudostratified Epithelium", pts: 1,
@@ -956,7 +962,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Simple columnar epithelium; pseudostratified epithelium" }
     ],
     ans: "A",
-    explain: "Pseudostratified ciliated columnar epithelium (e.g., trachea) looks falsely layered because nuclei sit at varying heights. Transitional epithelium lines the urinary bladder and flattens under stretch."
+    explain: "Pseudostratified ciliated columnar epithelium (e.g., trachea) looks falsely layered because nuclei sit at varying heights. Transitional epithelium lines the urinary bladder and flattens under stretch.",
+    alt: {
+      prompt: "Which organ relies specifically on <strong>transitional epithelium</strong> so its lining can stretch smoothly from plump, rounded apical cells into flat cells without tearing as volume increases?",
+      options: [
+        { k: "A", t: "The trachea (windpipe)" },
+        { k: "B", t: "The air sacs (alveoli) of the lungs" },
+        { k: "C", t: "The urinary bladder and ureters" },
+        { k: "D", t: "The oral cavity and tongue" }
+      ],
+      ans: "C",
+      explain: "Transitional epithelium is uniquely specialized for distensible urinary organs (bladder and ureters)."
+    }
   },
   {
     id: "Q6", unit: "U1", concept: "Exocrine Modes: Merocrine, Apocrine & Holocrine", pts: 1,
@@ -968,7 +985,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Endocrine secretion" }
     ],
     ans: "C",
-    explain: "Holocrine glands discharge whole ruptured cells as their secretion. Merocrine uses exocytosis (cell stays intact), and apocrine pinches off only the apical tip of the cytoplasm."
+    explain: "Holocrine glands discharge whole ruptured cells as their secretion. Merocrine uses exocytosis (cell stays intact), and apocrine pinches off only the apical tip of the cytoplasm.",
+    alt: {
+      prompt: "Contrast exocrine secretion mechanisms: a sweat gland that releases watery fluid by vesicle exocytosis <strong>without losing any cytoplasm</strong> uses ______ secretion, whereas a gland that pinches off its outer apical tip uses ______ secretion.",
+      options: [
+        { k: "A", t: "holocrine; merocrine" },
+        { k: "B", t: "merocrine; apocrine" },
+        { k: "C", t: "endocrine; holocrine" },
+        { k: "D", t: "apocrine; merocrine" }
+      ],
+      ans: "B",
+      explain: "Merocrine glands (eccrine sweat, salivary, pancreas) release products via exocytosis with zero cell damage; apocrine glands pinch off part of the apical cytoplasm."
+    }
   },
   {
     id: "Q7", unit: "U1", concept: "Exocrine vs. Endocrine Glands", pts: 1,
@@ -980,7 +1008,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Only endocrine glands are derived from epithelial tissue." }
     ],
     ans: "B",
-    explain: "Exocrine glands use ducts to release products onto epithelial surfaces or into cavities; endocrine glands are ductless and release hormones directly into capillaries."
+    explain: "Exocrine glands use ducts to release products onto epithelial surfaces or into cavities; endocrine glands are ductless and release hormones directly into capillaries.",
+    alt: {
+      prompt: "A lab slide shows clusters of secretory cells surrounded densely by capillaries, with <strong>no ducts visible anywhere</strong>. What type of gland are you observing, and what does it secrete?",
+      options: [
+        { k: "A", t: "An exocrine gland secreting sweat onto skin" },
+        { k: "B", t: "An endocrine gland secreting hormones directly into interstitial fluid/blood" },
+        { k: "C", t: "A holocrine oil gland emptying into hair follicles" },
+        { k: "D", t: "A goblet cell releasing digestive bile into a duct" }
+      ],
+      ans: "B",
+      explain: "Endocrine glands are ductless and release chemical hormones straight into the surrounding vascular capillary network."
+    }
   },
   {
     id: "Q8", unit: "U1", concept: "Cell Transport, Mitosis & Protein Synthesis", pts: 1,
@@ -992,7 +1031,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Passive transport &rarr; pumping molecules from low concentration to high concentration using ATP" }
     ],
     ans: "D",
-    explain: "Passive transport moves solutes down a concentration gradient (high &rarr; low) without ATP. Moving molecules from low &rarr; high concentration using ATP is active transport."
+    explain: "Passive transport moves solutes down a concentration gradient (high &rarr; low) without ATP. Moving molecules from low &rarr; high concentration using ATP is active transport.",
+    alt: {
+      prompt: "When oxygen molecules diffuse smoothly across a capillary wall from high concentration in blood to lower concentration inside tissue cells without spending cellular ATP, what process is occurring?",
+      options: [
+        { k: "A", t: "Active transport" },
+        { k: "B", t: "Passive transport (diffusion)" },
+        { k: "C", t: "Translation" },
+        { k: "D", t: "Mitosis" }
+      ],
+      ans: "B",
+      explain: "Movement of molecules down a concentration gradient (high &rarr; low) without ATP energy is passive transport."
+    }
   },
   {
     id: "Q9", unit: "U1", concept: "Anatomical Planes, Body Cavities & Serosa", pts: 1,
@@ -1004,7 +1054,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Frontal (coronal) plane; serous fluid" }
     ],
     ans: "A",
-    explain: "A frontal (coronal) plane divides anterior from posterior (midsagittal splits equal left/right; transverse splits superior/inferior). Visceral serosa covers the organ itself, whereas parietal serosa lines the cavity wall."
+    explain: "A frontal (coronal) plane divides anterior from posterior (midsagittal splits equal left/right; transverse splits superior/inferior). Visceral serosa covers the organ itself, whereas parietal serosa lines the cavity wall.",
+    alt: {
+      prompt: "A CT scan slices horizontally through the abdomen to produce top (superior) and bottom (inferior) views inside the major anterior trunk cavity housing both thoracic and abdominopelvic organs. Identify the plane and broadest cavity.",
+      options: [
+        { k: "A", t: "Midsagittal plane; pleural cavity" },
+        { k: "B", t: "Transverse plane; ventral body cavity" },
+        { k: "C", t: "Frontal plane; mediastinum" },
+        { k: "D", t: "Oblique plane; dorsal cranial cavity" }
+      ],
+      ans: "B",
+      explain: "A transverse (horizontal) plane separates superior from inferior portions, and the ventral body cavity encompasses both the thoracic and abdominopelvic subdivisions."
+    }
   },
   {
     id: "Q10", unit: "U1", concept: "Connective Tissue Cells & Ground Substance", pts: 1,
@@ -1016,7 +1077,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Dense regular CT &rarr; chondrocytes filled with large oil droplets" }
     ],
     ans: "A",
-    explain: "Cartilage contains chondrocytes in a resilient gel matrix; bone contains osteocytes in calcified hydroxyapatite; adipose cells store large lipid droplets; fibrocytes build collagen/elastin fibers in dense CT."
+    explain: "Cartilage contains chondrocytes in a resilient gel matrix; bone contains osteocytes in calcified hydroxyapatite; adipose cells store large lipid droplets; fibrocytes build collagen/elastin fibers in dense CT.",
+    alt: {
+      prompt: "Under the microscope, you see closely packed collagen and elastin fiber bundles produced by spindle-shaped cells (<strong>fibrocytes</strong>) built to withstand pulling tension along one direction, such as in a tendon. Which connective tissue is this?",
+      options: [
+        { k: "A", t: "Connective tissue proper (dense regular CT)" },
+        { k: "B", t: "Adipose tissue filled with triglyceride droplets" },
+        { k: "C", t: "Blood (vascular tissue)" },
+        { k: "D", t: "Calcified bone tissue" }
+      ],
+      ans: "A",
+      explain: "Connective tissue proper (loose/dense) relies on fibrocytes secreting collagen and elastin protein threads within ground substance."
+    }
   },
 
   // ================= UNIT 2: INTEGUMENTARY SYSTEM (Q11–Q18) =================
@@ -1030,7 +1102,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Epidermis &rarr; hypodermis &rarr; dermis" }
     ],
     ans: "B",
-    explain: "From superficial to deep, the order is epidermis (outer stratified epithelial barrier), dermis (connective tissue layer), and hypodermis (subcutaneous adipose anchor)."
+    explain: "From superficial to deep, the order is epidermis (outer stratified epithelial barrier), dermis (connective tissue layer), and hypodermis (subcutaneous adipose anchor).",
+    alt: {
+      prompt: "Which deep layer under the true skin consists mainly of adipose and loose connective tissue to insulate heat, store energy, and attach the skin to underlying muscle or bone?",
+      options: [
+        { k: "A", t: "Stratum corneum" },
+        { k: "B", t: "Epidermis" },
+        { k: "C", t: "Hypodermis (subcutaneous layer)" },
+        { k: "D", t: "Dermal papillae" }
+      ],
+      ans: "C",
+      explain: "The hypodermis sits beneath the dermis, providing fat insulation, shock absorption, and anchoring to muscle/bone."
+    }
   },
   {
     id: "Q12", unit: "U2", concept: "Epidermal Strata (Basale to Corneum)", pts: 1,
@@ -1042,7 +1125,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Stratum corneum" }
     ],
     ans: "D",
-    explain: "The stratum corneum is the thick outermost sheet of dead keratinized cells continually shed and replaced by cell division in the deep stratum basale."
+    explain: "The stratum corneum is the thick outermost sheet of dead keratinized cells continually shed and replaced by cell division in the deep stratum basale.",
+    alt: {
+      prompt: "As epidermal cells are pushed upward from the mitotically dividing <strong>stratum basale</strong> toward the surface, through which intermediate layers do they pass <em>before</em> forming the dead outer <strong>stratum corneum</strong>?",
+      options: [
+        { k: "A", t: "Stratum spinosum then stratum granulosum" },
+        { k: "B", t: "Hypodermis then dermis" },
+        { k: "C", t: "Stratum corneum then dermal papillae" },
+        { k: "D", t: "Periosteum then trabeculae" }
+      ],
+      ans: "A",
+      explain: "Moving upward in thick/regular epidermis: stratum basale &rarr; stratum spinosum &rarr; stratum granulosum &rarr; stratum corneum."
+    }
   },
   {
     id: "Q13", unit: "U2", concept: "Melanocytes & UV Radiation Defense", pts: 1,
@@ -1054,7 +1148,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Chondrocytes" }
     ],
     ans: "C",
-    explain: "Melanocytes synthesize melanin and transfer pigment granules to neighboring keratinocytes to form a protective UV umbrella over nuclei."
+    explain: "Melanocytes synthesize melanin and transfer pigment granules to neighboring keratinocytes to form a protective UV umbrella over nuclei.",
+    alt: {
+      prompt: "Why does sunlight exposure cause skin tanning? Which cellular action inside the deep epidermis explains this adaptive protective response?",
+      options: [
+        { k: "A", t: "Sebaceous glands flood the stratum corneum with brown oil droplets." },
+        { k: "B", t: "Melanocytes produce extra melanin pigment granules to absorb UV radiation and guard DNA." },
+        { k: "C", t: "Sweat glands pump extra red blood cells into the epidermis." },
+        { k: "D", t: "Dermal papillae flatten out completely under heat." }
+      ],
+      ans: "B",
+      explain: "UV light stimulates melanocytes to produce more melanin, which caps surrounding keratinocytes' nuclei against UV-induced DNA mutations."
+    }
   },
   {
     id: "Q14", unit: "U2", concept: "Dermis Structures & Vascularity", pts: 1,
@@ -1066,7 +1171,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Melanocytes seal blood vessels inside the epidermis unless bone is exposed." }
     ],
     ans: "A",
-    explain: "The epidermis is avascular epithelium; bleeding and sharp pain indicate the cut penetrated into the vascular, innervated dermis."
+    explain: "The epidermis is avascular epithelium; bleeding and sharp pain indicate the cut penetrated into the vascular, innervated dermis.",
+    alt: {
+      prompt: "During a workout, thermoregulatory capillaries dilate to radiate heat while sweat glands pump cooling sweat to pores. Which major skin layer houses both these blood vessels and sweat glands?",
+      options: [
+        { k: "A", t: "Stratum corneum" },
+        { k: "B", t: "Epidermis" },
+        { k: "C", t: "Dermis" },
+        { k: "D", t: "Keratin matrix" }
+      ],
+      ans: "C",
+      explain: "The dermis is the thick connective tissue layer housing blood vessels, sensory receptors, hair follicles, sebaceous glands, and sweat glands."
+    }
   },
   {
     id: "Q15", unit: "U2", concept: "Skin Diagram: Sebaceous & Sweat Glands", pts: 1,
@@ -1079,7 +1195,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Structure 5" }
     ],
     ans: "B",
-    explain: "Structure 3 is the sebaceous (oil) gland opening directly into the hair follicle (Structure 4 is the coiled eccrine sweat gland opening to a skin pore)."
+    explain: "Structure 3 is the sebaceous (oil) gland opening directly into the hair follicle (Structure 4 is the coiled eccrine sweat gland opening to a skin pore).",
+    alt: {
+      prompt: "In <strong>Figure B</strong> above, which numbered coiled gland helps lower body temperature during exercise by releasing watery fluid onto the skin surface?",
+      options: [
+        { k: "A", t: "Structure 1 (hair shaft)" },
+        { k: "B", t: "Structure 3 (sebaceous gland)" },
+        { k: "C", t: "Structure 4 (coiled sweat gland)" },
+        { k: "D", t: "Structure 5 (adipose cushion)" }
+      ],
+      ans: "C",
+      explain: "Structure 4 is the coiled eccrine sweat gland extending through the dermis to an epidermal sweat pore for evaporative cooling."
+    }
   },
   {
     id: "Q16", unit: "U2", concept: "Skin Diagram: Hair Shaft & Hypodermis", pts: 1,
@@ -1091,7 +1218,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Hair shaft = 3; Hypodermis = 5" }
     ],
     ans: "A",
-    explain: "Structure 1 is the hair shaft projecting above the epidermis (2), and Structure 5 is the subcutaneous adipose hypodermis."
+    explain: "Structure 1 is the hair shaft projecting above the epidermis (2), and Structure 5 is the subcutaneous adipose hypodermis.",
+    alt: {
+      prompt: "Using <strong>Figure B</strong> above, identify which structure is composed of protective keratinized <strong>epidermis</strong> (Structure ___) and which yellow lobular layer anchors skin to muscle beneath (Structure ___).",
+      options: [
+        { k: "A", t: "Epidermis = 3; Muscle anchor = 4" },
+        { k: "B", t: "Epidermis = 2; Muscle anchor = 5" },
+        { k: "C", t: "Epidermis = 1; Muscle anchor = 2" },
+        { k: "D", t: "Epidermis = 5; Muscle anchor = 1" }
+      ],
+      ans: "B",
+      explain: "Structure 2 is the superficial epidermis, and Structure 5 is the fatty hypodermis anchoring skin to deeper muscle/bone."
+    }
   },
   {
     id: "Q17", unit: "U2", concept: "Dermal Papillae & Fingerprints", pts: 1,
@@ -1103,7 +1241,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Epiphyseal plates; nail cuticles" }
     ],
     ans: "B",
-    explain: "Dermal papillae interlock the dermis and epidermis and elevate overlying epidermal ridges on palms/fingers to create fingerprints for grip."
+    explain: "Dermal papillae interlock the dermis and epidermis and elevate overlying epidermal ridges on palms/fingers to create fingerprints for grip.",
+    alt: {
+      prompt: "Forensic investigators use unique friction ridges on fingertips to identify individuals. Which structural feature at the dermis&ndash;epidermis junction pushes the overlying epidermis into those permanent ridge patterns?",
+      options: [
+        { k: "A", t: "Dermal papillae" },
+        { k: "B", t: "Subcutaneous adipocytes" },
+        { k: "C", t: "Haversian canals" },
+        { k: "D", t: "Golgi vesicles" }
+      ],
+      ans: "A",
+      explain: "The wavy dermal papillae project upward from the dermis to prevent slipping between layers and create lifelong fingerprint ridges."
+    }
   },
   {
     id: "Q18", unit: "U2", concept: "Hair & Nail Keratin Matrix Anatomy", pts: 1,
@@ -1115,7 +1264,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "The exposed nail plate contains active blood capillaries, which is why trimming nails causes bleeding." }
     ],
     ans: "D",
-    explain: "Like the hair shaft, the visible nail plate consists of dead keratinized cells without blood vessels; the pink tint comes from capillaries in the underlying nail bed."
+    explain: "Like the hair shaft, the visible nail plate consists of dead keratinized cells without blood vessels; the pink tint comes from capillaries in the underlying nail bed.",
+    alt: {
+      prompt: "Compare human hair and fingernails: what do <strong>both</strong> accessory structures share in common?",
+      options: [
+        { k: "A", t: "Both grow from a dividing matrix, contain hard keratin, have cuticles, and protect exposed surfaces." },
+        { k: "B", t: "Both are built from calcified hydroxyapatite cartilage." },
+        { k: "C", t: "Both secrete watery sweat directly out of their tips." },
+        { k: "D", t: "Both are formed entirely from involuntary smooth muscle." }
+      ],
+      ans: "A",
+      explain: "Hair and nails are both epidermal derivatives made of hard keratin that grow from a proximal matrix and feature protective cuticles."
+    }
   },
 
   // ================= UNIT 3: SKELETAL SYSTEM & DIRECTIONS (Q19–Q27) =================
@@ -1129,7 +1289,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Storing minerals (calcium/phosphate) and producing blood cells in bone marrow" }
     ],
     ans: "C",
-    explain: "The 5 skeletal functions are support, protection, movement leverage, mineral/fat storage, and hematopoiesis (blood cell formation). Generating nerve impulses belongs to the nervous system."
+    explain: "The 5 skeletal functions are support, protection, movement leverage, mineral/fat storage, and hematopoiesis (blood cell formation). Generating nerve impulses belongs to the nervous system.",
+    alt: {
+      prompt: "Beyond serving as a rigid frame and protecting organs, which critical physiological role do bones perform inside red bone marrow?",
+      options: [
+        { k: "A", t: "Synthesizing keratin for the epidermis" },
+        { k: "B", t: "Manufacturing red and white blood cells (hematopoiesis)" },
+        { k: "C", t: "Secreting insulin and glucagon" },
+        { k: "D", t: "Digesting dietary fats via ducts" }
+      ],
+      ans: "B",
+      explain: "Red bone marrow manufactures red blood cells, white blood cells, and platelets (hematopoiesis)."
+    }
   },
   {
     id: "Q20", unit: "U3", concept: "Bone Shape Classifications", pts: 1,
@@ -1141,7 +1312,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Patella = flat; vertebra = sesamoid" }
     ],
     ans: "A",
-    explain: "The patella is a classic sesamoid bone formed inside a tendon; vertebrae have complex, asymmetrical shapes classified as irregular bones."
+    explain: "The patella is a classic sesamoid bone formed inside a tendon; vertebrae have complex, asymmetrical shapes classified as irregular bones.",
+    alt: {
+      prompt: "Match three bones from the lab skeleton to their correct bone shape classifications: <strong>femur</strong>, <strong>sternum</strong>, and <strong>carpals (wrist bones)</strong>.",
+      options: [
+        { k: "A", t: "Femur = long; sternum = flat; carpals = short" },
+        { k: "B", t: "Femur = irregular; sternum = short; carpals = long" },
+        { k: "C", t: "Femur = long; sternum = sesamoid; carpals = irregular" },
+        { k: "D", t: "Femur = flat; sternum = long; carpals = sesamoid" }
+      ],
+      ans: "A",
+      explain: "Limb bones like the femur/humerus/phalanges are long bones; thin broad protective bones like the sternum/skull are flat; cube-shaped wrist/ankle bones are short."
+    }
   },
   {
     id: "Q21", unit: "U3", concept: "Long Bone Anatomy & Epiphyseal Plate", pts: 1,
@@ -1153,7 +1335,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Haversian canal" }
     ],
     ans: "B",
-    explain: "The epiphyseal plate is the cartilage disc between the diaphysis (shaft) and epiphyses where longitudinal bone lengthening takes place during childhood."
+    explain: "The epiphyseal plate is the cartilage disc between the diaphysis (shaft) and epiphyses where longitudinal bone lengthening takes place during childhood.",
+    alt: {
+      prompt: "On a long bone like the humerus, distinguish its regions: the central hollow shaft is the ______, the tough outer fibrous covering where tendons attach is the ______, and the hollow interior storing yellow marrow is the ______.",
+      options: [
+        { k: "A", t: "epiphysis; trabecula; Haversian canal" },
+        { k: "B", t: "diaphysis; periosteum; medullary cavity" },
+        { k: "C", t: "medullary cavity; diaphysis; periosteum" },
+        { k: "D", t: "periosteum; epiphysis; epiphyseal plate" }
+      ],
+      ans: "B",
+      explain: "Long bones feature a compact-bone diaphysis shaft surrounding the medullary cavity, flared epiphyses at the ends, and an outer vascular periosteum membrane."
+    }
   },
   {
     id: "Q22", unit: "U3", concept: "Compact Bone (Osteons) vs. Spongy Bone (Trabeculae)", pts: 1,
@@ -1165,7 +1358,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Compact bone &rarr; made solely of hyaline cartilage; Spongy bone &rarr; made solely of yellow fat" }
     ],
     ans: "B",
-    explain: "Compact bone is organized into dense cylindrical osteons (concentric lamellae surrounding a vascular Haversian canal). Spongy bone forms needle-like trabeculae beams housing red bone marrow (site of RBC production alongside marrow cavities)."
+    explain: "Compact bone is organized into dense cylindrical osteons (concentric lamellae surrounding a vascular Haversian canal). Spongy bone forms needle-like trabeculae beams housing red bone marrow (site of RBC production alongside marrow cavities).",
+    alt: {
+      prompt: "How do living <strong>osteocytes</strong> trapped inside dense compact bone receive oxygen and nutrients? They rely on blood vessels running through the central:",
+      options: [
+        { k: "A", t: "Haversian canal at the core of each concentric-ring osteon" },
+        { k: "B", t: "Synovial cavity of the knee" },
+        { k: "C", t: "Stratum corneum" },
+        { k: "D", t: "Spongy epiphyseal disc only" }
+      ],
+      ans: "A",
+      explain: "In compact bone, concentric rings of matrix (lamellae) wrap around a central Haversian canal carrying blood vessels and nerves."
+    }
   },
   {
     id: "Q23", unit: "U3", concept: "Bone Matrix: Hydroxyapatite vs. Collagen", pts: 1,
@@ -1177,7 +1381,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Lubrication inside synovial joint capsules" }
     ],
     ans: "A",
-    explain: "Inorganic calcium-phosphate crystals (hydroxyapatite) give bone rigid compressive strength (lack of mineralization causes bowed, soft bones in Rickets), whereas organic collagen provides tensile flexibility."
+    explain: "Inorganic calcium-phosphate crystals (hydroxyapatite) give bone rigid compressive strength (lack of mineralization causes bowed, soft bones in Rickets), whereas organic collagen provides tensile flexibility.",
+    alt: {
+      prompt: "Compare the organic protein vs. inorganic mineral parts of bone matrix: if a disease or oven heat destroys <strong>collagen</strong> while keeping <strong>hydroxyapatite</strong> crystals intact, how does the bone behave?",
+      options: [
+        { k: "A", t: "It bends like a soft rubber hose (Rickets)." },
+        { k: "B", t: "It stays rock-hard but becomes dry and shatters brittly under tension/impact." },
+        { k: "C", t: "It turns into liquid blood plasma." },
+        { k: "D", t: "Osteoblasts immediately convert it into skeletal muscle." }
+      ],
+      ans: "B",
+      explain: "Collagen provides flexible tensile strength (preventing brittle snapping), whereas hydroxyapatite minerals supply rigid hardness."
+    }
   },
   {
     id: "Q24", unit: "U3", concept: "Calcium Homeostasis: Calcitonin vs. PTH", pts: 1,
@@ -1189,7 +1404,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Thyroxine (T4)" }
     ],
     ans: "B",
-    explain: "PTH raises low blood calcium by triggering osteoclast bone resorption. Its antagonist, calcitonin (from the thyroid), lowers high blood calcium by promoting deposition into bone."
+    explain: "PTH raises low blood calcium by triggering osteoclast bone resorption. Its antagonist, calcitonin (from the thyroid), lowers high blood calcium by promoting deposition into bone.",
+    alt: {
+      prompt: "Following a calcium-rich breakfast and milk shake, blood calcium concentration rises above set point. Which hormone triggers excess calcium to be deposited from blood into bone tissue?",
+      options: [
+        { k: "A", t: "Parathyroid hormone (PTH)" },
+        { k: "B", t: "Calcitonin" },
+        { k: "C", t: "Epinephrine" },
+        { k: "D", t: "Glucagon" }
+      ],
+      ans: "B",
+      explain: "Calcitonin (from the thyroid) opposes PTH by lowering elevated blood calcium and promoting calcium storage in bone."
+    }
   },
   {
     id: "Q25", unit: "U3", concept: "Vertebral Column Regions", pts: 1,
@@ -1201,7 +1427,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Coccyx &rarr; lumbar &rarr; sacral &rarr; thoracic &rarr; cervical" }
     ],
     ans: "B",
-    explain: "From cranial to caudal the order is Cervical &rarr; Thoracic &rarr; Lumbar &rarr; Sacral &rarr; Coccyx. Tracing upward from caudal to cranial reverses that order."
+    explain: "From cranial to caudal the order is Cervical &rarr; Thoracic &rarr; Lumbar &rarr; Sacral &rarr; Coccyx. Tracing upward from caudal to cranial reverses that order.",
+    alt: {
+      prompt: "Which vertebral column region lies directly <strong>inferior to the thoracic vertebrae</strong> in the lower back, supporting upper-body weight between the ribcage and the sacrum?",
+      options: [
+        { k: "A", t: "Cervical region" },
+        { k: "B", t: "Lumbar region" },
+        { k: "C", t: "Coccyx region" },
+        { k: "D", t: "Clavicular region" }
+      ],
+      ans: "B",
+      explain: "Descending cranial to caudal: Cervical (neck) &rarr; Thoracic (chest/ribs) &rarr; Lumbar (lower back) &rarr; Sacral &rarr; Coccyx."
+    }
   },
   {
     id: "Q26", unit: "U3", concept: "Joint Classifications & Synovial Subtypes", pts: 1,
@@ -1213,7 +1450,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Both are synovial (freely movable); shoulder = saddle, elbow = pivot" }
     ],
     ans: "A",
-    explain: "Freely movable joints are synovial joints. The shoulder and hip are multiaxial ball-and-socket joints; the elbow and knee operate as uniaxial hinge joints."
+    explain: "Freely movable joints are synovial joints. The shoulder and hip are multiaxial ball-and-socket joints; the elbow and knee operate as uniaxial hinge joints.",
+    alt: {
+      prompt: "Match three body joints to their correct structural mobility classifications: <strong>skull sutures</strong> (immovable), <strong>intervertebral discs</strong> (slightly movable), and the <strong>hip/knee</strong> (freely movable).",
+      options: [
+        { k: "A", t: "Sutures = fibrous; intervertebral discs = cartilaginous; hip/knee = synovial" },
+        { k: "B", t: "Sutures = synovial; intervertebral discs = fibrous; hip/knee = cartilaginous" },
+        { k: "C", t: "Sutures = cartilaginous; intervertebral discs = synovial; hip/knee = fibrous" },
+        { k: "D", t: "All three are synovial joints with differing meniscus sizes." }
+      ],
+      ans: "A",
+      explain: "Fibrous joints (sutures) allow virtually no movement; cartilaginous joints allow slight movement; synovial joints allow free movement."
+    }
   },
   {
     id: "Q27", unit: "U3", concept: "Anatomical Directional Terms", pts: 1,
@@ -1225,7 +1473,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "caudal; cranial" }
     ],
     ans: "B",
-    explain: "On limbs, structures farther away from the trunk attachment are distal (wrist is distal to elbow), while structures closer to the trunk attachment are proximal (shoulder is proximal to elbow)."
+    explain: "On limbs, structures farther away from the trunk attachment are distal (wrist is distal to elbow), while structures closer to the trunk attachment are proximal (shoulder is proximal to elbow).",
+    alt: {
+      prompt: "A radiologist describes two anatomical positions: the sternum sits on the front (belly) side of the ribcage relative to the spine, and the skull sits toward the head end relative to the pelvis. Choose the matching directional pair.",
+      options: [
+        { k: "A", t: "Sternum is dorsal to spine; skull is caudal to pelvis." },
+        { k: "B", t: "Sternum is ventral to spine; skull is cranial to pelvis." },
+        { k: "C", t: "Sternum is distal to spine; skull is proximal to pelvis." },
+        { k: "D", t: "Sternum is caudal to spine; skull is dorsal to pelvis." }
+      ],
+      ans: "B",
+      explain: "Ventral = toward the front/belly (dorsal = toward the back); cranial = toward the head (caudal = toward the tailbone)."
+    }
   },
 
   // ================= UNIT 4: MUSCULAR SYSTEM (Q28–Q36) =================
@@ -1239,7 +1498,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Connective fascia" }
     ],
     ans: "C",
-    explain: "Smooth muscle is involuntary and non-striated; cardiac muscle is involuntary and striated (only in the heart); skeletal muscle is voluntary and striated."
+    explain: "Smooth muscle is involuntary and non-striated; cardiac muscle is involuntary and striated (only in the heart); skeletal muscle is voluntary and striated.",
+    alt: {
+      prompt: "Which of the three human muscle tissue types is <strong>both</strong> microscopically <strong>striated</strong> AND under <strong>involuntary</strong> pacemaker control exclusively within the heart wall?",
+      options: [
+        { k: "A", t: "Skeletal muscle" },
+        { k: "B", t: "Cardiac muscle" },
+        { k: "C", t: "Smooth muscle" },
+        { k: "D", t: "Dense regular fascia" }
+      ],
+      ans: "B",
+      explain: "Cardiac muscle shares striations with skeletal muscle but is branched and involuntary, pumping blood solely in the heart."
+    }
   },
   {
     id: "Q29", unit: "U4", concept: "Muscle Wrappings & Myofibril Hierarchy", pts: 1,
@@ -1251,7 +1521,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Myofibrils wrap around fascicles inside the epimysium" }
     ],
     ans: "A",
-    explain: "From largest to smallest: whole muscle (epimysium) &rarr; fascicle bundle (perimysium) &rarr; muscle fiber/cell (endomysium) &rarr; rod-like contractile organelles (myofibrils)."
+    explain: "From largest to smallest: whole muscle (epimysium) &rarr; fascicle bundle (perimysium) &rarr; muscle fiber/cell (endomysium) &rarr; rod-like contractile organelles (myofibrils).",
+    alt: {
+      prompt: "Inside a skeletal muscle, bundles of muscle fibers are grouped together into packets called <strong>fascicles</strong>. Which protective connective membrane surrounds each fascicle bundle to reduce friction?",
+      options: [
+        { k: "A", t: "Endomysium" },
+        { k: "B", t: "Perimysium" },
+        { k: "C", t: "Epimysium" },
+        { k: "D", t: "Periosteum" }
+      ],
+      ans: "B",
+      explain: "Perimysium wraps each fascicle bundle (peri- = around a bundle), endomysium wraps each single muscle fiber, and epimysium wraps the entire muscle."
+    }
   },
   {
     id: "Q30", unit: "U4", concept: "Neuromuscular Junction & Sarcomere Landmarks", pts: 1,
@@ -1263,7 +1544,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "The troponin complex" }
     ],
     ans: "B",
-    explain: "Voltage-gated Ca2+ channels trigger ACh release at the neuromuscular junction; during contraction, thin filaments are pulled inward toward the central M-line, narrowing the Z-line-to-Z-line sarcomere."
+    explain: "Voltage-gated Ca2+ channels trigger ACh release at the neuromuscular junction; during contraction, thin filaments are pulled inward toward the central M-line, narrowing the Z-line-to-Z-line sarcomere.",
+    alt: {
+      prompt: "Before a skeletal muscle fiber can contract, an incoming action potential reaches the motor axon terminal and forces which ion to rush through <strong>voltage-gated channels</strong> into the axon bulb?",
+      options: [
+        { k: "A", t: "Calcium (Ca<sup>2+</sup>)" },
+        { k: "B", t: "Lactic acid" },
+        { k: "C", t: "Collagen" },
+        { k: "D", t: "Calcitonin" }
+      ],
+      ans: "A",
+      explain: "Action potential depolarization opens voltage-gated Ca2+ channels on the presynaptic axon terminal, allowing Calcium influx that triggers neurotransmitter exocytosis."
+    }
   },
   {
     id: "Q31", unit: "U4", concept: "Sliding Filament Proteins & Calcium Unblocking", pts: 1,
@@ -1275,7 +1567,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Sodium ions block the Z-lines until ATP removes them." }
     ],
     ans: "A",
-    explain: "At rest, tropomyosin blocks myosin-binding sites on actin; Ca2+ released from the sarcoplasmic reticulum binds troponin, rolling tropomyosin off the active sites."
+    explain: "At rest, tropomyosin blocks myosin-binding sites on actin; Ca2+ released from the sarcoplasmic reticulum binds troponin, rolling tropomyosin off the active sites.",
+    alt: {
+      prompt: "During muscle stimulation, <strong>Ca<sup>2+</sup></strong> floods the sarcomere and binds to ______, pulling the blocking strand ______ away so cross-bridges can form between ______ (thick) and ______ (thin).",
+      options: [
+        { k: "A", t: "troponin; tropomyosin; myosin; actin" },
+        { k: "B", t: "tropomyosin; actin; troponin; myosin" },
+        { k: "C", t: "myosin; troponin; actin; Z-line" },
+        { k: "D", t: "actin; epimysium; endomysium; ATP" }
+      ],
+      ans: "A",
+      explain: "Ca2+ binds troponin, shifting tropomyosin off actin's active sites so thick myosin heads can grab thin actin."
+    }
   },
   {
     id: "Q32", unit: "U4", concept: "Cross-Bridge Power Stroke & ATP Energy", pts: 1,
@@ -1287,7 +1590,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Calcitonin" }
     ],
     ans: "B",
-    explain: "ATP hydrolysis energizes (cocks) the myosin head, and binding of a fresh ATP molecule is required for myosin to detach from actin during the return stroke."
+    explain: "ATP hydrolysis energizes (cocks) the myosin head, and binding of a fresh ATP molecule is required for myosin to detach from actin during the return stroke.",
+    alt: {
+      prompt: "In the cross-bridge cycle, once a myosin head binds to actin, what two steps occur in sequence to physically pull the thin filament inward and then reset the myosin head?",
+      options: [
+        { k: "A", t: "Return stroke first (uses Calcium), then power stroke" },
+        { k: "B", t: "Power stroke (myosin pivots to shorten sarcomere), then return stroke (new ATP detaches and recocks myosin)" },
+        { k: "C", t: "Anaerobic respiration first, then rigor mortis" },
+        { k: "D", t: "Diffusion of tropomyosin out of the Z-line" }
+      ],
+      ans: "B",
+      explain: "Cross-bridge attachment initiates the power stroke sliding actin toward the M-line, followed by ATP-driven detachment and recocking (return stroke)."
+    }
   },
   {
     id: "Q33", unit: "U4", concept: "Physiology of Rigor Mortis", pts: 1,
@@ -1299,7 +1613,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Aerobic respiration produces too much ATP, over-relaxing muscle fibers." }
     ],
     ans: "A",
-    explain: "Because ATP is required to release myosin from actin (return stroke), ATP depletion after death traps cross-bridges in a rigid bound state until proteins break down."
+    explain: "Because ATP is required to release myosin from actin (return stroke), ATP depletion after death traps cross-bridges in a rigid bound state until proteins break down.",
+    alt: {
+      prompt: "True or False physiology check: Rigor mortis develops after death because muscle cells still need <strong>ATP</strong> specifically to break cross-bridges and relax (<strong>return stroke</strong>), and no new ATP is being made.",
+      options: [
+        { k: "A", t: "True &mdash; without ATP to power the return stroke, myosin remains locked onto actin." },
+        { k: "B", t: "False &mdash; rigor mortis happens because too much ATP over-contracts muscles." },
+        { k: "C", t: "False &mdash; ATP is only used during bone ossification, never muscle relaxation." },
+        { k: "D", t: "False &mdash; rigor mortis is caused by excess insulin in the bloodstream." }
+      ],
+      ans: "A",
+      explain: "Cross-bridge detachment requires ATP binding; without cellular respiration producing ATP after death, myosin stays clamped onto actin."
+    }
   },
   {
     id: "Q34", unit: "U4", concept: "Muscle Fatigue, Anaerobic Respiration & Oxygen Debt", pts: 1,
@@ -1311,7 +1636,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Holocrine breakdown; sebum builds up inside fascicles" }
     ],
     ans: "B",
-    explain: "Without sufficient O2, muscle fibers rely on anaerobic glycolysis, creating lactic acid and an oxygen debt repaid by heavy breathing after exercise stops."
+    explain: "Without sufficient O2, muscle fibers rely on anaerobic glycolysis, creating lactic acid and an oxygen debt repaid by heavy breathing after exercise stops.",
+    alt: {
+      prompt: "After finishing an intense uphill sprint, an athlete continues breathing heavily for several minutes even while standing still. What physiological condition is her body repaying?",
+      options: [
+        { k: "A", t: "Rigor mortis" },
+        { k: "B", t: "Oxygen debt created by anaerobic respiration and lactic acid accumulation" },
+        { k: "C", t: "Saltatory conduction" },
+        { k: "D", t: "Positive uterine feedback" }
+      ],
+      ans: "B",
+      explain: "During vigorous exercise without enough O2, muscles rely on anaerobic respiration, accumulating lactic acid and creating an oxygen debt repaid afterward."
+    }
   },
   {
     id: "Q35", unit: "U4", concept: "Prime Mover (Agonist) vs. Antagonist", pts: 1,
@@ -1323,7 +1659,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Both act simultaneously as prime movers of elbow flexion" }
     ],
     ans: "B",
-    explain: "The muscle providing the primary force for an action is the prime mover (agonist); the opposing muscle that stretches/yields during that action is the antagonist."
+    explain: "The muscle providing the primary force for an action is the prime mover (agonist); the opposing muscle that stretches/yields during that action is the antagonist.",
+    alt: {
+      prompt: "When kicking a soccer ball forward (knee extension), your anterior thigh <strong>quadriceps group</strong> contracts powerfully while your posterior <strong>hamstrings</strong> lengthen and yield. Which muscle acts as the <strong>antagonist</strong> during this kick?",
+      options: [
+        { k: "A", t: "Quadriceps group" },
+        { k: "B", t: "Hamstrings group" },
+        { k: "C", t: "Deltoid" },
+        { k: "D", t: "Trapezius" }
+      ],
+      ans: "B",
+      explain: "During knee extension, quadriceps is the prime mover (agonist) and hamstrings is the opposing antagonist."
+    }
   },
   {
     id: "Q36", unit: "U4", concept: "Muscle Origin vs. Insertion", pts: 1,
@@ -1335,7 +1682,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Fascicle" }
     ],
     ans: "B",
-    explain: "The insertion is a muscle's attachment on the movable bone pulled toward the stationary origin (the scapula in this example)."
+    explain: "The insertion is a muscle's attachment on the movable bone pulled toward the stationary origin (the scapula in this example).",
+    alt: {
+      prompt: "Your calf muscle (<em>gastrocnemius</em>) anchors up on the stationary distal femur and attaches down on the heel bone (calcaneus), pulling the heel upward when you stand on tiptoes. What is the attachment on the stationary <strong>femur</strong> called?",
+      options: [
+        { k: "A", t: "Origin" },
+        { k: "B", t: "Insertion" },
+        { k: "C", t: "Antagonist" },
+        { k: "D", t: "Sarcomere" }
+      ],
+      ans: "A",
+      explain: "The origin is the muscle's immovable or less-movable bone attachment; the insertion moves toward the origin during contraction."
+    }
   },
 
   // ================= UNIT 5: NERVOUS SYSTEM & SENSES (Q37–Q45) =================
@@ -1349,7 +1707,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Somatic voluntary division" }
     ],
     ans: "B",
-    explain: "The sympathetic division triggers the 'fight-or-flight' stress response, whereas the parasympathetic division restores 'rest-and-digest' homeostasis afterward."
+    explain: "The sympathetic division triggers the 'fight-or-flight' stress response, whereas the parasympathetic division restores 'rest-and-digest' homeostasis afterward.",
+    alt: {
+      prompt: "After a big lunch while sitting quietly reading a book, heart rate slows down, pupils constrict, and smooth muscle churns food along the digestive tract. Which autonomic division leads this 'rest-and-digest' state?",
+      options: [
+        { k: "A", t: "Sympathetic division" },
+        { k: "B", t: "Parasympathetic division" },
+        { k: "C", t: "Sensory afferent division" },
+        { k: "D", t: "Central spinal division" }
+      ],
+      ans: "B",
+      explain: "The parasympathetic division conserves energy and promotes resting digestive and housekeeping activities."
+    }
   },
   {
     id: "Q38", unit: "U5", concept: "Afferent vs. Efferent Pathways & Neuroglia", pts: 1,
@@ -1361,7 +1730,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "parasympathetic; sensory" }
     ],
     ans: "B",
-    explain: "Afferent (sensory) pathways carry impulses Arriving at the CNS; Efferent (motor) pathways carry commands Exiting the CNS to effectors (supported by helper neuroglia cells)."
+    explain: "Afferent (sensory) pathways carry impulses Arriving at the CNS; Efferent (motor) pathways carry commands Exiting the CNS to effectors (supported by helper neuroglia cells).",
+    alt: {
+      prompt: "Within nervous tissue, how do <strong>neurons</strong> differ functionally from <strong>neuroglia</strong>?",
+      options: [
+        { k: "A", t: "Neurons conduct electrical nerve impulses, whereas neuroglia nourish, insulate, and support neurons." },
+        { k: "B", t: "Neuroglia conduct fast reflexes while neurons only secrete synovial fluid." },
+        { k: "C", t: "Neurons outnumber neuroglia 10 to 1 and form red blood cells." },
+        { k: "D", t: "Neuroglia are hormones released by the pancreas." }
+      ],
+      ans: "A",
+      explain: "Neurons are excitable signaling cells transmitting impulses; neuroglia are non-conducting support/protection cells (e.g., Schwann cells making myelin)."
+    }
   },
   {
     id: "Q39", unit: "U5", concept: "Neuron Diagram: Signal Reception", pts: 1,
@@ -1374,7 +1754,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "T (axon terminals)" }
     ],
     ans: "A",
-    explain: "Branched dendrites (P) are the receptive input regions of a neuron; axon terminals (T) transmit the impulse onward to the next cell."
+    explain: "Branched dendrites (P) are the receptive input regions of a neuron; axon terminals (T) transmit the impulse onward to the next cell.",
+    alt: {
+      prompt: "Look at <strong>Figure C</strong> above. Which pair correctly identifies the metabolic <strong>cell body (soma)</strong> containing the nucleus and the <strong>axon terminals</strong> that release neurotransmitters onto the next cell?",
+      options: [
+        { k: "A", t: "Cell body = P; Axon terminals = R" },
+        { k: "B", t: "Cell body = Q; Axon terminals = T" },
+        { k: "C", t: "Cell body = R; Axon terminals = S" },
+        { k: "D", t: "Cell body = T; Axon terminals = P" }
+      ],
+      ans: "B",
+      explain: "Structure Q is the neuron cell body (soma), and T labels the branched axon terminals at the synapse end."
+    }
   },
   {
     id: "Q40", unit: "U5", concept: "Neuron Diagram: Myelin & Nodes of Ranvier", pts: 1,
@@ -1386,7 +1777,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Node of Ranvier = T; rapid conduction = P & T" }
     ],
     ans: "B",
-    explain: "Myelin sheath segments (R) insulate the axon while exposed unmyelinated gaps — Nodes of Ranvier (S) — let impulses jump rapidly from node to node (saltatory conduction)."
+    explain: "Myelin sheath segments (R) insulate the axon while exposed unmyelinated gaps — Nodes of Ranvier (S) — let impulses jump rapidly from node to node (saltatory conduction).",
+    alt: {
+      prompt: "In demyelinating disorders like Multiple Sclerosis, the fatty insulation labeled <strong>R</strong> in <strong>Figure C</strong> breaks down while exposing bare axon. How does losing structure <strong>R</strong> affect nerve impulse propagation?",
+      options: [
+        { k: "A", t: "Impulses travel much faster because nodes disappear." },
+        { k: "B", t: "Saltatory jumping between Nodes of Ranvier (S) fails, drastically slowing or blocking impulse conduction." },
+        { k: "C", t: "Dendrites (P) reverse direction and become endocrine glands." },
+        { k: "D", t: "Resting potential becomes uncharged even without ions." }
+      ],
+      ans: "B",
+      explain: "Myelin sheaths (R) insulate the axon so depolarization leaps rapidly between Nodes of Ranvier (S); losing myelin severely slows conduction."
+    }
   },
   {
     id: "Q41", unit: "U5", concept: "Resting Membrane Potential", pts: 1,
@@ -1398,7 +1800,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Potassium rushes inward to trigger continuous depolarization at rest." }
     ],
     ans: "C",
-    explain: "At resting potential the membrane is polarized: negatively charged inside (~ &minus;70 mV) relative to the positively charged exterior until stimulation opens Na+ channels."
+    explain: "At resting potential the membrane is polarized: negatively charged inside (~ &minus;70 mV) relative to the positively charged exterior until stimulation opens Na+ channels.",
+    alt: {
+      prompt: "When a threshold stimulus hits a resting neuron, what changes the membrane from its negative interior <strong>resting potential</strong> into a firing <strong>action potential</strong>?",
+      options: [
+        { k: "A", t: "Positively charged Na<sup>+</sup> ions rush into the cell, temporarily reversing the membrane polarity." },
+        { k: "B", t: "All electrical charge disappears permanently." },
+        { k: "C", t: "Myelin dissolves so water enters the soma." },
+        { k: "D", t: "Inside of the cell becomes even more negative because Na<sup>+</sup> leaves." }
+      ],
+      ans: "A",
+      explain: "At rest the neuron interior is negative and exterior is positive; during an action potential, Na+ ions rush inward and reverse the charge locally as the impulse travels down the axon."
+    }
   },
   {
     id: "Q42", unit: "U5", concept: "Brain Diagram: Corpus Callosum, Cerebellum & Brain Stem", pts: 1,
@@ -1411,7 +1824,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "(i) 5 = Cerebellum; (ii) 2 = Corpus callosum; (iii) 4 = Pituitary" }
     ],
     ans: "A",
-    explain: "Structure 2 is the C-shaped corpus callosum; 5 is the posterior cerebellum (balance & smooth coordination); 6 is the brain stem (vital involuntary breathing & heart rate)."
+    explain: "Structure 2 is the C-shaped corpus callosum; 5 is the posterior cerebellum (balance & smooth coordination); 6 is the brain stem (vital involuntary breathing & heart rate).",
+    alt: {
+      prompt: "A gymnast loses her fluid balance and starts making jerky, uncoordinated movements after an injury to the back/lower region of her brain, yet her breathing and heart rate remain steady. Which structure in <strong>Figure D</strong> was affected?",
+      options: [
+        { k: "A", t: "Structure 2 (corpus callosum)" },
+        { k: "B", t: "Structure 4 (pituitary gland)" },
+        { k: "C", t: "Structure 5 (cerebellum)" },
+        { k: "D", t: "Structure 6 (brain stem)" }
+      ],
+      ans: "C",
+      explain: "The cerebellum (5) coordinates smooth, graceful muscle movements and posture/balance, whereas the brain stem (6) manages breathing and heart rate."
+    }
   },
   {
     id: "Q43", unit: "U5", concept: "Cerebral Lobes & Functions", pts: 1,
@@ -1423,7 +1847,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Frontal lobe" }
     ],
     ans: "D",
-    explain: "The frontal lobe governs executive reasoning, judgment, planning, and voluntary movement (occipital = vision, temporal = hearing, parietal = general somatic sensation)."
+    explain: "The frontal lobe governs executive reasoning, judgment, planning, and voluntary movement (occipital = vision, temporal = hearing, parietal = general somatic sensation).",
+    alt: {
+      prompt: "Contrast cerebral cortex specializations: which lobe at the back of the skull processes <strong>visual images</strong> from the retina, whereas which lateral lobe processes <strong>auditory sounds</strong>?",
+      options: [
+        { k: "A", t: "Vision = occipital lobe; Hearing = temporal lobe" },
+        { k: "B", t: "Vision = frontal lobe; Hearing = parietal lobe" },
+        { k: "C", t: "Vision = parietal lobe; Hearing = occipital lobe" },
+        { k: "D", t: "Vision = cerebellum; Hearing = corpus callosum" }
+      ],
+      ans: "A",
+      explain: "Occipital lobe interprets visual signals; temporal lobe processes sound/hearing; parietal processes somatic touch; frontal handles reasoning/planning."
+    }
   },
   {
     id: "Q44", unit: "U5", concept: "Special Sense Receptors & Fovea Centralis", pts: 1,
@@ -1435,7 +1870,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Gustatory cells &rarr; nasal receptors responsible for detecting airborne odors (smell)" }
     ],
     ans: "D",
-    explain: "Gustatory cells in taste buds detect taste; olfactory receptors in the upper nasal cavity detect smell."
+    explain: "Gustatory cells in taste buds detect taste; olfactory receptors in the upper nasal cavity detect smell.",
+    alt: {
+      prompt: "When you stare directly at small text while reading, light is focused onto a tiny pit on the back of the eye packed tightly with cone photoreceptors for maximum visual clarity. Name this point.",
+      options: [
+        { k: "A", t: "Optic nerve blind spot" },
+        { k: "B", t: "Fovea centralis" },
+        { k: "C", t: "Organ of Corti" },
+        { k: "D", t: "Outer fibrous sclera" }
+      ],
+      ans: "B",
+      explain: "The fovea centralis on the retina contains the highest concentration of cones, producing the sharpest color vision."
+    }
   },
   {
     id: "Q45", unit: "U5", concept: "Auditory Pathway Through the Ear", pts: 1,
@@ -1447,7 +1893,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Auricle &rarr; ossicles &rarr; tympanic membrane &rarr; auditory canal &rarr; cochlea" }
     ],
     ans: "A",
-    explain: "Outer auricle funnels sound into the auditory canal &rarr; vibrates the tympanic membrane (eardrum) &rarr; three middle-ear ossicles &rarr; fluid waves in the inner-ear cochlea."
+    explain: "Outer auricle funnels sound into the auditory canal &rarr; vibrates the tympanic membrane (eardrum) &rarr; three middle-ear ossicles &rarr; fluid waves in the inner-ear cochlea.",
+    alt: {
+      prompt: "If the three tiny middle-ear bones (<strong>ossicles</strong>) stiffen and stop vibrating efficiently, which two structures immediately <em>before</em> and <em>after</em> them fail to stay mechanically linked in the sound pathway?",
+      options: [
+        { k: "A", t: "Tympanic membrane (eardrum) before; cochlea (inner ear) after" },
+        { k: "B", t: "Auricle before; auditory canal after" },
+        { k: "C", t: "Cochlea before; fovea centralis after" },
+        { k: "D", t: "Auditory canal before; optic nerve after" }
+      ],
+      ans: "A",
+      explain: "The middle-ear ossicles transmit vibrations directly from the tympanic membrane to the fluid-filled cochlea."
+    }
   },
 
   // ================= UNIT 6: ENDOCRINE SYSTEM (Q46–Q50) =================
@@ -1461,7 +1918,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "It only communicates with the brain stem and never targets distant organs." }
     ],
     ans: "B",
-    explain: "The endocrine system uses bloodborne hormones, which act more slowly than nerve impulses but sustain physiological changes for minutes, hours, or days."
+    explain: "The endocrine system uses bloodborne hormones, which act more slowly than nerve impulses but sustain physiological changes for minutes, hours, or days.",
+    alt: {
+      prompt: "Why do endocrine hormone adjustments (such as growth or blood sugar shifts) usually take longer to appear and last longer than a skeletal reflex mediated by the nervous system?",
+      options: [
+        { k: "A", t: "Hormones travel slowly through circulating blood rather than racing down myelinated axons, and remain active until cleared." },
+        { k: "B", t: "Hormones move through exocrine sweat ducts instead of blood." },
+        { k: "C", t: "Nervous impulses rely purely on passive diffusion through bones." },
+        { k: "D", t: "Endocrine glands lack blood capillaries." }
+      ],
+      ans: "A",
+      explain: "Nervous system control uses rapid action potentials for brief responses; endocrine control distributes hormones through the bloodstream for slower, sustained control."
+    }
   },
   {
     id: "Q47", unit: "U6", concept: "Hypothalamus–Pituitary Control Axis", pts: 1,
@@ -1473,7 +1941,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Medulla oblongata" }
     ],
     ans: "C",
-    explain: "Structure 3 is the hypothalamus — the neuroendocrine control center that regulates pituitary hormone release and manufactures ADH and oxytocin stored in the posterior pituitary."
+    explain: "Structure 3 is the hypothalamus — the neuroendocrine control center that regulates pituitary hormone release and manufactures ADH and oxytocin stored in the posterior pituitary.",
+    alt: {
+      prompt: "Where are the two posterior pituitary hormones (<strong>oxytocin</strong> and <strong>ADH</strong>) actually synthesized before traveling down nerve axons to the pituitary gland (4) for storage and release?",
+      options: [
+        { k: "A", t: "In the hypothalamus (structure 3 in Figure D)" },
+        { k: "B", t: "In the corpus callosum (structure 2)" },
+        { k: "C", t: "In the thymus gland" },
+        { k: "D", t: "In the anterior lobe of the pancreas" }
+      ],
+      ans: "A",
+      explain: "The hypothalamus manufactures ADH and oxytocin; the posterior pituitary simply stores and releases them on neural command."
+    }
   },
   {
     id: "Q48", unit: "U6", concept: "Anterior Pituitary Hormones", pts: 1,
@@ -1485,7 +1964,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Parathyroid gland" }
     ],
     ans: "B",
-    explain: "The anterior pituitary (adenohypophysis) produces and secretes major tropic and growth hormones including GH, ACTH, TSH, FSH, and LH."
+    explain: "The anterior pituitary (adenohypophysis) produces and secretes major tropic and growth hormones including GH, ACTH, TSH, FSH, and LH.",
+    alt: {
+      prompt: "Which set of hormones is secreted specifically by the <strong>anterior pituitary</strong> (part of structure <strong>4</strong> in <strong>Figure D</strong>) to regulate body growth, adrenal cortex activity, and gonadal function?",
+      options: [
+        { k: "A", t: "Insulin, glucagon, and melatonin" },
+        { k: "B", t: "Growth hormone (GH), ACTH, LH, and FSH" },
+        { k: "C", t: "Calcitonin, PTH, and thymosin" },
+        { k: "D", t: "Epinephrine and norepinephrine" }
+      ],
+      ans: "B",
+      explain: "The anterior pituitary secretes GH, ACTH, TSH, FSH, LH, prolactin, and MSH."
+    }
   },
   {
     id: "Q49", unit: "U6", concept: "Hyposecretion vs. Hypersecretion Disorders", pts: 1,
@@ -1497,7 +1987,18 @@ const MC_QUESTIONS = [
       { k: "D", t: "Endocrine secretion; negative feedback" }
     ],
     ans: "B",
-    explain: "Hypo- means too little/below normal (hyposecretion &rarr; pituitary dwarfism); Hyper- means excessive/above normal (hypersecretion &rarr; hyperthyroidism/Graves' disease)."
+    explain: "Hypo- means too little/below normal (hyposecretion &rarr; pituitary dwarfism); Hyper- means excessive/above normal (hypersecretion &rarr; hyperthyroidism/Graves' disease).",
+    alt: {
+      prompt: "Type 1 diabetes results from autoimmune destruction of pancreatic beta cells so the pancreas produces too little insulin, whereas pituitary gigantism results from excessive GH output in childhood. Identify these two states.",
+      options: [
+        { k: "A", t: "Type 1 diabetes = hypersecretion; Gigantism = hyposecretion" },
+        { k: "B", t: "Type 1 diabetes = hyposecretion; Gigantism = hypersecretion" },
+        { k: "C", t: "Both are caused by hyposecretion." },
+        { k: "D", t: "Both are exocrine duct blockages." }
+      ],
+      ans: "B",
+      explain: "Too little hormone = hyposecretion (insulin deficiency); excess hormone = hypersecretion (GH excess)."
+    }
   },
   {
     id: "Q50", unit: "U6", concept: "Target Cell Receptor Specificity", pts: 1,
@@ -1509,206 +2010,201 @@ const MC_QUESTIONS = [
       { k: "D", t: "Skin and liver cells lack DNA needed for endocrine feedback." }
     ],
     ans: "B",
-    explain: "Hormones travel throughout the bloodstream, but a hormone can alter only target cells expressing its specific complementary receptor proteins."
+    explain: "Hormones travel throughout the bloodstream, but a hormone can alter only target cells expressing its specific complementary receptor proteins.",
+    alt: {
+      prompt: "Even tiny nanomolar amounts of epinephrine or ADH trigger rapid, dramatic responses in specific organs while neighboring tissues ignore them. What feature on a <strong>target cell</strong> determines whether a hormone affects it?",
+      options: [
+        { k: "A", t: "Specific complementary hormone receptors" },
+        { k: "B", t: "Exocrine goblet ducts" },
+        { k: "C", t: "Thick myelin sheaths" },
+        { k: "D", t: "Hydroxyapatite bone crystals" }
+      ],
+      ans: "A",
+      explain: "A cell is a target cell for a given hormone if and only if it carries specific receptor proteins for that hormone."
+    }
   }
 ];
 
 // =========================================================================
-// 4. PART 2 ANATOMICAL DIAGRAM SVGs & 17 TAGGED ITEMS
+// 4. PART 2 ANATOMICAL DIAGRAMS WITH 3-VARIANT CALLOUT ROTATION (V1, V2, V3)
 // =========================================================================
-const SVG_DIAGRAM_MUSCLES = `
+const MUSCLE_SLOTS = [
+  { ans: "Deltoid", concept: "Diagram: Muscle — Deltoid", cue: "Rounded shoulder cap muscle abducting the arm" },
+  { ans: "Pectoralis Major", concept: "Diagram: Muscle — Pectoralis Major", cue: "Large fan-shaped chest muscle" },
+  { ans: "External Obliques", concept: "Diagram: Muscle — External Obliques", cue: "Superficial lateral abdominal wall muscles" },
+  { ans: "Quadriceps Group", concept: "Diagram: Muscle — Quadriceps Group", cue: "Large anterior thigh muscles extending the knee" },
+  { ans: "Trapezius", concept: "Diagram: Muscle — Trapezius", cue: "Diamond-shaped muscle spanning neck and upper back" },
+  { ans: "Latissimus Dorsi", concept: "Diagram: Muscle — Latissimus Dorsi", cue: "Broad flat muscle covering the mid/lower back" },
+  { ans: "Gastrocnemius", concept: "Diagram: Muscle — Gastrocnemius", cue: "Prominent posterior lower-leg (calf) muscle" }
+];
+const MUSCLE_PERMS = [
+  ["M1","M2","M3","M4","M5","M6","M7"],
+  ["M3","M4","M1","M2","M7","M5","M6"],
+  ["M2","M1","M4","M3","M6","M7","M5"]
+];
+
+const BONE_SLOTS = [
+  { ans: "Clavicle", concept: "Diagram: Skeleton — Clavicle", cue: "S-shaped anterior collarbone" },
+  { ans: "Humerus", concept: "Diagram: Skeleton — Humerus", cue: "Single long bone of the upper arm" },
+  { ans: "Radius", concept: "Diagram: Skeleton — Radius", cue: "Lateral forearm bone on the thumb side" },
+  { ans: "Pelvic Girdle", concept: "Diagram: Skeleton — Pelvic Girdle", cue: "Hip bones forming the bony basin" },
+  { ans: "Femur", concept: "Diagram: Skeleton — Femur", cue: "Longest, heaviest bone in the thigh" },
+  { ans: "Tibia", concept: "Diagram: Skeleton — Tibia", cue: "Thick weight-bearing medial shinbone" }
+];
+const BONE_PERMS = [
+  ["B1","B2","B3","B4","B5","B6"],
+  ["B3","B1","B2","B6","B4","B5"],
+  ["B2","B3","B1","B5","B6","B4"]
+];
+
+const ENDOCRINE_SLOTS = [
+  { ans: "Thyroid", concept: "Diagram: Endocrine — Thyroid", cue: "Butterfly-shaped gland on the anterior neck/trachea" },
+  { ans: "Thymus", concept: "Diagram: Endocrine — Thymus", cue: "Upper chest gland behind sternum maturing T-cells" },
+  { ans: "Adrenal Glands", concept: "Diagram: Endocrine — Adrenal Glands", cue: "Glands resting directly atop each kidney" },
+  { ans: "Pancreas", concept: "Diagram: Endocrine — Pancreas", cue: "Elongated organ regulating blood glucose behind stomach" }
+];
+const ENDOCRINE_PERMS = [
+  ["E1","E2","E3","E4"],
+  ["E4","E3","E2","E1"],
+  ["E2","E4","E1","E3"]
+];
+
+function renderMusclesSvg(lbls) {
+  return `
 <svg width="450" height="395" viewBox="0 0 450 395">
   <rect x="4" y="4" width="442" height="387" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="115" y="24" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">ANTERIOR VIEW (Front)</text>
   <text x="335" y="24" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#0f172a">POSTERIOR VIEW (Back)</text>
-
-  <!-- ===== ANTERIOR FIGURE (cx=115) ===== -->
   <g stroke="#334155" stroke-width="1.4" fill="#f1f5f9">
-    <circle cx="115" cy="50" r="15"/>
-    <rect x="109" y="64" width="12" height="10"/>
-    <!-- Torso -->
+    <circle cx="115" cy="50" r="15"/><rect x="109" y="64" width="12" height="10"/>
     <path d="M84,74 L146,74 L138,185 L92,185 Z"/>
-    <!-- Arms -->
     <path d="M84,74 L68,84 L58,150 L54,186 L64,188 L72,152 L83,96 Z"/>
     <path d="M146,74 L162,84 L172,150 L176,186 L166,188 L158,152 L147,96 Z"/>
-    <!-- Legs -->
     <path d="M92,185 L113,185 L111,275 L108,358 L95,358 L92,275 Z"/>
     <path d="M117,185 L138,185 L138,275 L135,358 L122,358 L119,275 Z"/>
   </g>
-  <!-- Highlighted Anterior Muscles -->
-  <!-- M1 Deltoid (shoulder cap) -->
   <path d="M84,74 C72,77 67,92 75,104 L85,95 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.3"/>
   <path d="M146,74 C158,77 163,92 155,104 L145,95 Z" fill="#fda4af" stroke="#be123c" stroke-width="1.3"/>
-  <!-- M2 Pectoralis Major (chest) -->
   <path d="M86,78 L113,80 L113,112 C98,113 88,105 86,95 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="1.3"/>
   <path d="M144,78 L117,80 L117,112 C132,113 142,105 144,95 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="1.3"/>
-  <!-- Rectus abdominis hint lines -->
   <rect x="103" y="114" width="24" height="58" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
   <line x1="115" y1="114" x2="115" y2="172" stroke="#b91c1c" stroke-width="1"/>
-  <!-- M3 External Obliques (lateral waist) -->
   <path d="M88,118 L102,118 L102,172 L91,176 Z" fill="#fdba74" stroke="#c2410c" stroke-width="1.3"/>
   <path d="M142,118 L128,118 L128,172 L139,176 Z" fill="#fdba74" stroke="#c2410c" stroke-width="1.3"/>
-  <!-- M4 Quadriceps Group (anterior thigh) -->
   <path d="M92,190 L112,190 L110,266 L93,266 Z" fill="#f87171" stroke="#991b1b" stroke-width="1.3"/>
   <path d="M118,190 L138,190 L137,266 L120,266 Z" fill="#f87171" stroke="#991b1b" stroke-width="1.3"/>
 
-  <!-- Callouts M1..M4 -->
   <line x1="74" y1="86" x2="34" y2="86" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="23" cy="86" r="12" fill="#0f172a"/><text x="23" y="90" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M1</text>
-
+  <circle cx="23" cy="86" r="12" fill="#0f172a"/><text x="23" y="90" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[0]}</text>
   <line x1="130" y1="96" x2="188" y2="96" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="198" cy="96" r="12" fill="#991b1b"/><text x="198" y="100" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M2</text>
-
+  <circle cx="198" cy="96" r="12" fill="#991b1b"/><text x="198" y="100" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[1]}</text>
   <line x1="94" y1="148" x2="34" y2="148" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="23" cy="148" r="12" fill="#c2410c"/><text x="23" y="152" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M3</text>
-
+  <circle cx="23" cy="148" r="12" fill="#c2410c"/><text x="23" y="152" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[2]}</text>
   <line x1="101" y1="228" x2="34" y2="228" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="23" cy="228" r="12" fill="#991b1b"/><text x="23" y="232" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M4</text>
+  <circle cx="23" cy="228" r="12" fill="#991b1b"/><text x="23" y="232" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[3]}</text>
 
-  <!-- ===== POSTERIOR FIGURE (cx=335) ===== -->
   <g stroke="#334155" stroke-width="1.4" fill="#f1f5f9">
-    <circle cx="335" cy="50" r="15" fill="#cbd5e1"/>
-    <rect x="329" y="64" width="12" height="10" fill="#cbd5e1"/>
+    <circle cx="335" cy="50" r="15" fill="#cbd5e1"/><rect x="329" y="64" width="12" height="10" fill="#cbd5e1"/>
     <path d="M304,74 L366,74 L358,185 L312,185 Z"/>
     <path d="M304,74 L288,84 L278,150 L274,186 L284,188 L292,152 L303,96 Z"/>
     <path d="M366,74 L382,84 L392,150 L396,186 L386,188 L378,152 L367,96 Z"/>
     <path d="M312,185 L333,185 L331,275 L328,358 L315,358 L312,275 Z"/>
     <path d="M337,185 L358,185 L358,275 L355,358 L342,358 L339,275 Z"/>
   </g>
-  <!-- Highlighted Posterior Muscles -->
-  <!-- M5 Trapezius (diamond upper back/neck) -->
   <polygon points="335,65 362,82 335,126 308,82" fill="#a78bfa" stroke="#5b21b6" stroke-width="1.3"/>
-  <!-- M6 Latissimus Dorsi (broad lower-mid V back) -->
   <path d="M308,106 L335,126 L362,106 L358,162 L335,170 L312,162 Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.3"/>
-  <!-- Gluteus Maximus contour -->
   <ellipse cx="323" cy="186" rx="11" ry="13" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
   <ellipse cx="347" cy="186" rx="11" ry="13" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
-  <!-- M7 Gastrocnemius (calf muscle) -->
   <ellipse cx="322" cy="296" rx="9" ry="20" fill="#fb7185" stroke="#be123c" stroke-width="1.3"/>
   <ellipse cx="348" cy="296" rx="9" ry="20" fill="#fb7185" stroke="#be123c" stroke-width="1.3"/>
 
-  <!-- Callouts M5..M7 -->
   <line x1="348" y1="88" x2="408" y2="80" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="420" cy="80" r="12" fill="#5b21b6"/><text x="420" y="84" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M5</text>
-
+  <circle cx="420" cy="80" r="12" fill="#5b21b6"/><text x="420" y="84" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[4]}</text>
   <line x1="354" y1="140" x2="408" y2="140" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="420" cy="140" r="12" fill="#9d174d"/><text x="420" y="144" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M6</text>
-
+  <circle cx="420" cy="140" r="12" fill="#9d174d"/><text x="420" y="144" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[5]}</text>
   <line x1="356" y1="296" x2="408" y2="296" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="420" cy="296" r="12" fill="#be123c"/><text x="420" y="300" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">M7</text>
+  <circle cx="420" cy="296" r="12" fill="#be123c"/><text x="420" y="300" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[6]}</text>
 </svg>`;
+}
 
-const SVG_DIAGRAM_SKELETON = `
+function renderSkeletonSvg(lbls) {
+  return `
 <svg width="340" height="410" viewBox="0 0 340 410">
   <rect x="4" y="4" width="332" height="402" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="170" y="23" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">ANTERIOR SKELETON (Anatomical Position)</text>
   <text x="170" y="36" font-size="9.5" text-anchor="middle" fill="#475569">Palms facing forward &bull; Thumb side = Lateral</text>
-  <!-- Skull & Spine -->
   <circle cx="170" cy="64" r="18" fill="#fefce8" stroke="#334155" stroke-width="1.5"/>
   <circle cx="163" cy="61" r="3" fill="#334155"/><circle cx="177" cy="61" r="3" fill="#334155"/>
   <rect x="165" y="82" width="10" height="100" fill="#fefce8" stroke="#64748b" stroke-width="1.1"/>
-  <!-- Ribcage & Sternum -->
   <ellipse cx="170" cy="128" rx="34" ry="34" fill="#fffbeb" stroke="#475569" stroke-width="1.3"/>
   <rect x="167" y="97" width="6" height="44" fill="#fde68a" stroke="#78350f" stroke-width="1"/>
   <g stroke="#94a3b8" stroke-width="1.1" fill="none">
     <path d="M142,108 Q170,114 198,108"/><path d="M138,118 Q170,124 202,118"/>
     <path d="M138,129 Q170,135 202,129"/><path d="M142,140 Q170,146 198,140"/>
   </g>
-  <!-- B1: Clavicle (collarbone) -->
   <path d="M167,94 Q146,88 124,95" fill="none" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round"/>
   <path d="M173,94 Q194,88 216,95" fill="none" stroke="#0f766e" stroke-width="4.5" stroke-linecap="round"/>
-
-  <!-- B2: Humerus (upper arm) -->
   <line x1="122" y1="98" x2="108" y2="164" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
   <line x1="218" y1="98" x2="232" y2="164" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
-
-  <!-- Forearm: B3 Radius (LATERAL/outer thumb side) + Ulna (medial/inner) -->
-  <!-- Left side of viewer (patient's right arm): Lateral is LEFT (x=90..104) -->
   <line x1="106" y1="168" x2="90" y2="225" stroke="#b45309" stroke-width="4.8" stroke-linecap="round"/>
   <line x1="112" y1="168" x2="102" y2="225" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- Right side of viewer: Lateral is RIGHT -->
   <line x1="234" y1="168" x2="250" y2="225" stroke="#b45309" stroke-width="4.8" stroke-linecap="round"/>
   <line x1="228" y1="168" x2="238" y2="225" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- Hands with thumbs lateral -->
   <path d="M84,227 L104,227 L102,244 L86,244 Z" fill="#fefce8" stroke="#475569"/>
   <line x1="86" y1="232" x2="78" y2="226" stroke="#475569" stroke-width="2.5"/>
   <path d="M236,227 L256,227 L254,244 L238,244 Z" fill="#fefce8" stroke="#475569"/>
   <line x1="254" y1="232" x2="262" y2="226" stroke="#475569" stroke-width="2.5"/>
-
-  <!-- B4: Pelvic Girdle -->
   <path d="M134,174 Q152,166 170,180 Q188,166 206,174 L198,208 Q170,218 142,208 Z" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
-  <circle cx="152" cy="194" r="6" fill="#ffffff" stroke="#92400e"/>
-  <circle cx="188" cy="194" r="6" fill="#ffffff" stroke="#92400e"/>
-
-  <!-- B5: Femur (thigh bone) -->
+  <circle cx="152" cy="194" r="6" fill="#ffffff" stroke="#92400e"/><circle cx="188" cy="194" r="6" fill="#ffffff" stroke="#92400e"/>
   <line x1="143" y1="205" x2="152" y2="294" stroke="#0f766e" stroke-width="6.5" stroke-linecap="round"/>
   <line x1="197" y1="205" x2="188" y2="294" stroke="#0f766e" stroke-width="6.5" stroke-linecap="round"/>
-
-  <!-- Lower leg: B6 Tibia (thick MEDIAL shinbone) + Fibula (thin lateral) -->
   <line x1="154" y1="299" x2="155" y2="372" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
   <line x1="146" y1="301" x2="147" y2="372" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
   <line x1="186" y1="299" x2="185" y2="372" stroke="#1d4ed8" stroke-width="5.5" stroke-linecap="round"/>
   <line x1="194" y1="301" x2="193" y2="372" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/>
-  <!-- Feet -->
-  <ellipse cx="150" cy="380" rx="11" ry="5" fill="#fefce8" stroke="#475569"/>
-  <ellipse cx="190" cy="380" rx="11" ry="5" fill="#fefce8" stroke="#475569"/>
+  <ellipse cx="150" cy="380" rx="11" ry="5" fill="#fefce8" stroke="#475569"/><ellipse cx="190" cy="380" rx="11" ry="5" fill="#fefce8" stroke="#475569"/>
 
-  <!-- Callouts B1..B6 -->
   <line x1="194" y1="90" x2="282" y2="76" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="294" cy="76" r="12" fill="#0f766e"/><text x="294" y="80" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B1</text>
-
+  <circle cx="294" cy="76" r="12" fill="#0f766e"/><text x="294" y="80" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[0]}</text>
   <line x1="115" y1="130" x2="54" y2="122" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="42" cy="122" r="12" fill="#1d4ed8"/><text x="42" y="126" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B2</text>
-
+  <circle cx="42" cy="122" r="12" fill="#1d4ed8"/><text x="42" y="126" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[1]}</text>
   <line x1="242" y1="196" x2="282" y2="196" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="294" cy="196" r="12" fill="#b45309"/><text x="294" y="200" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B3</text>
-
+  <circle cx="294" cy="196" r="12" fill="#b45309"/><text x="294" y="200" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[2]}</text>
   <line x1="142" y1="190" x2="54" y2="190" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="42" cy="190" r="12" fill="#92400e"/><text x="42" y="194" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B4</text>
-
+  <circle cx="42" cy="190" r="12" fill="#92400e"/><text x="42" y="194" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[3]}</text>
   <line x1="147" y1="252" x2="54" y2="262" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="42" cy="262" r="12" fill="#0f766e"/><text x="42" y="266" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B5</text>
-
+  <circle cx="42" cy="262" r="12" fill="#0f766e"/><text x="42" y="266" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[4]}</text>
   <line x1="186" y1="336" x2="282" y2="336" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="294" cy="336" r="12" fill="#1d4ed8"/><text x="294" y="340" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B6</text>
+  <circle cx="294" cy="336" r="12" fill="#1d4ed8"/><text x="294" y="340" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[5]}</text>
 </svg>`;
+}
 
-const SVG_DIAGRAM_ENDOCRINE = `
+function renderEndocrineSvg(lbls) {
+  return `
 <svg width="340" height="335" viewBox="0 0 340 335">
   <rect x="4" y="4" width="332" height="327" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="170" y="23" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">MAJOR ENDOCRINE GLANDS (Torso View)</text>
-  <!-- Head & Torso outline -->
   <path d="M144,58 C144,34 196,34 196,58 C196,74 186,84 182,88 L184,104 L236,118 L244,296 L96,296 L104,118 L156,104 L158,88 C154,84 144,74 144,58 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
-  <!-- Trachea rings cue -->
   <rect x="164" y="88" width="12" height="40" fill="#e2e8f0" stroke="#94a3b8"/>
-  <!-- E1: Thyroid (butterfly on neck/trachea) -->
   <path d="M153,94 Q162,90 170,100 Q178,90 187,94 Q190,110 182,114 Q175,112 170,107 Q165,112 158,114 Q150,110 153,94 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/>
-  <!-- E2: Thymus (bilobed gland in upper chest / mediastinum) -->
   <path d="M156,128 C156,120 168,122 170,130 C172,122 184,120 184,128 C186,142 180,152 170,152 C160,152 154,142 156,128 Z" fill="#c4b5fd" stroke="#5b21b6" stroke-width="1.4"/>
-  <!-- Kidneys (reference) -->
   <ellipse cx="136" cy="216" rx="14" ry="20" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
   <ellipse cx="204" cy="216" rx="14" ry="20" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
-  <!-- E3: Adrenal Glands (triangular caps on top of kidneys) -->
   <polygon points="124,200 136,184 148,200" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>
   <polygon points="192,200 204,184 216,200" fill="#fde047" stroke="#a16207" stroke-width="1.4"/>
-  <!-- Stomach faint cue -->
   <path d="M168,162 C192,162 204,180 186,192 C174,198 164,192 162,182 Z" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="3,2"/>
-  <!-- E4: Pancreas (elongated leaf gland horizontally across upper abdomen) -->
   <path d="M148,242 C166,232 198,224 212,232 C216,238 202,248 182,250 C166,254 146,254 148,242 Z" fill="#5eead4" stroke="#0f766e" stroke-width="1.5"/>
 
-  <!-- Callouts E1..E4 -->
   <line x1="154" y1="103" x2="62" y2="98" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="50" cy="98" r="12" fill="#991b1b"/><text x="50" y="102" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">E1</text>
-
+  <circle cx="50" cy="98" r="12" fill="#991b1b"/><text x="50" y="102" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[0]}</text>
   <line x1="184" y1="136" x2="278" y2="136" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="290" cy="136" r="12" fill="#5b21b6"/><text x="290" y="140" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">E2</text>
-
+  <circle cx="290" cy="136" r="12" fill="#5b21b6"/><text x="290" y="140" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[1]}</text>
   <line x1="212" y1="192" x2="278" y2="192" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="290" cy="192" r="12" fill="#a16207"/><text x="290" y="196" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">E3</text>
-
+  <circle cx="290" cy="192" r="12" fill="#a16207"/><text x="290" y="196" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[2]}</text>
   <line x1="152" y1="246" x2="62" y2="246" stroke="#0f172a" stroke-width="1.4"/>
-  <circle cx="50" cy="246" r="12" fill="#0f766e"/><text x="50" y="250" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">E4</text>
+  <circle cx="50" cy="246" r="12" fill="#0f766e"/><text x="50" y="250" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">${lbls[3]}</text>
 </svg>`;
+}
 
 const MUSCLE_OPTIONS = [
   "Biceps Brachii", "Deltoid", "External Obliques", "Gastrocnemius",
@@ -1726,64 +2222,122 @@ const ENDOCRINE_OPTIONS = [
   "Pineal Gland", "Pituitary Gland", "Thymus", "Thyroid"
 ];
 
-const DIAGRAM_GROUPS = [
-  {
-    id: "diag-muscles",
-    title: "Diagram Set A: Superficial Muscular System (M1&ndash;M7)",
-    unit: "U4",
-    badge: "U4 Muscular System &bull; 7 pts",
-    svg: SVG_DIAGRAM_MUSCLES,
-    options: MUSCLE_OPTIONS,
-    items: [
-      { id: "M1", unit: "U4", pts: 1, concept: "Diagram: Muscle — Deltoid", ans: "Deltoid", cue: "Rounded shoulder cap muscle abducting the arm" },
-      { id: "M2", unit: "U4", pts: 1, concept: "Diagram: Muscle — Pectoralis Major", ans: "Pectoralis Major", cue: "Large fan-shaped chest muscle" },
-      { id: "M3", unit: "U4", pts: 1, concept: "Diagram: Muscle — External Obliques", ans: "External Obliques", cue: "Superficial lateral abdominal wall muscles" },
-      { id: "M4", unit: "U4", pts: 1, concept: "Diagram: Muscle — Quadriceps Group", ans: "Quadriceps Group", cue: "Large anterior thigh muscles extending the knee" },
-      { id: "M5", unit: "U4", pts: 1, concept: "Diagram: Muscle — Trapezius", ans: "Trapezius", cue: "Diamond-shaped muscle spanning neck and upper back" },
-      { id: "M6", unit: "U4", pts: 1, concept: "Diagram: Muscle — Latissimus Dorsi", ans: "Latissimus Dorsi", cue: "Broad flat muscle covering the mid/lower back" },
-      { id: "M7", unit: "U4", pts: 1, concept: "Diagram: Muscle — Gastrocnemius", ans: "Gastrocnemius", cue: "Prominent posterior lower-leg (calf) muscle" }
-    ]
-  },
-  {
-    id: "diag-skeleton",
-    title: "Diagram Set B: Appendicular Skeleton (B1&ndash;B6)",
-    unit: "U3",
-    badge: "U3 Skeletal System &bull; 6 pts",
-    svg: SVG_DIAGRAM_SKELETON,
-    options: BONE_OPTIONS,
-    items: [
-      { id: "B1", unit: "U3", pts: 1, concept: "Diagram: Skeleton — Clavicle", ans: "Clavicle", cue: "S-shaped anterior collarbone" },
-      { id: "B2", unit: "U3", pts: 1, concept: "Diagram: Skeleton — Humerus", ans: "Humerus", cue: "Single long bone of the upper arm" },
-      { id: "B3", unit: "U3", pts: 1, concept: "Diagram: Skeleton — Radius", ans: "Radius", cue: "Lateral forearm bone on the thumb side" },
-      { id: "B4", unit: "U3", pts: 1, concept: "Diagram: Skeleton — Pelvic Girdle", ans: "Pelvic Girdle", cue: "Hip bones forming the bony basin" },
-      { id: "B5", unit: "U3", pts: 1, concept: "Diagram: Skeleton — Femur", ans: "Femur", cue: "Longest, heaviest bone in the thigh" },
-      { id: "B6", unit: "U3", pts: 1, concept: "Diagram: Skeleton — Tibia", ans: "Tibia", cue: "Thick weight-bearing medial shinbone" }
-    ]
-  },
-  {
-    id: "diag-endocrine",
-    title: "Diagram Set C: Major Endocrine Glands (E1&ndash;E4)",
-    unit: "U6",
-    badge: "U6 Endocrine System &bull; 4 pts",
-    svg: SVG_DIAGRAM_ENDOCRINE,
-    options: ENDOCRINE_OPTIONS,
-    items: [
-      { id: "E1", unit: "U6", pts: 1, concept: "Diagram: Endocrine — Thyroid", ans: "Thyroid", cue: "Butterfly-shaped gland on the anterior neck/trachea" },
-      { id: "E2", unit: "U6", pts: 1, concept: "Diagram: Endocrine — Thymus", ans: "Thymus", cue: "Upper chest gland behind sternum maturing T-cells" },
-      { id: "E3", unit: "U6", pts: 1, concept: "Diagram: Endocrine — Adrenal Glands", ans: "Adrenal Glands", cue: "Glands resting directly atop each kidney" },
-      { id: "E4", unit: "U6", pts: 1, concept: "Diagram: Endocrine — Pancreas", ans: "Pancreas", cue: "Elongated organ regulating blood glucose behind stomach" }
-    ]
+// =========================================================================
+// 5. DETERMINISTIC PRNG & MULTI-ATTEMPT QUESTION + DIAGRAM BUILDER
+// =========================================================================
+function mulberry32(a) {
+  let t = a >>> 0;
+  return function () {
+    t += 0x6D2B79F5;
+    let r = Math.imul(t ^ (t >>> 15), t | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function rngShuffle(rng, arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
   }
-];
+  return copy;
+}
 
-const DIAGRAM_ITEMS = DIAGRAM_GROUPS.flatMap(g => g.items);
+function buildMCQuestions(seed, attNum) {
+  if (!seed || seed === 0) {
+    return BASE_MC_BANK.map(q => ({
+      id: q.id, unit: q.unit, concept: q.concept, pts: q.pts,
+      sharedFig: q.sharedFig, prompt: q.prompt,
+      options: q.options.map(o => ({ ...o })),
+      ans: q.ans, explain: q.explain
+    }));
+  }
+  const rng = mulberry32(seed);
+  const letters = ["A", "B", "C", "D"];
+  return BASE_MC_BANK.map(q => {
+    const useAlt = attNum === 2 ? true : (attNum === 1 ? false : rng() < 0.5);
+    const src = (useAlt && q.alt) ? q.alt : q;
+    const correctOpt = src.options.find(o => o.k === src.ans);
+    const shuffled = rngShuffle(rng, src.options);
+    let newAns = "A";
+    const newOptions = shuffled.map((o, idx) => {
+      if (o === correctOpt) newAns = letters[idx];
+      return { k: letters[idx], t: o.t };
+    });
+    return {
+      id: q.id,
+      unit: q.unit,
+      concept: q.concept,
+      pts: q.pts,
+      sharedFig: q.sharedFig,
+      prompt: src.prompt,
+      options: newOptions,
+      ans: newAns,
+      explain: src.explain
+    };
+  });
+}
+
+function buildDiagramGroups(diagVariant) {
+  const v = (diagVariant || 0) % 3;
+  const mLabels = MUSCLE_PERMS[v];
+  const bLabels = BONE_PERMS[v];
+  const eLabels = ENDOCRINE_PERMS[v];
+
+  const mItems = ["M1","M2","M3","M4","M5","M6","M7"].map(badgeId => {
+    const slot = MUSCLE_SLOTS[mLabels.indexOf(badgeId)];
+    return { id: badgeId, unit: "U4", pts: 1, concept: slot.concept, ans: slot.ans, cue: slot.cue };
+  });
+  const bItems = ["B1","B2","B3","B4","B5","B6"].map(badgeId => {
+    const slot = BONE_SLOTS[bLabels.indexOf(badgeId)];
+    return { id: badgeId, unit: "U3", pts: 1, concept: slot.concept, ans: slot.ans, cue: slot.cue };
+  });
+  const eItems = ["E1","E2","E3","E4"].map(badgeId => {
+    const slot = ENDOCRINE_SLOTS[eLabels.indexOf(badgeId)];
+    return { id: badgeId, unit: "U6", pts: 1, concept: slot.concept, ans: slot.ans, cue: slot.cue };
+  });
+
+  return [
+    {
+      id: "diag-muscles",
+      title: `Diagram Set A: Superficial Muscular System (M1&ndash;M7) &bull; Callout Set V${v + 1}`,
+      unit: "U4",
+      badge: "U4 Muscular System &bull; 7 pts",
+      svg: renderMusclesSvg(mLabels),
+      options: MUSCLE_OPTIONS,
+      items: mItems
+    },
+    {
+      id: "diag-skeleton",
+      title: `Diagram Set B: Appendicular Skeleton (B1&ndash;B6) &bull; Callout Set V${v + 1}`,
+      unit: "U3",
+      badge: "U3 Skeletal System &bull; 6 pts",
+      svg: renderSkeletonSvg(bLabels),
+      options: BONE_OPTIONS,
+      items: bItems
+    },
+    {
+      id: "diag-endocrine",
+      title: `Diagram Set C: Major Endocrine Glands (E1&ndash;E4) &bull; Callout Set V${v + 1}`,
+      unit: "U6",
+      badge: "U6 Endocrine System &bull; 4 pts",
+      svg: renderEndocrineSvg(eLabels),
+      options: ENDOCRINE_OPTIONS,
+      items: eItems
+    }
+  ];
+}
 
 // =========================================================================
-// 5. STATE MANAGEMENT
+// 6. STATE MANAGEMENT & BACKWARD-COMPATIBLE MULTI-ATTEMPT INIT
 // =========================================================================
 let state = {
   studentName: "",
   studentSection: "Anatomy & Physiology",
+  attemptSeed: null,
+  diagVariant: 0,
+  attemptNumber: 1,
+  pastDiagVariants: [],
   mc: {},       // { Q1: "A", ... }
   diag: {},     // { M1: "Deltoid", ... }
   flags: {},    // { Q1: true, M1: true, ... }
@@ -1794,29 +2348,128 @@ let state = {
   verifyCode: ""
 };
 
+let ACTIVE_MC = [];
+let ACTIVE_DIAGRAM_GROUPS = [];
+let ACTIVE_DIAGRAM_ITEMS = [];
+
+function generateFreshSeed(excludeSeed) {
+  let s;
+  do { s = Math.floor(Math.random() * 899999) + 100000; } while (s === excludeSeed);
+  return s;
+}
+
+function applyNewAttemptState() {
+  const prevVar = typeof state.diagVariant === "number" ? state.diagVariant : 0;
+  let remaining = [0, 1, 2].filter(v => !(state.pastDiagVariants || []).includes(v));
+  if (remaining.length === 0) {
+    state.pastDiagVariants = [prevVar];
+    remaining = [0, 1, 2].filter(v => v !== prevVar);
+  }
+  const nextVar = remaining[Math.floor(Math.random() * remaining.length)];
+  state.attemptNumber = (state.attemptNumber || 1) + 1;
+  state.diagVariant = nextVar;
+  state.pastDiagVariants.push(nextVar);
+  state.attemptSeed = generateFreshSeed(state.attemptSeed);
+  state.mc = {};
+  state.diag = {};
+  state.flags = {};
+  state.reflection = "";
+  state.elapsedSec = 0;
+  state.submitted = false;
+  state.lastResult = null;
+  state.verifyCode = "";
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function rebuildActiveExam() {
+  ACTIVE_MC = buildMCQuestions(state.attemptSeed, state.attemptNumber || 1);
+  ACTIVE_DIAGRAM_GROUPS = buildDiagramGroups(state.diagVariant || 0);
+  ACTIVE_DIAGRAM_ITEMS = ACTIVE_DIAGRAM_GROUPS.flatMap(g => g.items);
+}
+
 function loadState() {
+  let parsed = null;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) state = Object.assign(state, JSON.parse(raw));
+    if (raw) parsed = JSON.parse(raw);
   } catch (e) {}
+  if (parsed) state = Object.assign(state, parsed);
+  if (state.studentName) {
+    const normed = normalizeStudentSelectValue(state.studentName);
+    if (normed) state.studentName = normed;
+  }
+
+  // Backward-compatible migration if old state exists without attemptSeed
+  if (state.attemptSeed === undefined || state.attemptSeed === null) {
+    const hasWork = Boolean(
+      (state.mc && Object.keys(state.mc).length > 0) ||
+      (state.diag && Object.keys(state.diag).length > 0) ||
+      (state.flags && Object.keys(state.flags).some(k => state.flags[k])) ||
+      state.submitted === true
+    );
+    if (hasWork) {
+      state.attemptSeed = 0;
+      state.diagVariant = 0;
+      state.attemptNumber = state.attemptNumber || 1;
+      state.pastDiagVariants = [0];
+    } else {
+      state.attemptSeed = generateFreshSeed(0);
+      state.attemptNumber = 1;
+      state.diagVariant = 0;
+      state.pastDiagVariants = [0];
+    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  if (!Array.isArray(state.pastDiagVariants) || !state.pastDiagVariants.length) {
+    state.pastDiagVariants = [state.diagVariant || 0];
+  }
+
+  // Handle query params (?student=June/Justin & ?newAttempt=1)
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const qStu = normalizeStudentSelectValue(params.get("student"));
+    if (qStu) state.studentName = qStu;
+    if (params.get("newAttempt") === "1" && state.submitted === true) {
+      applyNewAttemptState();
+    }
+  } catch (e) {}
+
+  rebuildActiveExam();
 }
+
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   updateNavigatorAndProgress();
 }
 
+function startNewAttempt(skipConfirmIfSubmitted) {
+  const hasAny = ACTIVE_MC.some(q => !!state.mc[q.id]) || ACTIVE_DIAGRAM_ITEMS.some(d => !!(state.diag[d.id] && state.diag[d.id].trim()));
+  if (!skipConfirmIfSubmitted && !state.submitted && hasAny) {
+    if (!confirm("Clear your current unsubmitted answers and generate a brand-new Practice Midterm with fresh question variations?")) return;
+  }
+  applyNewAttemptState();
+  rebuildActiveExam();
+  document.getElementById("reportPanel").classList.remove("show");
+  renderMC();
+  renderDiagrams();
+  hydrateInputs();
+  saveState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast(`Attempt #${state.attemptNumber} ready — fresh questions & rotated diagrams loaded!`);
+}
+
 // =========================================================================
-// 6. RENDERING PART 1 (MC) & PART 2 (DIAGRAMS)
+// 7. RENDERING PART 1 (MC) & PART 2 (DIAGRAMS)
 // =========================================================================
 function renderMC() {
   const container = document.getElementById("mcContainer");
   let currentUnit = "";
   let html = "";
 
-  MC_QUESTIONS.forEach(q => {
+  ACTIVE_MC.forEach(q => {
     if (q.unit !== currentUnit) {
       currentUnit = q.unit;
-      const uCount = MC_QUESTIONS.filter(x => x.unit === currentUnit).length;
+      const uCount = ACTIVE_MC.filter(x => x.unit === currentUnit).length;
       html += `<div class="section-hdr unit-sub" id="sec-${currentUnit}">
         <span>${UNITS[currentUnit].name}</span>
         <span class="badge">${uCount} Questions</span>
@@ -1856,7 +2509,7 @@ function renderMC() {
 
 function renderDiagrams() {
   const container = document.getElementById("diagramsContainer");
-  container.innerHTML = DIAGRAM_GROUPS.map(g => {
+  container.innerHTML = ACTIVE_DIAGRAM_GROUPS.map(g => {
     const itemsHtml = g.items.map(it => {
       const val = state.diag[it.id] || "";
       const isFlag = !!state.flags[it.id];
@@ -1892,8 +2545,14 @@ function renderDiagrams() {
 }
 
 // =========================================================================
-// 7. INPUT HANDLERS & HYDRATION
+// 8. INPUT HANDLERS & HYDRATION
 // =========================================================================
+function onStudentSelectChange() {
+  saveStudentMeta();
+  const hubBtn = document.getElementById("openReviewHubBtn");
+  if (hubBtn) hubBtn.href = `./anatomy_midterm_review.html?student=${encodeURIComponent(state.studentName || "")}`;
+}
+
 function saveStudentMeta() {
   state.studentName = document.getElementById("studentName").value;
   state.studentSection = document.getElementById("studentSection").value;
@@ -1930,21 +2589,24 @@ function toggleFlag(id) {
 }
 
 function hydrateInputs() {
-  document.getElementById("studentName").value = state.studentName || "";
+  document.getElementById("studentName").value = normalizeStudentSelectValue(state.studentName);
   document.getElementById("studentSection").value = state.studentSection || "Anatomy & Physiology";
   document.getElementById("studentReflectionInput").value = state.reflection || "";
-  DIAGRAM_ITEMS.forEach(it => {
+  ACTIVE_DIAGRAM_ITEMS.forEach(it => {
     const sel = document.getElementById(`sel-${it.id}`);
-    if (sel && state.diag[it.id]) sel.value = state.diag[it.id];
+    if (sel) sel.value = state.diag[it.id] || "";
   });
 }
 
 // =========================================================================
-// 8. NAVIGATOR & PROGRESS TRACKING (67 ITEMS)
+// 9. NAVIGATOR & PROGRESS TRACKING (67 ITEMS)
 // =========================================================================
 function updateNavigatorAndProgress() {
+  const attEl = document.getElementById("attemptPill");
+  if (attEl) attEl.textContent = `Attempt #${state.attemptNumber || 1}`;
+
   const mcGrid = document.getElementById("mcNavGrid");
-  mcGrid.innerHTML = MC_QUESTIONS.map(q => {
+  mcGrid.innerHTML = ACTIVE_MC.map(q => {
     const ans = !!state.mc[q.id];
     const flg = !!state.flags[q.id];
     let cls = ans ? "answered" : "";
@@ -1956,7 +2618,7 @@ function updateNavigatorAndProgress() {
   }).join("");
 
   const diagList = document.getElementById("diagNavList");
-  diagList.innerHTML = DIAGRAM_GROUPS.map(g => {
+  diagList.innerHTML = ACTIVE_DIAGRAM_GROUPS.map(g => {
     const done = g.items.filter(it => !!(state.diag[it.id] && state.diag[it.id].trim())).length;
     const anyFlag = g.items.some(it => !!state.flags[it.id]);
     const allDone = done === g.items.length;
@@ -1967,9 +2629,9 @@ function updateNavigatorAndProgress() {
     </button>`;
   }).join("");
 
-  const mcDone = MC_QUESTIONS.filter(q => !!state.mc[q.id]).length;
-  const diagDone = DIAGRAM_ITEMS.filter(it => !!(state.diag[it.id] && state.diag[it.id].trim())).length;
-  const totalItems = MC_QUESTIONS.length + DIAGRAM_ITEMS.length; // 67
+  const mcDone = ACTIVE_MC.filter(q => !!state.mc[q.id]).length;
+  const diagDone = ACTIVE_DIAGRAM_ITEMS.filter(it => !!(state.diag[it.id] && state.diag[it.id].trim())).length;
+  const totalItems = ACTIVE_MC.length + ACTIVE_DIAGRAM_ITEMS.length; // 67
   document.getElementById("progressPill").textContent = `${mcDone + diagDone} / ${totalItems} Answered`;
 }
 
@@ -1979,7 +2641,7 @@ function scrollToEl(id) {
 }
 
 // =========================================================================
-// 9. SCORING & CONCEPT DIAGNOSTIC ENGINE
+// 10. SCORING & CONCEPT DIAGNOSTIC ENGINE
 // =========================================================================
 function scoreAll() {
   const items = [];
@@ -1987,7 +2649,7 @@ function scoreAll() {
   Object.keys(UNITS).forEach(u => unitScore[u] = { earned: 0, max: UNITS[u].maxPts });
 
   let mcEarned = 0;
-  MC_QUESTIONS.forEach(q => {
+  ACTIVE_MC.forEach(q => {
     const chosen = state.mc[q.id] || "";
     const earned = chosen === q.ans ? q.pts : 0;
     mcEarned += earned;
@@ -2005,7 +2667,7 @@ function scoreAll() {
   });
 
   let diagEarned = 0;
-  DIAGRAM_ITEMS.forEach(d => {
+  ACTIVE_DIAGRAM_ITEMS.forEach(d => {
     const chosen = state.diag[d.id] || "";
     const earned = chosen === d.ans ? d.pts : 0;
     diagEarned += earned;
@@ -2023,7 +2685,7 @@ function scoreAll() {
   });
 
   const totalEarned = mcEarned + diagEarned;
-  const totalMax = MC_QUESTIONS.length + DIAGRAM_ITEMS.length; // 67
+  const totalMax = ACTIVE_MC.length + ACTIVE_DIAGRAM_ITEMS.length; // 67
   const unitSummary = {};
   const priorityUnits = [];
   Object.keys(UNITS).forEach(u => {
@@ -2037,9 +2699,9 @@ function scoreAll() {
     totalMax,
     totalPct: Math.round((totalEarned / totalMax) * 100),
     mcEarned,
-    mcPct: Math.round((mcEarned / MC_QUESTIONS.length) * 100),
+    mcPct: Math.round((mcEarned / ACTIVE_MC.length) * 100),
     diagEarned,
-    diagPct: Math.round((diagEarned / DIAGRAM_ITEMS.length) * 100),
+    diagPct: Math.round((diagEarned / ACTIVE_DIAGRAM_ITEMS.length) * 100),
     unitSummary,
     priorityUnits,
     items
@@ -2056,19 +2718,58 @@ function simpleHash(str) {
 }
 
 // =========================================================================
-// 10. SUBMIT, DIAGNOSTIC REPORT & LIVE TRACKER SYNC
+// 11. SUBMIT, DIAGNOSTIC REPORT, LOCAL SNAPSHOT & LIVE TRACKER SYNC
 // =========================================================================
+function saveLocalDiagSnapshot(result) {
+  try {
+    const key = normalizeStudentSelectValue(state.studentName).toLowerCase();
+    if (!key) return;
+    const raw = localStorage.getItem(LOCAL_DIAG_HISTORY_KEY);
+    const db = raw ? JSON.parse(raw) : {};
+    if (!Array.isArray(db[key])) db[key] = [];
+    const payload = buildTrackerPayload();
+    const entry = {
+      timestamp: new Date().toLocaleString(),
+      name: state.studentName,
+      key,
+      section: state.studentSection,
+      scoreText: payload.paperScore,
+      scorePct: result.totalPct,
+      priorityText: payload.status,
+      verifyCode: payload.verificationStamp,
+      mcLabSummary: payload.completedSummary,
+      kcStr: payload.mathSummary,
+      unitPct: {
+        U1: result.unitSummary.U1.pct,
+        U2: result.unitSummary.U2.pct,
+        U3: result.unitSummary.U3.pct,
+        U4: result.unitSummary.U4.pct,
+        U5: result.unitSummary.U5.pct,
+        U6: result.unitSummary.U6.pct
+      },
+      missedIds: result.items.filter(it => it.earned < it.max).map(it => it.id),
+      unsureIds: result.items.filter(it => it.flagged).map(it => it.id),
+      missedConcepts: result.items.filter(it => it.earned < it.max || it.flagged).map(it => `${it.id}[${it.unit} ${it.concept}]`),
+      attemptNumber: state.attemptNumber || 1
+    };
+    const existingIdx = db[key].findIndex(x => x.verifyCode === entry.verifyCode);
+    if (existingIdx >= 0) db[key][existingIdx] = entry;
+    else db[key].push(entry);
+    localStorage.setItem(LOCAL_DIAG_HISTORY_KEY, JSON.stringify(db));
+  } catch (e) {}
+}
+
 function submitDiagnosticMidterm() {
-  const name = (document.getElementById("studentName").value || "").trim();
+  const name = normalizeStudentSelectValue(document.getElementById("studentName").value);
   if (!name) {
-    showToast("Please enter your name at the top first!");
+    showToast("Please select your name (June or Justin) at the top first!");
     document.getElementById("studentName").focus();
     window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
-  const mcDone = MC_QUESTIONS.filter(q => !!state.mc[q.id]).length;
-  const diagDone = DIAGRAM_ITEMS.filter(it => !!(state.diag[it.id] && state.diag[it.id].trim())).length;
-  const totalItems = MC_QUESTIONS.length + DIAGRAM_ITEMS.length;
+  const mcDone = ACTIVE_MC.filter(q => !!state.mc[q.id]).length;
+  const diagDone = ACTIVE_DIAGRAM_ITEMS.filter(it => !!(state.diag[it.id] && state.diag[it.id].trim())).length;
+  const totalItems = ACTIVE_MC.length + ACTIVE_DIAGRAM_ITEMS.length;
   if (mcDone + diagDone < totalItems) {
     const ok = confirm(`You answered ${mcDone + diagDone} of ${totalItems} items. Submit diagnostic practice midterm anyway?`);
     if (!ok) return;
@@ -2082,6 +2783,7 @@ function submitDiagnosticMidterm() {
   saveState();
 
   renderReportAndFeedback(result);
+  saveLocalDiagSnapshot(result);
   sendSubmissionToSheet(false);
 }
 
@@ -2089,16 +2791,22 @@ function renderReportAndFeedback(result) {
   const panel = document.getElementById("reportPanel");
   panel.classList.add("show");
   const mins = Math.max(1, Math.round(state.elapsedSec / 60));
-  const code = `ANATMID-S${result.totalEarned}OF${result.totalMax}-${simpleHash(state.studentName + "|" + result.totalEarned + "|" + state.elapsedSec)}`;
+  const attNum = state.attemptNumber || 1;
+  const vNum = (state.diagVariant || 0) + 1;
+  const code = `ANATMID-A${attNum}V${vNum}-S${result.totalEarned}OF${result.totalMax}-${simpleHash(state.studentName + "|" + result.totalEarned + "|" + state.elapsedSec + "|" + state.attemptSeed)}`;
   state.verifyCode = code;
   saveState();
 
-  document.getElementById("reportHeadline").textContent = `${state.studentName} — Practice Midterm Diagnostic`;
-  document.getElementById("reportSubline").textContent = `${state.studentSection} | Part 1 MC: ${result.mcEarned}/50 (${result.mcPct}%) | Part 2 Diagrams: ${result.diagEarned}/17 (${result.diagPct}%) | Time: ${mins} min`;
+  document.getElementById("reportHeadline").textContent = `${state.studentName} — Practice Midterm Diagnostic (Attempt #${attNum})`;
+  document.getElementById("reportSubline").textContent = `${state.studentSection} | Part 1 MC: ${result.mcEarned}/50 (${result.mcPct}%) | Part 2 Diagrams: ${result.diagEarned}/17 (${result.diagPct}%) | Time: ${mins} min | Form V${vNum}`;
   document.getElementById("reportBigScore").textContent = `${result.totalEarned} / ${result.totalMax} (${result.totalPct}%)`;
   document.getElementById("reportVerifyCode").textContent = `Verification Code: ${code}`;
 
-  // 6 Unit mastery bars
+  const hubBtn = document.getElementById("openReviewHubBtn");
+  if (hubBtn) {
+    hubBtn.href = `./anatomy_midterm_review.html?student=${encodeURIComponent(state.studentName || "")}`;
+  }
+
   document.getElementById("unitBarsContainer").innerHTML = Object.keys(UNITS).map(u => {
     const d = result.unitSummary[u];
     const barCol = d.pct >= 80 ? "#16a34a" : (d.pct >= 75 ? "#d97706" : "#e11d48");
@@ -2114,15 +2822,14 @@ function renderReportAndFeedback(result) {
     prioBox.style.background = "#fff1f2";
     prioBox.style.border = "1px solid #fda4af";
     prioBox.style.color = "#881337";
-    prioBox.innerHTML = `<strong>Priority Review Units (&lt;75%):</strong> ${result.priorityUnits.join(", ")}. Review the missed concepts below before Thursday's midterm.`;
+    prioBox.innerHTML = `<strong>Priority Review Units (&lt;75%):</strong> ${result.priorityUnits.join(", ")}. Click <strong>Open My Personalized Review Hub</strong> below to drill these exact gaps!`;
   } else {
     prioBox.style.background = "#f0fdf4";
     prioBox.style.border = "1px solid #86efac";
     prioBox.style.color = "#14532d";
-    prioBox.innerHTML = `<strong>Strong Midterm Readiness!</strong> You scored &ge;75% across all 6 units. Double-check any concepts marked Unsure below.`;
+    prioBox.innerHTML = `<strong>Strong Midterm Readiness!</strong> You scored &ge;75% across all 6 units. Double-check any concepts marked Unsure below or practice in your Review Hub.`;
   }
 
-  // Group missed and flagged concepts by Unit for the personal study checklist
   const checklistEl = document.getElementById("conceptChecklist");
   const cardsHtml = Object.keys(UNITS).map(u => {
     const uTargets = result.items.filter(it => it.unit === u && (it.earned < it.max || it.flagged));
@@ -2143,8 +2850,7 @@ function renderReportAndFeedback(result) {
   }).join("");
   checklistEl.innerHTML = cardsHtml;
 
-  // Inline highlighting for MC & Diagrams
-  MC_QUESTIONS.forEach(q => {
+  ACTIVE_MC.forEach(q => {
     const chosen = state.mc[q.id];
     ["A","B","C","D"].forEach(k => {
       const lbl = document.getElementById(`lbl-${q.id}-${k}`);
@@ -2155,7 +2861,7 @@ function renderReportAndFeedback(result) {
     });
   });
 
-  DIAGRAM_ITEMS.forEach(d => {
+  ACTIVE_DIAGRAM_ITEMS.forEach(d => {
     const row = document.getElementById(`card-${d.id}`);
     if (!row) return;
     row.classList.remove("review-correct", "review-wrong");
@@ -2177,6 +2883,8 @@ function renderReportAndFeedback(result) {
 function buildTrackerPayload() {
   const r = state.lastResult;
   const mins = Math.max(1, Math.round(state.elapsedSec / 60));
+  const attNum = state.attemptNumber || 1;
+  const vNum = (state.diagVariant || 0) + 1;
   const flaggedItems = r.items.filter(it => it.flagged).map(it => `${it.id}[${it.unit} ${it.concept}]`);
   const missedList = r.items.filter(it => it.earned < it.max).map(it => `${it.id}[${it.unit} ${it.concept}]`);
   const unitStr = Object.keys(UNITS).map(u => `${u}: ${r.unitSummary[u].pct}%`).join(" | ");
@@ -2199,7 +2907,7 @@ function buildTrackerPayload() {
     paperScore: `${r.totalEarned} / ${r.totalMax} (${r.totalPct}%)`,
     status: statusText,
     verificationStamp: state.verifyCode,
-    completedSummary: `MC: ${r.mcEarned}/50 (${r.mcPct}%) | Diagrams: ${r.diagEarned}/17 (${r.diagPct}%) | Time: ${mins}m | Flagged: ${flaggedItems.length}`,
+    completedSummary: `Attempt #${attNum} (Form V${vNum}) | MC: ${r.mcEarned}/50 (${r.mcPct}%) | Diagrams: ${r.diagEarned}/17 (${r.diagPct}%) | Time: ${mins}m | Flagged: ${flaggedItems.length}`,
     mathSummary: unitStr,
     reflectionsSummary: `Missed Concepts: ${missedCompact} || Unsure: ${unsureCompact}`
   };
@@ -2213,6 +2921,7 @@ async function sendSubmissionToSheet(isManualResend) {
   banner.style.color = "#1e3a8a";
   banner.textContent = "Sending your diagnostic concept data to Mr. Smith's Google Sheet tracker...";
 
+  saveLocalDiagSnapshot(state.lastResult);
   const payload = buildTrackerPayload();
   try {
     await fetch(DEFAULT_GOOGLE_SCRIPT_URL, {
@@ -2241,12 +2950,6 @@ function copyReportSummary() {
   const p = buildTrackerPayload();
   const txt = `${p.studentName} (${p.studentSection})\nScore: ${p.paperScore}\n${p.completedSummary}\n${p.mathSummary}\n${p.reflectionsSummary}\nCode: ${p.verificationStamp}`;
   navigator.clipboard.writeText(txt).then(() => showToast("Diagnostic summary copied!"));
-}
-
-function resetExamProgress() {
-  if (!confirm("Clear all saved answers and start fresh?")) return;
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
 }
 
 function showToast(msg) {

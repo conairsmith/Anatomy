@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anatomy &amp; Physiology — Personalized Midterm Review Hub</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --teal: #0f766e;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --emerald: #15803d;
+    --emerald-soft: #f0fdf4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --rose: #be123c;
+    --rose-soft: #fff1f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+    font-size: 15px;
+  }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  .tv { font-weight: 700; text-decoration: underline; text-decoration-color: #475569; text-underline-offset: 2px; }
+
+  /* Sticky Header */
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: #0f172a;
+    color: #fff;
+    border-bottom: 3px solid #14b8a6;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.2);
+  }
+  .topbar-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #0f766e; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.96rem;
+  }
+  .brand-title { font-weight: 700; font-size: 1.05rem; }
+  .brand-sub { font-size: 0.77rem; color: #94a3b8; }
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tab-btn {
+    border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+    padding: 7px 12px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+  }
+  .tab-btn.active { background: #0f766e; border-color: #14b8a6; color: #fff; }
+  .tab-btn.ref { background: #4338ca; border-color: #6366f1; color: #fff; }
+
+  .stats-bar {
+    background: #1e293b;
+    border-top: 1px solid #334155;
+    padding: 7px 16px;
+  }
+  .stats-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+  .stat-pills { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .stat-pill {
+    background: #0f172a; border: 1px solid #334155; padding: 3px 9px; border-radius: 999px; font-weight: 600;
+  }
+  .btn-submit-prog {
+    background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 7px;
+    font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }
+  .btn-submit-prog:hover { background: #15803d; }
+
+  .container { max-width: 1260px; margin: 16px auto 50px auto; padding: 0 14px; }
+
+  /* Diagnostic Lookup Card */
+  .lookup-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 13px;
+    padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 6px rgba(15,23,42,0.06);
+  }
+  .lookup-top {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px;
+  }
+  .name-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; flex: 1; min-width: 260px; }
+  label.lbl {
+    display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.4px; color: var(--muted); margin-bottom: 4px;
+  }
+  input[type="text"], select {
+    padding: 8px 11px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 0.92rem; font-family: inherit; color: var(--ink); background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: #0f766e; box-shadow: 0 0 0 3px rgba(15,118,110,0.14); }
+  .btn-action {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: var(--ink);
+    padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-action:hover { background: #e2e8f0; }
+  .btn-action.primary { background: #0f766e; border-color: #0f766e; color: #fff; }
+  .btn-action.primary:hover { background: #115e59; }
+
+  .diag-profile {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;
+  }
+  .unit-badges-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px;
+  }
+  .unit-badge-box {
+    border: 1.5px solid var(--border); border-radius: 9px; padding: 7px 10px; background: #f8fafc;
+    cursor: pointer; transition: transform 0.12s;
+  }
+  .unit-badge-box:hover { transform: translateY(-1px); }
+  .unit-badge-box.prio { background: var(--rose-soft); border-color: #fda4af; }
+  .unit-badge-box.mid { background: var(--amber-soft); border-color: #fcd34d; }
+  .unit-badge-box.strong { background: var(--emerald-soft); border-color: #86efac; }
+
+  /* Two-Column Workspace */
+  .workspace {
+    display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } }
+
+  .side-panel {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 13px; padding: 14px;
+    position: sticky; top: 108px;
+  }
+  @media (max-width: 920px) { .side-panel { position: static; } }
+  .mode-btn {
+    width: 100%; text-align: left; border: 1.5px solid #e2e8f0; background: #f8fafc;
+    border-radius: 9px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 0.85rem;
+  }
+  .mode-btn:hover { border-color: #5eead4; background: #f0fdfa; }
+  .mode-btn.active { border-color: #0f766e; background: #f0fdfa; box-shadow: 0 0 0 2px rgba(15,118,110,0.14); }
+  .mini-pill {
+    font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .mp-red { background: #ffe4e6; color: #9f1239; }
+  .mp-amber { background: #fef3c7; color: #92400e; }
+  .mp-green { background: #dcfce7; color: #166534; }
+  .mp-slate { background: #e2e8f0; color: #334155; }
+
+  /* Active Question Card */
+  .q-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+  }
+  .q-card-hdr {
+    background: #f8fafc; border-bottom: 1.5px solid #e2e8f0; padding: 11px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .q-card-body { padding: 18px 20px; }
+  .q-prompt { font-size: 1.03rem; font-weight: 600; margin-bottom: 12px; color: #0f172a; }
+  .q-visual {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;
+    margin-bottom: 14px; text-align: center; overflow-x: auto;
+  }
+  table.clean-table {
+    width: 100%; max-width: 640px; margin: 4px auto; border-collapse: collapse; font-size: 0.88rem; background: #fff;
+  }
+  table.clean-table th, table.clean-table td {
+    border: 1px solid #94a3b8; padding: 6px 9px; text-align: left;
+  }
+  table.clean-table th { background: #e2e8f0; font-weight: 700; }
+
+  .hint-toggle {
+    background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+    padding: 5px 11px; border-radius: 7px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .hint-box {
+    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 9px 12px;
+    font-size: 0.88rem; color: #78350f; margin-bottom: 12px; display: none;
+  }
+  .hint-box.show { display: block; }
+
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-btn {
+    width: 100%; text-align: left; background: #f8fafc; border: 1.5px solid #cbd5e1;
+    border-radius: 9px; padding: 10px 13px; cursor: pointer; font-family: inherit;
+    font-size: 0.94rem; color: var(--ink); display: flex; gap: 10px; align-items: flex-start;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: #14b8a6; background: #f0fdfa; }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct { background: #f0fdf4; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fff1f2; border-color: #e11d48; color: #881337; }
+  .opt-letter {
+    font-weight: 800; min-width: 24px; height: 24px; border-radius: 6px;
+    background: #e2e8f0; color: #0f172a; display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem;
+  }
+  .opt-btn.correct .opt-letter { background: #16a34a; color: #fff; }
+  .opt-btn.wrong .opt-letter { background: #e11d48; color: #fff; }
+
+  .feedback-panel {
+    margin-top: 14px; border-radius: 10px; padding: 13px 15px; display: none;
+  }
+  .feedback-panel.show { display: block; }
+  .feedback-panel.ok { background: #f0fdf4; border: 1.5px solid #86efac; color: #14532d; }
+  .feedback-panel.bad { background: #fff1f2; border: 1.5px solid #fda4af; color: #881337; }
+
+  /* Study Guide */
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+  .guide-card {
+    background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 17px;
+  }
+  .guide-card.prio { border-color: #fb7185; box-shadow: 0 2px 10px rgba(225,29,72,0.08); }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 60;
+    padding: 18px; overflow-y: auto; align-items: center; justify-content: center;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 14px; max-width: 900px; width: 100%; padding: 18px 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+  }
+  .toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 70; background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 9px; font-weight: 600; font-size: 0.88rem; display: none;
+  }
+  .toast.show { display: block; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">A&amp;P</div>
+      <div>
+        <div class="brand-title">Anatomy &amp; Physiology &mdash; Personalized Midterm Review Hub</div>
+        <div class="brand-sub">Adaptive Infinite Practice &bull; Live-Synced to Latest Practice Midterm Results</div>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button id="tabPracticeBtn" class="tab-btn active" type="button" onclick="switchView('practice')">&#9889; Unlimited Review</button>
+      <button id="tabGuideBtn" class="tab-btn" type="button" onclick="switchView('guide')">&#128216; Personalized Study Guide</button>
+      <button class="tab-btn ref" type="button" onclick="openModal('refModal')">&#129460; Quick Reference</button>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-pills">
+        <span class="stat-pill">Solved: <strong id="statSolved">0</strong></span>
+        <span class="stat-pill">Accuracy: <strong id="statAcc">0%</strong></span>
+        <span class="stat-pill">Streak: <strong id="statStreak">0</strong></span>
+        <span class="stat-pill">Units &ge;80% (3+ Qs): <strong id="statMastered">0 / 6</strong></span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button class="btn-submit-prog" type="button" onclick="openSubmitModal()">&#128640; Submit Review Progress</button>
+        <button type="button" onclick="resetReviewStats()" style="background:none;border:none;color:#94a3b8;text-decoration:underline;cursor:pointer;font-size:0.78rem;">Reset</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- STUDENT DIAGNOSTIC LOOKUP CARD -->
+  <section class="lookup-card">
+    <div class="lookup-top">
+      <div class="name-row">
+        <div style="flex:1; min-width:190px;">
+          <label class="lbl" for="studentNameSelect">Student Name (Loads Your Latest Diagnostic)</label>
+          <select id="studentNameSelect" style="width:100%;" onchange="lookupStudentFromUI()">
+            <option value="">-- Select Student --</option>
+            <option value="June">June</option>
+            <option value="Justin">Justin</option>
+          </select>
+        </div>
+        <div>
+          <label class="lbl" for="studentSectionInput">Section</label>
+          <select id="studentSectionInput" onchange="saveSectionOnly()">
+            <option value="Anatomy &amp; Physiology">Anatomy &amp; Physiology</option>
+          </select>
+        </div>
+        <button class="btn-action primary" type="button" onclick="lookupStudentFromUI()">&#128269; Load My Diagnostic</button>
+        <button class="btn-action" type="button" id="refreshBtn" onclick="refreshTrackerData()">&#128260; Refresh Latest</button>
+      </div>
+      <a id="retakePracticeBtn" class="btn-action" href="./anatomy_midterm_practice.html?newAttempt=1" target="_blank" title="Opens a fresh Practice Midterm attempt! Once submitted, click Refresh Latest here to update your review targets.">&#128221; Retake Practice Midterm (New Qs)</a>
+    </div>
+
+    <div class="diag-profile" id="diagProfileArea">
+      <div id="trackerStatusLine" style="font-size:0.9rem; color:#475569;">Connecting to Student Work Tracker...</div>
+      <div class="unit-badges-row" id="diagUnitsRow"></div>
+      <div id="diagMissedItemsLine" style="margin-top:8px; font-size:0.84rem; color:#334155;"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 1: UNLIMITED ADAPTIVE PRACTICE -->
+  <section id="viewPractice">
+    <div class="workspace">
+      <aside class="side-panel">
+        <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.4px; color:#475569; margin-bottom:8px;">
+          Practice Mode (Unlimited)
+        </div>
+        <div id="modeButtonsContainer"></div>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0; font-size:0.79rem; color:#475569;">
+          <strong>How Smart Queue works:</strong> Units &lt;75% on your newest Practice Midterm appear much more often, and exact question/diagram concepts you missed or flagged Unsure get 4&times; priority!
+        </div>
+      </aside>
+
+      <div class="q-card">
+        <div class="q-card-hdr">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px;">
+            <span class="mini-pill" style="background:#ccfbf1; color:#115e59;" id="qUnitBadge">U1</span>
+            <span class="mini-pill mp-slate" id="qConceptBadge">Concept</span>
+            <span class="mini-pill" style="background:#fce7f3; color:#9d174d; display:none;" id="qReasonBadge"></span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="mono" style="font-size:0.76rem; color:#64748b;" id="qSeedLabel">#GEN-101</span>
+            <button class="btn-action primary" type="button" style="padding:6px 12px; font-size:0.82rem;" onclick="nextInfiniteQuestion()">&#8635; New Question</button>
+          </div>
+        </div>
+        <div class="q-card-body">
+          <div class="q-prompt" id="qPrompt">Loading question...</div>
+          <div class="q-visual" id="qVisual" style="display:none;"></div>
+
+          <button class="hint-toggle" type="button" onclick="toggleHint()">&#128161; Concept Hint</button>
+          <div class="hint-box" id="hintBox"></div>
+
+          <div class="opt-list" id="optList"></div>
+
+          <div class="feedback-panel" id="feedbackPanel">
+            <div style="font-weight:700; font-size:0.96rem; margin-bottom:4px;" id="fbTitle"></div>
+            <div style="font-size:0.9rem;" id="fbBody"></div>
+            <div style="margin-top:10px;">
+              <button class="btn-action primary" type="button" onclick="nextInfiniteQuestion()">Next Question &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: PERSONALIZED STUDY GUIDE -->
+  <section id="viewGuide" style="display:none;">
+    <div style="margin-bottom:12px;">
+      <h2 style="margin:0 0 4px 0; font-size:1.15rem;">Personalized 6-Unit Study Guide</h2>
+      <div style="font-size:0.88rem; color:#475569;">Units &lt;75% on your latest diagnostic appear first with a red highlight. Click any unit card button to launch unlimited targeted review.</div>
+    </div>
+    <div class="guide-grid" id="studyGuideGrid"></div>
+  </section>
+</main>
+
+<!-- QUICK REFERENCE MODAL -->
+<div class="modal-backdrop" id="refModal" onclick="if(event.target===this) closeModal('refModal')">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:1.1rem;">Anatomy &amp; Physiology &mdash; High-Yield Reference Sheet</h2>
+      <button class="btn-action" type="button" onclick="closeModal('refModal')">Close</button>
+    </div>
+    <table class="clean-table" style="max-width:100%; margin-bottom:12px;">
+      <tr><th style="width:24%;">Topic</th><th>Must-Know Midterm Summary</th></tr>
+      <tr><td><strong>Directional Terms &amp; Planes</strong></td><td><strong>Proximal</strong> = closer to trunk (shoulder to elbow); <strong>Distal</strong> = farther from trunk (ankle to knee); <strong>Cranial / Caudal</strong> = head / tail; <strong>Ventral / Dorsal</strong> = front / back.<br><strong>Midsagittal</strong> = equal left/right; <strong>Frontal</strong> = anterior/posterior; <strong>Transverse</strong> = superior/inferior.</td></tr>
+      <tr><td><strong>Epithelial &amp; Connective</strong></td><td>4 primary tissues: <em>Epithelial, Connective, Muscular, Nervous</em>. Epithelium rests on the <strong>basement membrane</strong>. <strong>Columnar</strong> has goblet cells; <strong>Transitional</strong> stretches (bladder). Glands: <strong>Merocrine</strong> (exocytosis), <strong>Apocrine</strong> (pinches tip), <strong>Holocrine</strong> (whole cell ruptures); <strong>Endocrine</strong> = ductless into blood.<br>CT cells: <em>Fibrocytes</em> (CT proper), <em>Chondrocytes</em> (cartilage), <em>Osteocytes</em> (bone), <em>Adipocytes</em> (fat droplets), <em>Blood cells</em> (plasma).</td></tr>
+      <tr><td><strong>Muscle Contraction Cycle</strong></td><td>Action potential opens axon terminal <strong>voltage-gated Ca<sup>2+</sup> channels</strong> &rarr; ACh stimulates muscle &rarr; Sarcoplasmic Ca<sup>2+</sup> binds <strong>troponin</strong>, moving <strong>tropomyosin</strong> off <strong>actin</strong> &rarr; Thick <strong>myosin</strong> attaches &amp; pulls toward <strong>M-line</strong> (<strong>power stroke</strong>) &rarr; Fresh <strong>ATP</strong> detaches myosin (<strong>return stroke</strong>). Lack of ATP &rarr; <strong>Rigor mortis</strong>.</td></tr>
+      <tr><td><strong>Hormones &amp; Glands</strong></td><td><strong>Calcium:</strong> <em>Calcitonin</em> lowers blood Ca<sup>2+</sup> (stores in bone); <em>PTH</em> raises blood Ca<sup>2+</sup> (osteoclast resorption).<br><strong>Hypothalamus</strong> makes ADH &amp; Oxytocin (stored in post. pituitary) and controls <strong>Anterior Pituitary</strong> (<em>GH, ACTH, TSH, FSH, LH</em>). <strong>Pancreas</strong> = both endocrine (insulin/glucagon) &amp; exocrine.</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- SUBMIT PROGRESS MODAL -->
+<div class="modal-backdrop" id="submitModal" onclick="if(event.target===this) closeModal('submitModal')">
+  <div class="modal-box" style="max-width:560px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:1.1rem;">Submit Review Progress to Tracker</h2>
+      <button class="btn-action" type="button" onclick="closeModal('submitModal')">Close</button>
+    </div>
+    <div id="submitPreviewBox" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:0.86rem; margin-bottom:10px;"></div>
+    <div style="margin-bottom:10px;">
+      <label class="lbl" for="reviewNoteInput">Optional Reflection (Which unit or structure still feels tricky?)</label>
+      <input type="text" id="reviewNoteInput" placeholder="e.g., Confused Radius vs Ulna earlier, got it now!" style="width:100%;" />
+    </div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn-action" type="button" onclick="copyReviewTicket()">Copy Text</button>
+      <button class="btn-submit-prog" type="button" id="confirmSubmitBtn" onclick="postReviewProgress()">&#128640; Send to Teacher Sheet</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastBox"></div>
+
+<script>
+// =========================================================================
+// 1. TRACKER CONFIGURATION & STUDENT ALIAS RESOLUTION
+// =========================================================================
+const SPREADSHEET_ID = "1x1sH0EoTEJRQcx7qMumCSgbQQZZNZxKFfMNrbn1ySE4";
+const PRACTICE_GID = "1762677453";
+const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzRX-NOgNCJQOptua1X1LJkt92CPDNsTviQH8gtTisnCZCH1PVxf19VlRSZZ7RZ9sHhw/exec";
+const STORAGE_KEY = "spas_anatomy_midterm_review_v1";
+const LOCAL_DIAG_HISTORY_KEY = "spas_anatomy_midterm_diag_history_v1";
+
+const UNITS = {
+  "U1": { code: "U1", title: "Histology & Body Organization", shortTitle: "Histology" },
+  "U2": { code: "U2", title: "Integumentary System", shortTitle: "Integumentary" },
+  "U3": { code: "U3", title: "Skeletal System & Directions", shortTitle: "Skeletal" },
+  "U4": { code: "U4", title: "Muscular System", shortTitle: "Muscular" },
+  "U5": { code: "U5", title: "Nervous System & Senses", shortTitle: "Nervous & Senses" },
+  "U6": { code: "U6", title: "Endocrine System", shortTitle: "Endocrine" }
+};
+
+function normalizeStudentKey(raw) {
+  const clean = String(raw || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!clean) return "";
+  if (clean.startsWith("june")) return "june";
+  if (clean.startsWith("justin")) return "justin";
+  return clean;
+}
+
+function keyToDropdownValue(key) {
+  if (key === "june") return "June";
+  if (key === "justin") return "Justin";
+  return "";
+}
+
+// =========================================================================
+// 2. STATE & LIVE TRACKER SYNC (SHEET + LOCAL SNAPSHOT MERGE)
+// =========================================================================
+let state = {
+  studentName: "",
+  studentSection: "Anatomy & Physiology",
+  selectedMode: "smart",
+  stats: {
+    solved: 0, correct: 0, streak: 0,
+    byUnit: {
+      "U1": { c: 0, t: 0 }, "U2": { c: 0, t: 0 }, "U3": { c: 0, t: 0 },
+      "U4": { c: 0, t: 0 }, "U5": { c: 0, t: 0 }, "U6": { c: 0, t: 0 }
+    }
+  }
+};
+
+let trackerRows = [];
+let trackerLoaded = false;
+let trackerError = null;
+let studentProfile = null;
+let currentQuestion = null;
+let lastSignature = "";
+let seedCounter = 100;
+
+function loadLocalState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p.studentName) state.studentName = keyToDropdownValue(normalizeStudentKey(p.studentName)) || p.studentName;
+      if (p.studentSection) state.studentSection = p.studentSection;
+      if (p.selectedMode) state.selectedMode = p.selectedMode;
+      if (p.stats && p.stats.byUnit) state.stats = p.stats;
+    }
+    const urlName = new URLSearchParams(location.search || "").get("student");
+    if (urlName && urlName.trim()) {
+      state.studentName = keyToDropdownValue(normalizeStudentKey(urlName)) || urlName.trim();
+    }
+  } catch (e) {}
+}
+
+function saveLocalState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function cellVal(cell) {
+  if (!cell) return "";
+  if (cell.f !== undefined && cell.f !== null && String(cell.f).trim() !== "") return String(cell.f).trim();
+  if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
+  return "";
+}
+
+function parseGvizRows(gvizResp) {
+  const rows = (gvizResp && gvizResp.table && gvizResp.table.rows) ? gvizResp.table.rows : [];
+  const parsed = [];
+  rows.forEach(r => {
+    const c = r.c || [];
+    const code = cellVal(c[5]);
+    const name = cellVal(c[1]);
+    if (!code.startsWith("ANATMID-") || !name) return;
+    const unitMap = {};
+    const unitStr = cellVal(c[7]);
+    ["U1","U2","U3","U4","U5","U6"].forEach((u, idx) => {
+      const m = unitStr.match(new RegExp(u + ":\\s*(\\d+)%"));
+      if (m) unitMap[u] = Number(m[1]);
+      else {
+        const colNum = parseFloat(cellVal(c[9 + idx]).replace("%", ""));
+        unitMap[u] = isNaN(colNum) ? 0 : (colNum <= 1 ? Math.round(colNum * 100) : Math.round(colNum));
+      }
+    });
+    const struggleStr = cellVal(c[8]);
+    const missedPart = struggleStr.split("||")[0];
+    const unsurePart = struggleStr.includes("|| Unsure:") ? struggleStr.split("|| Unsure:")[1] : "";
+    const missedMatches = [...missedPart.matchAll(/(Q\d+|M\d+|B\d+|E\d+)/g)].map(m => m[1]);
+    const unsureMatches = [...unsurePart.matchAll(/(Q\d+|M\d+|B\d+|E\d+)/g)].map(m => m[1]);
+    const missedStructNames = [
+      ...[...missedPart.matchAll(/Diagram:\s*[^—\]]+—\s*([^\]\[]+)/g)].map(m => m[1].trim()),
+      ...[...unsurePart.matchAll(/Diagram:\s*[^—\]]+—\s*([^\]\[]+)/g)].map(m => m[1].trim())
+    ];
+    const pctMatch = cellVal(c[3]).match(/\((\d+)%\)/);
+    parsed.push({
+      timestamp: cellVal(c[0]),
+      name,
+      key: normalizeStudentKey(name),
+      section: cellVal(c[2]) || "Anatomy & Physiology",
+      scoreText: cellVal(c[3]),
+      scorePct: pctMatch ? Number(pctMatch[1]) : 0,
+      priorityText: cellVal(c[4]),
+      verifyCode: code,
+      mcLabSummary: cellVal(c[6]),
+      kcStr: unitStr,
+      unitPct: unitMap,
+      missedIds: Array.from(new Set(missedMatches)),
+      unsureIds: Array.from(new Set(unsureMatches)),
+      missedStructNames: Array.from(new Set(missedStructNames))
+    });
+  });
+  return parsed;
+}
+
+function parseCsvFallback(csvText) {
+  const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== "");
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = [];
+    let cur = "", inQ = false;
+    for (let j = 0; j < lines[i].length; j++) {
+      const ch = lines[i][j];
+      if (ch === '"' && lines[i][j+1] === '"') { cur += '"'; j++; }
+      else if (ch === '"') inQ = !inQ;
+      else if (ch === ',' && !inQ) { cols.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    cols.push(cur);
+    rows.push({ c: cols.map(v => ({ v })) });
+  }
+  return parseGvizRows({ table: { rows } });
+}
+
+function getLocalDiagEntriesForKey(key) {
+  try {
+    const raw = localStorage.getItem(LOCAL_DIAG_HISTORY_KEY);
+    if (!raw) return [];
+    const db = JSON.parse(raw);
+    const list = Array.isArray(db[key]) ? db[key] : [];
+    return list.map(e => ({
+      timestamp: e.timestamp,
+      name: e.name,
+      key: e.key,
+      section: e.section || "Anatomy & Physiology",
+      scoreText: e.scoreText,
+      scorePct: e.scorePct,
+      priorityText: e.priorityText,
+      verifyCode: e.verifyCode,
+      mcLabSummary: e.mcLabSummary,
+      kcStr: e.kcStr,
+      unitPct: e.unitPct,
+      missedIds: e.missedIds || [],
+      unsureIds: e.unsureIds || [],
+      missedStructNames: (e.missedConcepts || []).map(c => {
+        const mm = String(c).match(/Diagram:\s*[^—\]]+—\s*([^\]\[]+)/);
+        return mm ? mm[1].trim() : null;
+      }).filter(Boolean)
+    }));
+  } catch (e) {
+    return [];
+  }
+}
+
+function loadTrackerDataFromSheet() {
+  return new Promise(resolve => {
+    const statusEl = document.getElementById("trackerStatusLine");
+    if (statusEl) statusEl.textContent = "Syncing latest diagnostic scores from Student Work Tracker...";
+    let settled = false;
+    const scriptId = "gvizAnatTrackerJsonp";
+    const oldScript = document.getElementById(scriptId);
+    if (oldScript) oldScript.remove();
+
+    const finish = (rows, err) => {
+      if (settled) return;
+      settled = true;
+      trackerRows = rows || [];
+      trackerLoaded = true;
+      trackerError = err || null;
+      resolveCurrentStudentProfile();
+      resolve(trackerRows);
+    };
+
+    window.__onAnatMidtermTrackerLoaded = function (resp) {
+      finish(parseGvizRows(resp), null);
+    };
+
+    const s = document.createElement("script");
+    s.id = scriptId;
+    s.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:__onAnatMidtermTrackerLoaded&gid=${PRACTICE_GID}&_ts=${Date.now()}`;
+    s.onerror = async () => {
+      try {
+        const resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&gid=${PRACTICE_GID}&_ts=${Date.now()}`);
+        const txt = await resp.text();
+        finish(parseCsvFallback(txt), null);
+      } catch (e) {
+        finish([], e.message || "Could not load tracker");
+      }
+    };
+    document.head.appendChild(s);
+
+    setTimeout(async () => {
+      if (!settled) {
+        try {
+          const resp = await fetch(`https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:csv&gid=${PRACTICE_GID}&_ts=${Date.now()}`);
+          const txt = await resp.text();
+          finish(parseCsvFallback(txt), null);
+        } catch (e) {
+          finish([], "Timed out reaching Google Sheet tracker");
+        }
+      }
+    }, 5500);
+  });
+}
+
+function resolveCurrentStudentProfile() {
+  const name = (state.studentName || "").trim();
+  const key = normalizeStudentKey(name);
+  const retakeBtn = document.getElementById("retakePracticeBtn");
+  if (retakeBtn) {
+    retakeBtn.href = `./anatomy_midterm_practice.html?newAttempt=1${name ? "&student=" + encodeURIComponent(name) : ""}`;
+  }
+  if (!key) {
+    studentProfile = null;
+    renderProfileAndSidebar();
+    return null;
+  }
+
+  // Combine sheet rows + any newer same-browser localStorage diagnostic snapshots without duplicating verifyCode
+  const sheetMatches = trackerRows.filter(r => r.key === key);
+  const localMatches = getLocalDiagEntriesForKey(key);
+  const combined = sheetMatches.slice();
+  const seenCodes = new Set(combined.map(r => r.verifyCode));
+  localMatches.forEach(lm => {
+    if (!seenCodes.has(lm.verifyCode)) {
+      combined.push(lm);
+      seenCodes.add(lm.verifyCode);
+    }
+  });
+
+  if (combined.length === 0) {
+    studentProfile = { found: false, displayName: name, attemptCount: 0 };
+  } else {
+    const latest = combined[combined.length - 1];
+    const first = combined[0];
+    studentProfile = {
+      found: true,
+      displayName: keyToDropdownValue(key) || latest.name,
+      section: latest.section || "Anatomy & Physiology",
+      attemptCount: combined.length,
+      firstScorePct: first.scorePct,
+      latestScoreText: latest.scoreText,
+      latestScorePct: latest.scorePct,
+      timestamp: latest.timestamp,
+      verifyCode: latest.verifyCode,
+      mcLabSummary: latest.mcLabSummary,
+      unitPct: latest.unitPct,
+      missedIds: latest.missedIds,
+      unsureIds: latest.unsureIds,
+      missedStructNames: latest.missedStructNames || []
+    };
+  }
+  renderProfileAndSidebar();
+  renderStudyGuide();
+  return studentProfile;
+}
+
+function lookupStudentFromUI() {
+  const sel = document.getElementById("studentNameSelect");
+  state.studentName = (sel.value || "").trim();
+  state.studentSection = document.getElementById("studentSectionInput").value;
+  saveLocalState();
+  resolveCurrentStudentProfile();
+  nextInfiniteQuestion();
+  if (studentProfile && studentProfile.found) {
+    showToast(`Loaded latest diagnostic for ${studentProfile.displayName} (${studentProfile.latestScoreText})`);
+  } else if (state.studentName) {
+    showToast(`No diagnostic found yet for ${state.studentName} — practicing all 6 units.`);
+  }
+}
+
+async function refreshTrackerData() {
+  const btn = document.getElementById("refreshBtn");
+  if (btn) btn.textContent = "Syncing...";
+  await loadTrackerDataFromSheet();
+  if (btn) btn.innerHTML = "&#128260; Refresh Latest";
+  if (studentProfile && studentProfile.found) {
+    showToast(`Refreshed! Latest score: ${studentProfile.latestScoreText}`);
+    nextInfiniteQuestion();
+  } else {
+    showToast("Tracker refreshed from Google Sheets.");
+  }
+}
+
+function saveSectionOnly() {
+  state.studentSection = document.getElementById("studentSectionInput").value;
+  saveLocalState();
+}
+
+function renderProfileAndSidebar() {
+  const statusEl = document.getElementById("trackerStatusLine");
+  const uRow = document.getElementById("diagUnitsRow");
+  const missedLine = document.getElementById("diagMissedItemsLine");
+
+  if (!state.studentName) {
+    const syncMsg = (trackerError && !trackerRows.length)
+      ? "Offline mode — choose <strong>June</strong> or <strong>Justin</strong> to load saved local data or practice all 6 units."
+      : `Tracker connected (<strong>${trackerRows.length}</strong> Anatomy diagnostic submissions loaded). Choose <strong>June</strong> or <strong>Justin</strong> above to personalize your review.`;
+    statusEl.innerHTML = syncMsg;
+    uRow.innerHTML = "";
+    missedLine.innerHTML = "";
+  } else if (!studentProfile || !studentProfile.found) {
+    statusEl.innerHTML = `No Diagnostic Practice Midterm found yet for <strong>${escapeHtml(state.studentName)}</strong>. You can still drill all 6 units infinitely below, or take the Practice Midterm first!`;
+    uRow.innerHTML = "";
+    missedLine.innerHTML = "";
+  } else {
+    const p = studentProfile;
+    const deltaHtml = p.attemptCount > 1
+      ? `<span class="mini-pill mp-green" style="margin-left:6px;">Attempt #${p.attemptCount} (Latest) &bull; Was ${p.firstScorePct}% &rarr; Now ${p.latestScorePct}%</span>`
+      : `<span class="mini-pill mp-slate" style="margin-left:6px;">Attempt #1 (Latest)</span>`;
+    statusEl.innerHTML = `<strong>${escapeHtml(p.displayName)}</strong> (${escapeHtml(p.section)}) &mdash; Latest Practice Midterm: <strong>${escapeHtml(p.latestScoreText)}</strong> ${deltaHtml} <span style="font-size:0.78rem; color:#64748b;">[${escapeHtml(p.mcLabSummary)}]</span>`;
+
+    uRow.innerHTML = Object.keys(UNITS).map(u => {
+      const pct = p.unitPct[u] ?? 0;
+      const cls = pct < 75 ? "prio" : (pct < 90 ? "mid" : "strong");
+      const badge = pct < 75 ? "mp-red" : (pct < 90 ? "mp-amber" : "mp-green");
+      const tag = pct < 75 ? "Priority Review" : (pct < 90 ? "Polish" : "Strong");
+      return `<div class="unit-badge-box ${cls}" onclick="setPracticeMode('${u}')">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.82rem;">${UNITS[u].code}: ${UNITS[u].shortTitle}</strong>
+          <span class="mini-pill ${badge}">${pct}%</span>
+        </div>
+        <div style="font-size:0.75rem; color:#475569; margin-top:2px;">${tag} &bull; Click to drill</div>
+      </div>`;
+    }).join("");
+
+    const focusTags = Array.from(new Set([...p.missedIds, ...p.unsureIds]));
+    const structStr = p.missedStructNames.length ? ` | Missed Diagrams: <strong>${p.missedStructNames.join(", ")}</strong>` : "";
+    missedLine.innerHTML = focusTags.length
+      ? `<strong>Specific Items Flagged for Extra Practice (${focusTags.length}):</strong> ${focusTags.map(t => `<span class="mini-pill mp-slate" style="margin:2px;">${t}</span>`).join(" ")}${structStr}`
+      : `<strong>Diagnostic Focus:</strong> Zero missed items on your latest attempt! Smart Queue will give you light mixed maintenance.`;
+  }
+
+  renderSidebarModes();
+  updateTopStats();
+}
+
+function renderSidebarModes() {
+  const box = document.getElementById("modeButtonsContainer");
+  if (!box) return;
+  const modes = [
+    { id: "smart", label: "&#127919; Personalized Smart Queue", sub: "Adapts to your latest gaps" },
+    { id: "all", label: "&#127760; All 6 Units (Mixed Review)", sub: "Equal mix across U1–U6" }
+  ];
+  Object.keys(UNITS).forEach(u => modes.push({ id: u, label: `${UNITS[u].code}: ${UNITS[u].shortTitle}`, sub: "Infinite drill" }));
+
+  box.innerHTML = modes.map(m => {
+    let pillHtml = "";
+    if (UNITS[m.id]) {
+      const s = state.stats.byUnit[m.id];
+      const sessAcc = s.t > 0 ? Math.round((s.c / s.t) * 100) + "%" : "0 Qs";
+      if (studentProfile && studentProfile.found) {
+        const dPct = studentProfile.unitPct[m.id];
+        const cls = dPct < 75 ? "mp-red" : (dPct < 90 ? "mp-amber" : "mp-green");
+        pillHtml = `<span class="mini-pill ${cls}">Diag ${dPct}%</span>`;
+      } else {
+        pillHtml = `<span class="mini-pill mp-slate">${sessAcc}</span>`;
+      }
+    }
+    return `<button type="button" class="mode-btn ${state.selectedMode === m.id ? "active" : ""}" onclick="setPracticeMode('${m.id}')">
+      <div><div style="font-weight:700;">${m.label}</div><div style="font-size:0.73rem;color:#64748b;">${m.sub}</div></div>
+      ${pillHtml}
+    </button>`;
+  }).join("");
+}
+
+function setPracticeMode(mode) {
+  state.selectedMode = mode;
+  saveLocalState();
+  switchView("practice");
+  renderSidebarModes();
+  nextInfiniteQuestion();
+}
+
+function updateTopStats() {
+  const s = state.stats;
+  document.getElementById("statSolved").textContent = s.solved;
+  document.getElementById("statAcc").textContent = s.solved ? Math.round((s.correct / s.solved) * 100) + "%" : "0%";
+  document.getElementById("statStreak").textContent = s.streak;
+  let mastered = 0;
+  Object.keys(s.byUnit).forEach(u => {
+    const it = s.byUnit[u];
+    if (it.t >= 3 && (it.c / it.t) >= 0.8) mastered++;
+  });
+  document.getElementById("statMastered").textContent = `${mastered} / 6`;
+}
+
+// =========================================================================
+// 3. HELPERS & 26 DYNAMIC ANATOMY GENERATORS (INCLUDING INTERACTIVE SVGs)
+// =========================================================================
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function finalizeQuestion(cfg) {
+  const seen = new Set([cfg.correctText]);
+  const dist = [];
+  for (const d of (cfg.distractors || [])) {
+    if (d && !seen.has(d)) { seen.add(d); dist.push(d); }
+    if (dist.length === 3) break;
+  }
+  while (dist.length < 3) dist.push(`None of the above (${dist.length + 1})`);
+  const options = shuffle([cfg.correctText, ...dist]);
+  return {
+    unit: cfg.unit,
+    concept: cfg.concept,
+    itemTags: cfg.itemTags || [],
+    sig: cfg.sig || (cfg.concept + ":" + cfg.correctText),
+    prompt: cfg.prompt,
+    visual: cfg.visual || "",
+    hint: cfg.hint || "",
+    options,
+    correctIndex: options.indexOf(cfg.correctText),
+    explain: cfg.explain
+  };
+}
+
+// --- U1 HISTOLOGY GENERATORS ---
+function genU1_TissuesAndCavities() {
+  const pool = [
+    {
+      concept: "4 Primary Tissue Categories", tags: ["Q1"],
+      prompt: "Which tissue below is a specialized subtype of connective tissue rather than one of the 4 primary human tissue categories (epithelial, connective, muscular, nervous)?",
+      hint: "Remember the 4 primary tissue classes: Epithelial, Connective, Muscular, Nervous. Vascular (blood), bone, and adipose fall under Connective.",
+      ok: "Vascular tissue (blood) & adipose",
+      bad: ["Epithelial tissue", "Muscular tissue", "Nervous tissue"],
+      why: "Blood (vascular), bone, cartilage, and adipose are all specialized subtypes of Connective Tissue."
+    },
+    {
+      concept: "Body Cavities & Serous Membranes", tags: ["Q9"],
+      prompt: "Which serous membrane layer adheres <strong>directly onto the outer surface</strong> of an internal organ such as the heart or lungs inside the ventral cavity?",
+      hint: "Visceral = clings to the organ (viscera); Parietal = lines the outer cavity wall.",
+      ok: "Visceral serosa",
+      bad: ["Parietal serosa", "Dorsal meningeal membrane", "Subcutaneous hypodermis"],
+      why: "Visceral serosa covers the organ itself; parietal serosa lines the inner cavity wall, with lubricating serous fluid in between."
+    },
+    {
+      concept: "Anatomical Body Cavities", tags: ["Q9"],
+      prompt: "A chest X-ray focuses on the space between the two lungs containing the heart and trachea. Which specific cavity is inside the thoracic cavity and contained within the broader ventral cavity?",
+      hint: "Ventral contains Thoracic (Pleural cavities + Mediastinum around the heart) and Abdominopelvic.",
+      ok: "Mediastinum",
+      bad: ["Cranial cavity", "Spinal vertebral canal", "Dorsal cavity"],
+      why: "The mediastinum sits centrally inside the thoracic cavity (within the ventral cavity) and encloses the heart, thymus, and great vessels."
+    }
+  ];
+  const item = pick(pool);
+  return finalizeQuestion({ unit: "U1", concept: item.concept, itemTags: item.tags, sig: `u1tc:${item.ok}`, prompt: item.prompt, hint: item.hint, correctText: item.ok, distractors: item.bad, explain: item.why });
+}
+
+function genU1_EpitheliumSVG() {
+  const mode = pick(["col", "bm", "cub", "sq"]);
+  let svg = "";
+  if (mode === "col" || mode === "bm") {
+    svg = `<svg width="320" height="145" viewBox="0 0 320 145"><rect x="30" y="106" width="240" height="24" fill="#fef2f2" stroke="#94a3b8"/><text x="150" y="122" font-size="9.5" text-anchor="middle" fill="#64748b">Connective Tissue</text><rect x="30" y="98" width="240" height="8" fill="#f59e0b" stroke="#0f172a"/><rect x="30" y="30" width="48" height="68" fill="#dbeafe" stroke="#1e293b"/><rect x="78" y="30" width="48" height="68" fill="#dbeafe" stroke="#1e293b"/><path d="M126,30 L174,30 L166,70 Q154,80 154,98 L146,98 Q146,80 134,70 Z" fill="#fef9c3" stroke="#1e293b"/><rect x="174" y="30" width="48" height="68" fill="#dbeafe" stroke="#1e293b"/><rect x="222" y="30" width="48" height="68" fill="#dbeafe" stroke="#1e293b"/><ellipse cx="54" cy="80" rx="5.5" ry="9" fill="#334155"/><ellipse cx="102" cy="80" rx="5.5" ry="9" fill="#334155"/><ellipse cx="198" cy="80" rx="5.5" ry="9" fill="#334155"/><ellipse cx="246" cy="80" rx="5.5" ry="9" fill="#334155"/><circle cx="150" cy="14" r="9" fill="#0f172a"/><line x1="150" y1="23" x2="150" y2="38" stroke="#0f172a"/><text x="150" y="18" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">A</text><circle cx="294" cy="102" r="9" fill="#b45309"/><line x1="270" y1="102" x2="285" y2="102" stroke="#0f172a"/><text x="294" y="106" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">B</text></svg>`;
+    if (mode === "col") {
+      return finalizeQuestion({
+        unit: "U1", concept: "Epithelial Tissue & Goblet Cells", itemTags: ["Q2"],
+        sig: "ep_col",
+        prompt: "Identify the epithelial tissue shown above and the mucus-producing cell labeled <strong>A</strong>.",
+        visual: svg,
+        hint: "Tall single-row cells = simple columnar; chalice mucus-secreting cell = goblet cell.",
+        correctText: "Simple columnar epithelium; A = Goblet cell",
+        distractors: ["Stratified squamous epithelium; A = Osteocyte", "Simple cuboidal epithelium; A = Melanocyte", "Transitional epithelium; A = Fibrocyte"],
+        explain: "One row of tall rectangular cells = simple columnar epithelium, featuring mucus-secreting goblet cells (A)."
+      });
+    }
+    return finalizeQuestion({
+      unit: "U1", concept: "Basement Membrane & Basal Surface", itemTags: ["Q3"],
+      sig: "ep_bm",
+      prompt: "In the epithelium diagram above, what is the highlighted amber sheet labeled <strong>B</strong> that anchors the basal cell surface to connective tissue?",
+      visual: svg,
+      hint: "All epithelial sheets sit on this non-cellular structural anchor above vascular connective tissue.",
+      correctText: "Basement membrane",
+      distractors: ["Apical free surface", "Goblet cell", "Serous fluid"],
+      explain: "Structure B is the basement membrane anchoring avascular epithelium to underlying vascular connective tissue."
+    });
+  }
+  svg = mode === "cub"
+    ? `<svg width="260" height="105" viewBox="0 0 260 105"><rect x="30" y="76" width="200" height="8" fill="#f59e0b" stroke="#0f172a"/>${[0,1,2,3].map(i=>`<rect x="${30+i*50}" y="26" width="50" height="50" fill="#dbeafe" stroke="#1e293b"/><circle cx="${55+i*50}" cy="51" r="9" fill="#334155"/>`).join("")}</svg>`
+    : `<svg width="260" height="115" viewBox="0 0 260 115"><rect x="30" y="92" width="200" height="8" fill="#f59e0b" stroke="#0f172a"/>${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<ellipse cx="${55+c*50}" cy="${82-r*18}" rx="23" ry="8" fill="#fed7aa" stroke="#9a3412"/><ellipse cx="${55+c*50}" cy="${82-r*18}" rx="6" ry="3" fill="#334155"/>`).join("")).join("")}</svg>`;
+  return finalizeQuestion({
+    unit: "U1", concept: "Epithelial Shape & Layering", itemTags: ["Q2","Q4"],
+    sig: `ep_${mode}`,
+    prompt: "Identify the epithelial tissue illustrated above based on its cell shape and number of layers.",
+    visual: svg,
+    hint: "Cube-shaped in 1 row = simple cuboidal (kidney tubules/glands); stacked flat layers = stratified squamous (skin/esophagus protection).",
+    correctText: mode === "cub" ? "Simple cuboidal epithelium" : "Stratified squamous epithelium",
+    distractors: [mode === "cub" ? "Stratified squamous epithelium" : "Simple cuboidal epithelium", "Simple squamous epithelium", "Pseudostratified ciliated columnar"],
+    explain: mode === "cub" ? "A single layer of cube-shaped cells with central round nuclei is simple cuboidal epithelium." : "Multiple stacked layers of flattened surface cells form stratified squamous epithelium for abrasion protection."
+  });
+}
+
+function genU1_EpithelialSpecialization() {
+  const cases = [
+    { loc: "lung alveoli for rapid O2/CO2 gas diffusion", tis: "Simple squamous epithelium", why: "A single ultra-thin flat layer minimizes diffusion distance." },
+    { loc: "the esophagus and epidermis to resist friction and abrasion", tis: "Stratified squamous epithelium", why: "Many stacked layers protect underlying tissues from mechanical wear." },
+    { loc: "the urinary bladder, allowing dome cells to flatten as urine fills", tis: "Transitional epithelium", why: "Transitional epithelium stretches cleanly without tearing." },
+    { loc: "the respiratory trachea, using cilia and scattered nuclear heights to sweep mucus", tis: "Pseudostratified ciliated columnar epithelium", why: "All cells touch the basement membrane while nuclei sit at staggered heights." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({
+    unit: "U1", concept: "Epithelial Structure-Function Matching", itemTags: ["Q4","Q5"],
+    sig: `epfn:${c.tis}`,
+    prompt: `Which epithelial tissue lines <strong>${c.loc}</strong>?`,
+    hint: "Match function to structure: thin = diffusion, stacked = protection, dome-stretchy = bladder, staggered nuclei + cilia = trachea.",
+    correctText: c.tis,
+    distractors: cases.filter(x => x.tis !== c.tis).map(x => x.tis),
+    explain: c.why
+  });
+}
+
+function genU1_Glands() {
+  const cases = [
+    { q: "Glands that discharge their secretory vesicles via exocytosis while keeping every cell intact (e.g., salivary and eccrine sweat glands) use which mode?", a: "Merocrine secretion", d: ["Holocrine secretion", "Apocrine secretion", "Endocrine secretion"], e: "Merocrine glands release products by exocytosis without destroying any part of the cell." },
+    { q: "Glands in which the entire cell fills with oil and ruptures to become the secretion, replaced by basal mitosis, use which mode?", a: "Holocrine secretion", d: ["Merocrine secretion", "Apocrine secretion", "Synovial secretion"], e: "Holocrine secretion destroys the whole secretory cell (e.g., sebaceous oil glands)." },
+    { q: "Glands that release cellular secretions by pinching off the top (apical) tip of the cytoplasm use which mode?", a: "Apocrine secretion", d: ["Merocrine secretion", "Holocrine secretion", "Endocrine secretion"], e: "Apocrine glands lose an apical portion of cytoplasm with the secretion." },
+    { q: "How does an <strong>endocrine</strong> gland differ fundamentally from an <strong>exocrine</strong> gland?", a: "Endocrine glands are ductless and secrete hormones directly into capillaries/blood; exocrine glands use ducts.", d: ["Exocrine glands are ductless and secrete hormones into blood.", "Endocrine glands carry sweat to skin surfaces through long ducts.", "Neither type secretes chemical products."], e: "Endocrine = ductless into bloodstream; Exocrine = onto surfaces/cavities via ducts." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U1", concept: "Gland Secretion & Endocrine vs Exocrine", itemTags: ["Q6","Q7"], sig: `gland:${c.a}`, prompt: c.q, hint: "Merocrine = exocytosis; Apocrine = pinches apex; Holocrine = whole cell bursts; Endocrine = ductless.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU1_CellAndCT() {
+  const cases = [
+    { concept: "Cell Transport, Mitosis & Protein Synthesis", tags: ["Q8"], q: "Which molecular/cellular process is <strong>correctly paired</strong>?", a: "Passive transport &rarr; movement down a gradient (high to low concentration) without ATP", d: ["Passive transport &rarr; movement from low to high concentration using ATP", "Transcription &rarr; dividing a somatic cell into two daughter cells", "Translation &rarr; copying DNA into mRNA inside mitochondria"], e: "Passive transport goes high &rarr; low without ATP; Transcription = DNA &rarr; mRNA; Translation = mRNA &rarr; protein; Mitosis = somatic cell division." },
+    { concept: "Anatomical Body Planes", tags: ["Q9"], q: "An MRI scanner produces slices separating the body into <strong>equal left and right halves</strong> straight down the midline. Which anatomical plane is this?", a: "Midsagittal (median) plane", d: ["Frontal (coronal) plane", "Transverse (horizontal) plane", "Parasagittal lateral plane"], e: "Midsagittal = equal left/right; Frontal = front/back; Transverse = top/bottom." },
+    { concept: "Connective Tissue Cells & Matrices", tags: ["Q10"], q: "Match the resident cell type to its connective tissue: <strong>chondrocyte</strong>, <strong>osteocyte</strong>, and <strong>fibrocyte</strong>.", a: "Chondrocyte = cartilage; Osteocyte = bone; Fibrocyte = connective tissue proper", d: ["Chondrocyte = bone; Osteocyte = blood; Fibrocyte = cartilage", "Chondrocyte = adipose; Osteocyte = cartilage; Fibrocyte = bone", "Chondrocyte = epithelium; Osteocyte = nervous; Fibrocyte = muscle"], e: "Chondro- = cartilage, Osteo- = bone, Fibro- = fibrous connective tissue proper." },
+    { concept: "Connective Tissue Identification", tags: ["Q10"], q: "Under a microscope, cells appear packed tightly with huge clear oil droplets pushing their nuclei flat against the edge. Identify this tissue and its major role.", a: "Adipose connective tissue &mdash; energy storage and thermal insulation", d: ["Dense regular CT &mdash; attaching bone to bone", "Compact bone &mdash; rigid mineral support", "Blood &mdash; oxygen transport"], e: "Adipocytes store lipid droplets for insulation, cushioning, and energy." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U1", concept: c.concept, itemTags: c.tags, sig: `u1cc:${c.a}`, prompt: c.q, hint: "Think root words: chondro = cartilage, osteo = bone, midsagittal = midline, passive = high to low.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+// --- U2 INTEGUMENTARY GENERATORS ---
+function genU2_SkinLayersAndStrata() {
+  const cases = [
+    { tags: ["Q11"], concept: "Skin Layers Superficial to Deep", q: "List the three integumentary/subcutaneous regions from <strong>deepest (closest to muscle)</strong> outward to the <strong>surface exposed to air</strong>.", a: "Hypodermis &rarr; dermis &rarr; epidermis", d: ["Epidermis &rarr; dermis &rarr; hypodermis", "Dermis &rarr; hypodermis &rarr; epidermis", "Epidermis &rarr; hypodermis &rarr; dermis"], e: "Superficial to deep is Epidermis &rarr; Dermis &rarr; Hypodermis; deep to superficial reverses to Hypodermis &rarr; Dermis &rarr; Epidermis." },
+    { tags: ["Q12"], concept: "Epidermal Strata", q: "Which epidermal stratum is composed of 20&ndash;30 flattened rows of dead, keratinized cells that flake off when you wash?", a: "Stratum corneum", d: ["Stratum basale", "Stratum spinosum", "Stratum granulosum"], e: "Stratum corneum is the tough outermost dead layer; stratum basale is the dividing deepest layer." },
+    { tags: ["Q12"], concept: "Epidermal Strata Order", q: "Moving from deep to superficial through the main epidermal strata listed on your midterm outline, which order is correct?", a: "Stratum basale &rarr; stratum spinosum &rarr; stratum granulosum &rarr; stratum corneum", d: ["Stratum corneum &rarr; stratum granulosum &rarr; stratum spinosum &rarr; stratum basale", "Stratum spinosum &rarr; stratum corneum &rarr; stratum granulosum &rarr; stratum basale", "Hypodermis &rarr; stratum corneum &rarr; dermis"], e: "Cells divide at stratum basale, pass upward through spinosum and granulosum, and finish at stratum corneum." },
+    { tags: ["Q14"], concept: "Dermis Vascularity & Structures", q: "Which structure is located inside the <strong>dermis</strong> rather than the avascular epidermis?", a: "Blood capillaries, sensory nerve endings, and sweat/sebaceous glands", d: ["Only dead keratinized squamous flakes", "Subcutaneous yellow adipose cushions exclusively", "Melanocytes inside the outer stratum corneum"], e: "The epidermis is avascular; the dermis houses capillaries, nerves, follicles, and exocrine glands." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U2", concept: c.concept, itemTags: c.tags, sig: `u2ls:${c.a}`, prompt: c.q, hint: "Epidermis = outer epithelial barrier (stratum corneum on top); Dermis = vascular middle CT; Hypodermis = fatty base.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU2_SkinDiagramSVG() {
+  const targets = [
+    { num: 1, name: "Hair shaft", tags: ["Q16"], desc: "Keratinized strand projecting above the skin surface" },
+    { num: 2, name: "Epidermis", tags: ["Q16"], desc: "Outer stratified epithelial layer containing melanocytes and stratum corneum" },
+    { num: 3, name: "Sebaceous (oil) gland", tags: ["Q15"], desc: "Gland emptying oily sebum along the hair follicle" },
+    { num: 4, name: "Eccrine sweat gland", tags: ["Q15"], desc: "Coiled gland cooling the body via watery sweat pores" },
+    { num: 5, name: "Hypodermis", tags: ["Q16"], desc: "Fatty subcutaneous layer insulating and anchoring skin to muscle" }
+  ];
+  const t = pick(targets);
+  const hl = (n) => t.num === n ? 'stroke="#dc2626" stroke-width="2.6"' : "";
+  const svg = `<svg width="310" height="190" viewBox="0 0 360 215"><path d="M55,58 L275,58 L275,84 Q255,76 235,84 Q215,92 195,84 Q175,76 155,84 Q135,92 115,84 Q95,76 75,84 L55,84 Z" fill="#fed7aa" stroke="#9a3412" ${hl(2)}/><path d="M55,84 L275,84 L275,155 L55,155 Z" fill="#fecaca" stroke="#991b1b"/><rect x="55" y="155" width="220" height="40" fill="#fef08a" stroke="#a16207" ${hl(5)}/><path d="M126,142 Q132,150 138,142 L141,62 L131,14 L125,14 L127,62 Z" fill="#475569" stroke="#0f172a" ${hl(1)}/><path d="M139,94 Q162,88 164,104 Q162,118 140,111 Z" fill="#fde68a" stroke="#b45309" ${hl(3)}/><path d="M214,58 L214,122 C202,126 202,140 214,142 C226,144 226,128 214,132 C204,135 207,148 220,145" fill="none" stroke="${t.num===4?'#dc2626':'#1d4ed8'}" stroke-width="2.5"/><circle cx="78" cy="24" r="10" fill="${t.num===1?'#dc2626':'#0f172a'}"/><line x1="128" y1="30" x2="88" y2="24" stroke="#0f172a"/><text x="78" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">1</text><circle cx="318" cy="70" r="10" fill="${t.num===2?'#dc2626':'#0f172a'}"/><line x1="275" y1="70" x2="308" y2="70" stroke="#0f172a"/><text x="318" y="74" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">2</text><circle cx="318" cy="103" r="10" fill="${t.num===3?'#dc2626':'#0f766e'}"/><line x1="160" y1="103" x2="308" y2="103" stroke="#0f172a"/><text x="318" y="107" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">3</text><circle cx="318" cy="136" r="10" fill="${t.num===4?'#dc2626':'#1d4ed8'}"/><line x1="224" y1="136" x2="308" y2="136" stroke="#0f172a"/><text x="318" y="140" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">4</text><circle cx="318" cy="175" r="10" fill="${t.num===5?'#dc2626':'#b45309'}"/><line x1="275" y1="175" x2="308" y2="175" stroke="#0f172a"/><text x="318" y="179" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">5</text></svg>`;
+  return finalizeQuestion({
+    unit: "U2", concept: `Skin Cross-Section — ${t.name}`, itemTags: t.tags,
+    sig: `skin:${t.num}`,
+    prompt: `In the skin cross-section diagram above, <span class="tv">Identify</span> the highlighted structure labeled <strong>#${t.num}</strong>.`,
+    visual: svg,
+    hint: "1 projects above skin; 2 is top layer; 3 attaches right onto the hair follicle; 4 spirals independently to a surface pore; 5 is yellow adipose at the bottom.",
+    correctText: `${t.name} &mdash; ${t.desc}`,
+    distractors: targets.filter(x => x.num !== t.num).slice(0, 3).map(x => `${x.name} &mdash; ${x.desc}`),
+    explain: `Structure #${t.num} is the ${t.name}: ${t.desc}.`
+  });
+}
+
+function genU2_MelaninPapillaeNails() {
+  const cases = [
+    { tags: ["Q13"], concept: "Melanocytes & UV Protection", q: "Which specialized skin cells synthesize pigment granules that protect epidermal cell nuclei against ultraviolet radiation?", a: "Melanocytes", d: ["Osteocytes", "Sebaceous oil cells", "Chondrocytes"], e: "Spider-shaped melanocytes produce melanin to shield keratinocyte DNA from UV rays." },
+    { tags: ["Q17"], concept: "Dermal Papillae & Fingerprints", q: "What is the primary role of the wavy <strong>dermal papillae</strong> located along the boundary between the epidermis and dermis?", a: "Prevent slipping between skin layers and form epidermal friction ridges (fingerprints)", d: ["Pump red blood cells out through hair follicles", "Store triglycerides beneath muscles", "Produce thyroid hormones"], e: "Dermal papillae interlock dermis & epidermis and shape unique fingerprints for grip." },
+    { tags: ["Q18"], concept: "Hair & Nail Matrix Anatomy", q: "Which characteristic is true of <strong>BOTH</strong> hair and nails?", a: "Both contain tough keratin, originate at a dividing matrix, and have cuticles.", d: ["Both contain live capillaries inside the exposed outer shaft/plate.", "Both are composed of calcified collagen bone trabeculae.", "Both secrete mucus through goblet cells."], e: "Hair and nails are keratinized structures growing from a proximal matrix and bordered by a cuticle." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U2", concept: c.concept, itemTags: c.tags, sig: `u2m:${c.a}`, prompt: c.q, hint: "Melanin = UV shield; Dermal papillae = fingerprints; Hair & Nails = keratin + matrix + cuticle.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+// --- U3 SKELETAL GENERATORS ---
+function genU3_FunctionsAndShapes() {
+  const cases = [
+    { tags: ["Q19"], concept: "5 Skeletal System Functions", q: "Which list contains ONLY true functions of the skeletal system?", a: "Support, vital organ protection, movement levers, mineral/fat storage, and blood cell formation", d: ["Conduction of nerve impulses, enzyme digestion, and sweat cooling", "Muscle contraction, UV melanin shielding, and hormone filtration", "Saltatory action potentials and exocrine secretion"], e: "Bones support, protect, provide muscle leverage, store Ca/P & fats, and perform hematopoiesis (RBC/WBC formation)." },
+    { tags: ["Q20"], concept: "Bone Shape Classifications", q: "Match <strong>patella (kneecap)</strong>, <strong>vertebrae</strong>, <strong>skull frontal bone</strong>, and <strong>wrist carpals</strong> to their bone shape categories.", a: "Patella = sesamoid; vertebrae = irregular; frontal = flat; carpals = short", d: ["Patella = short; vertebrae = flat; frontal = irregular; carpals = sesamoid", "Patella = long; vertebrae = short; frontal = sesamoid; carpals = flat", "Patella = flat; vertebrae = long; frontal = short; carpals = irregular"], e: "5 bone shapes: long (humerus/femur), short (carpals/tarsals), flat (sternum/cranium/ribs), irregular (vertebrae), sesamoid (patella)." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U3", concept: c.concept, itemTags: c.tags, sig: `u3fs:${c.a}`, prompt: c.q, hint: "Think: patella sits inside a tendon (sesamoid); vertebrae have irregular projections.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU3_LongAndCompactBone() {
+  const cases = [
+    { tags: ["Q21"], concept: "Long Bone Anatomy & Growth Plate", q: "Which structure is a thin band of hyaline cartilage near the end of a child's long bone where lengthening (growth) occurs?", a: "Epiphyseal plate", d: ["Medullary cavity", "Haversian canal", "Trabeculae"], e: "The epiphyseal (growth) plate separates the diaphysis and epiphysis during growth." },
+    { tags: ["Q22"], concept: "Compact Bone Osteons", q: "In compact bone, bone matrix rings called ______ wrap concentrically around a central ______ containing blood vessels to nourish trapped osteocytes.", a: "lamellae; Haversian canal", d: ["trabeculae; epiphyseal plate", "canaliculi; medullary cavity", "osteoclasts; periosteum"], e: "Osteons consist of concentric lamellae surrounding a vascular Haversian canal." },
+    { tags: ["Q22"], concept: "Spongy Bone & Blood Cell Formation", q: "Where are red blood cells formed, and what are the needle-like bony beams inside spongy (cancellous) bone called?", a: "Marrow cavities / spongy bone red marrow; trabeculae", d: ["Haversian canals; concentric osteons", "Periosteum; articular cartilage", "Synovial capsules; lacunae"], e: "Spongy bone is built of trabeculae latticework filled with red bone marrow for blood cell formation (also medullary cavity/marrow)." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U3", concept: c.concept, itemTags: c.tags, sig: `u3lb:${c.a}`, prompt: c.q, hint: "Compact bone = osteons (lamellae + Haversian canal); Spongy bone = trabeculae beams + red marrow.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU3_MatrixAndCalciumHomeostasis() {
+  const cases = [
+    { tags: ["Q23"], concept: "Hydroxyapatite vs Collagen", q: "Children with Rickets develop overly flexible, bowed leg bones because their bone matrix lacks hard mineral salts. Which component is deficient?", a: "Hydroxyapatite (calcium-phosphate crystals)", d: ["Collagen protein fibers", "Sebaceous lipid droplets", "Troponin"], e: "Hydroxyapatite provides compressive hardness; collagen provides flexible tensile strength." },
+    { tags: ["Q24"], concept: "Calcium Homeostasis: Calcitonin vs PTH", q: "After drinking calcium-fortified milk, blood calcium climbs too high. Which hormone is secreted to move excess calcium from the bloodstream into bone storage?", a: "Calcitonin", d: ["Parathyroid hormone (PTH)", "Epinephrine", "Oxytocin"], e: "Calcitonin lowers blood calcium (stores it in bone); PTH raises blood calcium (osteoclasts break down bone)." },
+    { tags: ["Q24"], concept: "Calcium Homeostasis: PTH Action", q: "When blood calcium falls dangerously low, which hormone stimulates osteoclasts to break down bone mineral and release Ca<sup>2+</sup> into blood?", a: "Parathyroid hormone (PTH)", d: ["Calcitonin", "Insulin", "Melatonin"], e: "PTH raises blood calcium back to normal by mobilizing calcium from bone." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U3", concept: c.concept, itemTags: c.tags, sig: `u3mc:${c.a}`, prompt: c.q, hint: "CalciTONin TONES down blood calcium (puts it in bone). PTH Pushes calcium into blood.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU3_SpineAndJoints() {
+  const cases = [
+    { tags: ["Q25"], concept: "Vertebral Column Order", q: "Identify the correct regional order of the vertebral column moving <strong>from cranial (top) to caudal (bottom)</strong>.", a: "Cervical &rarr; thoracic &rarr; lumbar &rarr; sacral &rarr; coccyx", d: ["Cervical &rarr; lumbar &rarr; thoracic &rarr; sacral &rarr; coccyx", "Sacral &rarr; thoracic &rarr; cervical &rarr; lumbar &rarr; coccyx", "Coccyx &rarr; sacral &rarr; lumbar &rarr; thoracic &rarr; cervical"], e: "Cranial to caudal: C (neck) &rarr; T (chest) &rarr; L (low back) &rarr; Sacral &rarr; Coccyx." },
+    { tags: ["Q26"], concept: "Joint Mobility & Synovial Subtypes", q: "Match these joint types: (1) highly movable joint class, (2) hip joint subtype, and (3) knee joint subtype.", a: "(1) Synovial; (2) ball-and-socket; (3) hinge", d: ["(1) Fibrous; (2) hinge; (3) ball-and-socket", "(1) Cartilaginous; (2) pivot; (3) saddle", "(1) Synovial; (2) saddle; (3) pivot"], e: "Synovial joints are freely movable: hip/shoulder = ball-and-socket; knee/elbow = hinge." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U3", concept: c.concept, itemTags: c.tags, sig: `u3sj:${c.a}`, prompt: c.q, hint: "Think: C-T-L-S-C ('Can't Turn Left Since Crash'). Hip = ball & socket; Knee = hinge.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU3_DirectionalTerms() {
+  const cases = [
+    { q: "On the lower limb, your <strong>ankle</strong> is ______ to your knee, while your <strong>hip</strong> is ______ to your knee.", a: "distal; proximal", d: ["proximal; distal", "dorsal; ventral", "cranial; caudal"], e: "Distal = farther from trunk attachment (ankle); Proximal = closer to trunk attachment (hip)." },
+    { q: "On the upper limb, your <strong>elbow</strong> is ______ to your wrist, whereas your <strong>fingertips</strong> are ______ to your shoulder.", a: "proximal; distal", d: ["distal; proximal", "ventral; dorsal", "caudal; cranial"], e: "Elbow is closer to the trunk than wrist (proximal); fingertips are farther from trunk than shoulder (distal)." },
+    { q: "In standard anatomical position, the spinal column lies on the ______ aspect of the trunk, while the belly button lies on the ______ aspect.", a: "dorsal; ventral", d: ["ventral; dorsal", "proximal; distal", "cranial; caudal"], e: "Dorsal = toward the back; Ventral = toward the front/belly." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U3", concept: "Anatomical Directional Terms", itemTags: ["Q27"], sig: `u3dir:${c.a}:${c.q.slice(12,26)}`, prompt: c.q, hint: "Use Proximal/Distal along arms and legs (relative to trunk attachment), Dorsal/Ventral for back/front, Cranial/Caudal for head/tail.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU3_SkeletonSVG() {
+  const bones = [
+    { id: "B1", name: "Clavicle", cue: "Anterior S-shaped collarbone", idx: 0 },
+    { id: "B2", name: "Humerus", cue: "Single upper arm long bone", idx: 1 },
+    { id: "B3", name: "Radius", cue: "Lateral forearm bone on the thumb side", idx: 2 },
+    { id: "B4", name: "Pelvic Girdle", cue: "Hip bones forming the bony pelvis", idx: 3 },
+    { id: "B5", name: "Femur", cue: "Longest, strongest bone in the thigh", idx: 4 },
+    { id: "B6", name: "Tibia", cue: "Large weight-bearing medial shinbone", idx: 5 }
+  ];
+  // Boost any bone missed on student's diagnostic!
+  const missedNames = (studentProfile && studentProfile.found && studentProfile.missedStructNames) ? studentProfile.missedStructNames : [];
+  const missedBones = bones.filter(b => missedNames.includes(b.name));
+  const b = (missedBones.length && Math.random() < 0.72) ? pick(missedBones) : pick(bones);
+  const hl = (i, defCol) => b.idx === i ? "#dc2626" : defCol;
+  const svg = `<svg width="265" height="315" viewBox="0 0 340 410"><text x="170" y="22" font-size="11" font-weight="bold" text-anchor="middle">ANTERIOR SKELETON (Thumb = Lateral)</text><circle cx="170" cy="64" r="18" fill="#fefce8" stroke="#334155"/><rect x="165" y="82" width="10" height="100" fill="#fefce8" stroke="#64748b"/><ellipse cx="170" cy="128" rx="34" ry="34" fill="#fffbeb" stroke="#475569"/><path d="M167,94 Q146,88 124,95 M173,94 Q194,88 216,95" fill="none" stroke="${hl(0,"#64748b")}" stroke-width="${b.idx===0?6.5:4}"/><line x1="122" y1="98" x2="108" y2="164" stroke="${hl(1,"#64748b")}" stroke-width="${b.idx===1?7:4.5}"/><line x1="218" y1="98" x2="232" y2="164" stroke="${hl(1,"#64748b")}" stroke-width="${b.idx===1?7:4.5}"/><line x1="106" y1="168" x2="90" y2="225" stroke="${hl(2,"#64748b")}" stroke-width="${b.idx===2?6.5:4}"/><line x1="112" y1="168" x2="102" y2="225" stroke="#cbd5e1" stroke-width="3"/><line x1="234" y1="168" x2="250" y2="225" stroke="${hl(2,"#64748b")}" stroke-width="${b.idx===2?6.5:4}"/><line x1="228" y1="168" x2="238" y2="225" stroke="#cbd5e1" stroke-width="3"/><path d="M84,227 L104,227 L102,244 L86,244 Z" fill="#fefce8" stroke="#475569"/><line x1="86" y1="232" x2="78" y2="226" stroke="#475569" stroke-width="2.5"/><path d="M236,227 L256,227 L254,244 L238,244 Z" fill="#fefce8" stroke="#475569"/><line x1="254" y1="232" x2="262" y2="226" stroke="#475569" stroke-width="2.5"/><path d="M134,174 Q152,166 170,180 Q188,166 206,174 L198,208 Q170,218 142,208 Z" fill="${b.idx===3?'#fecaca':'#fde68a'}" stroke="${hl(3,'#92400e')}" stroke-width="${b.idx===3?2.5:1.5}"/><line x1="143" y1="205" x2="152" y2="294" stroke="${hl(4,"#64748b")}" stroke-width="${b.idx===4?8:5.5}"/><line x1="197" y1="205" x2="188" y2="294" stroke="${hl(4,"#64748b")}" stroke-width="${b.idx===4?8:5.5}"/><line x1="154" y1="299" x2="155" y2="372" stroke="${hl(5,"#64748b")}" stroke-width="${b.idx===5?7.5:5}"/><line x1="146" y1="301" x2="147" y2="372" stroke="#cbd5e1" stroke-width="2.5"/><line x1="186" y1="299" x2="185" y2="372" stroke="${hl(5,"#64748b")}" stroke-width="${b.idx===5?7.5:5}"/><line x1="194" y1="301" x2="193" y2="372" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="290" cy="195" r="14" fill="#dc2626"/><text x="290" y="200" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">?</text></svg>`;
+  const otherOpts = ["Clavicle","Humerus","Radius","Ulna","Pelvic Girdle","Femur","Tibia","Fibula","Scapula"].filter(n => n !== b.name);
+  return finalizeQuestion({
+    unit: "U3", concept: `Skeleton Diagram — ${b.name}`, itemTags: [b.id],
+    sig: `skel:${b.id}`,
+    prompt: `Identify the <strong>red highlighted bone</strong> on the anterior skeleton diagram.`,
+    visual: svg,
+    hint: "In anatomical position (palms forward, thumbs lateral), the Radius is lateral (thumb side) and the Tibia is the thick medial shinbone.",
+    correctText: b.name,
+    distractors: shuffle(otherOpts).slice(0, 3),
+    explain: `The highlighted bone is the ${b.name} (${b.cue}).`
+  });
+}
+
+// --- U4 MUSCULAR GENERATORS ---
+function genU4_TypesAndWrappings() {
+  const cases = [
+    { tags: ["Q28"], concept: "3 Muscle Tissue Types", q: "Which muscle tissue type is non-striated and involuntary, moving food along the esophagus, stomach, and intestines?", a: "Smooth muscle", d: ["Skeletal muscle", "Cardiac muscle", "Dense regular tendon"], e: "Smooth muscle lines hollow digestive/vascular organs and lacks striations." },
+    { tags: ["Q29"], concept: "Muscle Connective Wrappings", q: "Which membrane wraps directly around <strong>each individual skeletal muscle fiber (cell)</strong> to reduce friction, and what long contractile organelles fill that fiber?", a: "Endomysium; myofibrils", d: ["Perimysium; fascicles", "Epimysium; tendons", "Periosteum; trabeculae"], e: "Endomysium surrounds each muscle fiber (endo- = within); fibers are packed with contractile myofibrils." },
+    { tags: ["Q29"], concept: "Muscle Fascicle Wrapping", q: "Identify the three muscle connective coverings from outermost (whole muscle) to innermost (single muscle fiber).", a: "Epimysium &rarr; perimysium (around fascicle) &rarr; endomysium", d: ["Endomysium &rarr; perimysium &rarr; epimysium", "Perimysium &rarr; epimysium &rarr; endomysium", "Myofibril &rarr; endomysium &rarr; fascicle"], e: "Epi- = outer whole muscle; Peri- = around each fascicle bundle; Endo- = around each single fiber." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U4", concept: c.concept, itemTags: c.tags, sig: `u4tw:${c.a}`, prompt: c.q, hint: "Remember prefixes: epi- (outermost whole muscle), peri- (around fascicle), endo- (inside around single cell).", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU4_SarcomereSVG() {
+  const askCenter = Math.random() < 0.5;
+  const svg = `<svg width="330" height="122" viewBox="0 0 330 122"><line x1="40" y1="22" x2="40" y2="96" stroke="#0f172a" stroke-width="3.5"/><line x1="290" y1="22" x2="290" y2="96" stroke="#0f172a" stroke-width="3.5"/><line x1="165" y1="24" x2="165" y2="94" stroke="#b45309" stroke-width="3" stroke-dasharray="5,3"/><line x1="40" y1="36" x2="128" y2="36" stroke="#3b82f6" stroke-width="2.5"/><line x1="290" y1="36" x2="202" y2="36" stroke="#3b82f6" stroke-width="2.5"/><line x1="40" y1="82" x2="128" y2="82" stroke="#3b82f6" stroke-width="2.5"/><line x1="290" y1="82" x2="202" y2="82" stroke="#3b82f6" stroke-width="2.5"/><rect x="104" y="53" width="122" height="12" rx="4" fill="#be123c"/><text x="40" y="15" font-size="10" font-weight="bold" text-anchor="middle">Z-line</text><text x="290" y="15" font-size="10" font-weight="bold" text-anchor="middle">Z-line</text><text x="165" y="15" font-size="10" font-weight="bold" fill="#b45309" text-anchor="middle">Center (?)</text><text x="84" y="31" font-size="9" fill="#1d4ed8" text-anchor="middle">Thin filament</text><text x="165" y="112" font-size="9.5" font-weight="bold" fill="#be123c" text-anchor="middle">Thick filament</text></svg>`;
+  if (askCenter) {
+    return finalizeQuestion({
+      unit: "U4", concept: "Sarcomere M-line & Shortening", itemTags: ["Q30"],
+      sig: "sarc_m",
+      prompt: "As a sarcomere contracts, thin actin filaments are pulled toward the center line labeled <strong>Center (?)</strong>. Name that central line and identify the thick vs. thin filaments.",
+      visual: svg,
+      hint: "Z-lines form the borders; M-line sits in the Middle! Thick = myosin, thin = actin.",
+      correctText: "M-line; thick filament = myosin, thin filament = actin",
+      distractors: ["Z-line; thick = troponin, thin = myosin", "Nodes of Ranvier; thick = actin, thin = tropomyosin", "Perimysium; thick = collagen, thin = myosin"],
+      explain: "Thin actin filaments slide toward the central M-line as thick myosin heads pull them inward, shortening the sarcomere."
+    });
+  }
+  return finalizeQuestion({
+    unit: "U4", concept: "Neuromuscular Junction Channels", itemTags: ["Q30"],
+    sig: "nmj_ca",
+    prompt: "When a nerve impulse arrives at the axon terminal of a motor neuron, which type of channel opens to let <strong>Calcium</strong> enter the axon bulb and trigger muscle stimulation?",
+    visual: svg,
+    hint: "It responds to an electrical nerve voltage change!",
+    correctText: "Voltage-gated Ca<sup>2+</sup> channels",
+    distractors: ["Chemically-gated myosin channels", "Myosin-gated lactic acid channels", "Goblet exocrine ducts"],
+    explain: "An action potential opens voltage-gated Calcium channels at the presynaptic axon terminal."
+  });
+}
+
+function genU4_SlidingFilamentAndRigor() {
+  const cases = [
+    { tags: ["Q31"], concept: "Calcium, Troponin & Tropomyosin", q: "Which ion rushes in to clear away blocking proteins on actin, and which two proteins were blocking the active site at rest?", a: "Calcium (Ca<sup>2+</sup>) unblocks sites covered by troponin & tropomyosin", d: ["Sodium (Na<sup>+</sup>) unblocks sites covered by myosin & collagen", "ATP unblocks sites covered by lactic acid & Z-lines", "Potassium unblocks sites covered by actin & perimysium"], e: "Ca2+ binds troponin, shifting tropomyosin off actin's myosin-binding sites." },
+    { tags: ["Q32"], concept: "ATP Power Stroke & Return Stroke", q: "During cross-bridge cycling, myosin heads pivot to pull actin (______), and then require fresh <strong>ATP</strong> to detach and recock (______).", a: "power stroke; return stroke", d: ["return stroke; power stroke", "anaerobic pull; calcium pump", "resting potential; depolarization"], e: "Cross-bridge pulling is the power stroke; ATP-driven release and recocking is the return stroke." },
+    { tags: ["Q33"], concept: "Physiology of Rigor Mortis", q: "What molecular shortage directly causes the stiff muscle locking of <strong>rigor mortis</strong> after death?", a: "Lack of ATP needed to allow the return stroke (detachment) of myosin heads", d: ["Lack of Calcium needed to trigger the power stroke", "Excess oxygen debt locking bone cartilage", "Overproduction of ATP causing endless return strokes"], e: "Without ATP after death, myosin cross-bridges cannot detach from actin (no return stroke), locking muscles rigid." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U4", concept: c.concept, itemTags: c.tags, sig: `u4sf:${c.a}`, prompt: c.q, hint: "Ca2+ unlocks actin (troponin/tropomyosin); ATP supplies the energy AND lets myosin detach in the return stroke!", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU4_FatigueAgonistOrigin() {
+  const cases = [
+    { tags: ["Q34"], concept: "Anaerobic Respiration & Fatigue", q: "When working muscles demand more ATP than oxygen delivery can supply, cells shift to ______ respiration, accumulating ______.", a: "anaerobic respiration; lactic acid & oxygen debt", d: ["aerobic respiration; Ca<sup>2+</sup> & calcitonin", "lactic respiration; excess oxygen supply", "holocrine respiration; sebum"], e: "Oxygen shortage forces anaerobic glycolysis, building up lactic acid and creating an oxygen debt." },
+    { tags: ["Q35"], concept: "Prime Mover vs Antagonist", q: "When you lift a heavy box by flexing your forearm, your <em>biceps brachii</em> drives the lift while your opposing <em>triceps brachii</em> stretches. Identify each role.", a: "Biceps brachii = prime mover; Triceps brachii = antagonist", d: ["Biceps brachii = antagonist; Triceps brachii = prime mover", "Biceps brachii = origin; Triceps brachii = insertion", "Both muscles act as antagonists simultaneously"], e: "The prime mover (agonist) creates the primary movement; the antagonist opposes and yields." },
+    { tags: ["Q36"], concept: "Origin vs Insertion", q: "The gastrocnemius attaches to the stationary femur above and the movable heel bone below. When you stand on your tiptoes, the heel attachment is the muscle's:", a: "Insertion", d: ["Origin", "Antagonist", "Endomysium"], e: "Origin = stationary anchor bone; Insertion = movable bone pulled during contraction." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U4", concept: c.concept, itemTags: c.tags, sig: `u4fa:${c.a}`, prompt: c.q, hint: "No O2 = anaerobic + lactic acid. Mover = prime mover; opposer = antagonist. Movable bone = insertion.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU4_MusclesSVG() {
+  const muscles = [
+    { id: "M1", name: "Deltoid", cue: "Shoulder cap abducting the arm", i: 0 },
+    { id: "M2", name: "Pectoralis Major", cue: "Broad anterior chest muscle", i: 1 },
+    { id: "M3", name: "External Obliques", cue: "Lateral abdominal wall muscles", i: 2 },
+    { id: "M4", name: "Quadriceps Group", cue: "Anterior thigh muscles extending the knee", i: 3 },
+    { id: "M5", name: "Trapezius", cue: "Diamond muscle spanning neck and upper back", i: 4 },
+    { id: "M6", name: "Latissimus Dorsi", cue: "Broad flat mid/lower back muscle", i: 5 },
+    { id: "M7", name: "Gastrocnemius", cue: "Posterior lower-leg calf muscle", i: 6 }
+  ];
+  const missedNames = (studentProfile && studentProfile.found && studentProfile.missedStructNames) ? studentProfile.missedStructNames : [];
+  const missedM = muscles.filter(m => missedNames.includes(m.name));
+  const m = (missedM.length && Math.random() < 0.72) ? pick(missedM) : pick(muscles);
+  const mc = (idx, def) => m.i === idx ? "#dc2626" : def;
+  const svg = `<svg width="340" height="295" viewBox="0 0 450 395"><text x="115" y="22" font-size="11" font-weight="bold" text-anchor="middle">ANTERIOR</text><text x="335" y="22" font-size="11" font-weight="bold" text-anchor="middle">POSTERIOR</text><g stroke="#334155" fill="#f1f5f9"><circle cx="115" cy="50" r="15"/><path d="M84,74 L146,74 L138,185 L92,185 Z"/><path d="M84,74 L68,84 L58,150 L54,186 L64,188 L72,152 L83,96 Z"/><path d="M146,74 L162,84 L172,150 L176,186 L166,188 L158,152 L147,96 Z"/><path d="M92,185 L113,185 L111,275 L108,358 L95,358 L92,275 Z"/><path d="M117,185 L138,185 L138,275 L135,358 L122,358 L119,275 Z"/></g><path d="M84,74 C72,77 67,92 75,104 L85,95 Z M146,74 C158,77 163,92 155,104 L145,95 Z" fill="${mc(0,"#cbd5e1")}" stroke="#334155"/><path d="M86,78 L113,80 L113,112 C98,113 88,105 86,95 Z M144,78 L117,80 L117,112 C132,113 142,105 144,95 Z" fill="${mc(1,"#cbd5e1")}" stroke="#334155"/><path d="M88,118 L102,118 L102,172 L91,176 Z M142,118 L128,118 L128,172 L139,176 Z" fill="${mc(2,"#cbd5e1")}" stroke="#334155"/><path d="M92,190 L112,190 L110,266 L93,266 Z M118,190 L138,190 L137,266 L120,266 Z" fill="${mc(3,"#cbd5e1")}" stroke="#334155"/><g stroke="#334155" fill="#f1f5f9"><circle cx="335" cy="50" r="15" fill="#cbd5e1"/><path d="M304,74 L366,74 L358,185 L312,185 Z"/><path d="M304,74 L288,84 L278,150 L274,186 L284,188 L292,152 L303,96 Z"/><path d="M366,74 L382,84 L392,150 L396,186 L386,188 L378,152 L367,96 Z"/><path d="M312,185 L333,185 L331,275 L328,358 L315,358 L312,275 Z"/><path d="M337,185 L358,185 L358,275 L355,358 L342,358 L339,275 Z"/></g><polygon points="335,65 362,82 335,126 308,82" fill="${mc(4,"#cbd5e1")}" stroke="#334155"/><path d="M308,106 L335,126 L362,106 L358,162 L335,170 L312,162 Z" fill="${mc(5,"#cbd5e1")}" stroke="#334155"/><ellipse cx="322" cy="296" rx="9" ry="20" fill="${mc(6,"#cbd5e1")}" stroke="#334155"/><ellipse cx="348" cy="296" rx="9" ry="20" fill="${mc(6,"#cbd5e1")}" stroke="#334155"/></svg>`;
+  const others = ["Deltoid","Pectoralis Major","External Obliques","Quadriceps Group","Trapezius","Latissimus Dorsi","Gastrocnemius","Biceps Brachii","Hamstrings Group"].filter(x => x !== m.name);
+  return finalizeQuestion({
+    unit: "U4", concept: `Muscle Diagram — ${m.name}`, itemTags: [m.id],
+    sig: `mus:${m.id}`,
+    prompt: "Identify the <strong>red highlighted muscle</strong> on the anterior/posterior muscle diagram.",
+    visual: svg,
+    hint: "Anterior view: shoulder cap (Deltoid), chest (Pec Major), side abs (Ext. Obliques), front thigh (Quads). Posterior view: diamond upper back (Trapezius), mid/lower back (Latissimus Dorsi), calf (Gastrocnemius).",
+    correctText: m.name,
+    distractors: shuffle(others).slice(0, 3),
+    explain: `The highlighted muscle is the ${m.name} (${m.cue}).`
+  });
+}
+
+// --- U5 NERVOUS & SENSES GENERATORS ---
+function genU5_DivisionsAndGlia() {
+  const cases = [
+    { tags: ["Q37"], concept: "Sympathetic vs Parasympathetic", q: "Which autonomic nervous system branch activates 'fight-or-flight' responses (dilated pupils, elevated heart rate) during emergencies?", a: "Sympathetic division", d: ["Parasympathetic division", "Afferent sensory division", "Somatic voluntary division"], e: "Sympathetic = fight-or-flight stress mobilization; Parasympathetic = rest-and-digest." },
+    { tags: ["Q38"], concept: "Afferent vs Efferent Pathways", q: "When you spot an incoming baseball and swing a bat, sensory sight signals travel TO the brain via the ______ division, and motor signals travel OUT to arm muscles via the ______ division.", a: "afferent; efferent", d: ["efferent; afferent", "sympathetic; parasympathetic", "neuroglial; endocrine"], e: "Afferent = arriving at CNS (sensory); Efferent = exiting CNS (motor)." },
+    { tags: ["Q38"], concept: "Neurons vs Neuroglia", q: "How do <strong>neuroglia</strong> differ from <strong>neurons</strong>?", a: "Neuroglia support, nourish, and myelinate neurons without conducting nerve impulses.", d: ["Neuroglia conduct faster action potentials than neurons.", "Neurons insulate neuroglia by forming epimysium.", "Neuroglia are hormones released from the adrenal medulla."], e: "Neurons conduct electrical impulses; neuroglia are helper cells that protect and insulate neurons." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U5", concept: c.concept, itemTags: c.tags, sig: `u5dg:${c.a}`, prompt: c.q, hint: "Afferent = Arrives (sensory); Efferent = Exits (motor). Neuroglia = glue/support cells.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU5_NeuronAndPotential() {
+  const part = pick(["P","S","speed","rest"]);
+  const svg = `<svg width="390" height="145" viewBox="0 0 420 165"><polygon points="95,62 122,76 122,94 95,108 72,96 72,74" fill="#bfdbfe" stroke="#1e293b" stroke-width="1.5"/><circle cx="96" cy="85" r="10" fill="#1e3a8a"/><g stroke="#1e293b" stroke-width="2" fill="none"><path d="M72,74 L46,54 M58,63 L42,67 M46,54 L36,42 M72,85 L38,85 M72,96 L46,118 M46,118 L38,132"/></g><line x1="122" y1="85" x2="345" y2="85" stroke="#1e293b" stroke-width="4"/><g fill="#fde68a" stroke="#b45309" stroke-width="1.3"><rect x="136" y="73" width="44" height="24" rx="8"/><rect x="192" y="73" width="44" height="24" rx="8"/><rect x="248" y="73" width="44" height="24" rx="8"/><rect x="304" y="73" width="38" height="24" rx="8"/></g><g stroke="#1e293b" stroke-width="2" fill="none"><path d="M345,85 L378,62 M345,85 L386,85 M345,85 L378,108"/></g><circle cx="22" cy="24" r="10" fill="#0f172a"/><line x1="46" y1="45" x2="26" y2="28" stroke="#0f172a"/><text x="22" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">P</text><circle cx="126" cy="138" r="10" fill="#1d4ed8"/><line x1="96" y1="95" x2="120" y2="132" stroke="#0f172a"/><text x="126" y="142" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">Q</text><circle cx="214" cy="24" r="10" fill="#b45309"/><line x1="214" y1="73" x2="214" y2="34" stroke="#0f172a"/><text x="214" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">R</text><circle cx="242" cy="138" r="10" fill="#0f766e"/><line x1="242" y1="89" x2="242" y2="130" stroke="#0f172a"/><text x="242" y="142" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">S</text><circle cx="395" cy="24" r="10" fill="#0f172a"/><line x1="382" y1="60" x2="394" y2="34" stroke="#0f172a"/><text x="395" y="28" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">T</text></svg>`;
+  if (part === "P") {
+    return finalizeQuestion({ unit: "U5", concept: "Neuron Diagram — Dendrites", itemTags: ["Q39"], sig: "n_p", prompt: "In the neuron diagram above, which structure receives incoming impulses from sensory receptors or another neuron?", visual: svg, hint: "Branched trees extending from the cell body (Q) receive signals.", correctText: "P (Dendrites)", distractors: ["Q (Cell body)", "R (Myelin sheath)", "T (Axon terminals)"], explain: "Dendrites (P) receive input signals; axon terminals (T) send signals out." });
+  }
+  if (part === "S") {
+    return finalizeQuestion({ unit: "U5", concept: "Neuron Diagram — Nodes of Ranvier", itemTags: ["Q40"], sig: "n_s", prompt: "In the neuron diagram above, which letter identifies the unmyelinated gaps called <strong>Nodes of Ranvier</strong>?", visual: svg, hint: "Look for the narrow bare axon gaps between the golden myelin segments (R).", correctText: "S", distractors: ["P", "Q", "R"], explain: "S points to a Node of Ranvier between insulating myelin sheath segments (R)." });
+  }
+  if (part === "speed") {
+    return finalizeQuestion({ unit: "U5", concept: "Myelin & Nodes of Ranvier Conduction", itemTags: ["Q40"], sig: "n_spd", prompt: "Which <strong>two</strong> labeled parts along the axon work together to make nerve impulses leap rapidly down the neuron?", visual: svg, hint: "Insulating myelin (R) + exposed jumping gaps (S).", correctText: "R & S (Myelin sheath & Nodes of Ranvier)", distractors: ["P & Q (Dendrites & Cell body)", "Q & T (Soma & Axon terminals)", "P & T (Dendrites & Terminals)"], explain: "Action potentials leap from Node of Ranvier (S) to Node of Ranvier over insulated myelin segments (R)." });
+  }
+  return finalizeQuestion({ unit: "U5", concept: "Resting Membrane Potential", itemTags: ["Q41"], sig: "n_rest", prompt: "Which statement accurately describes a neuron at <strong>resting potential</strong> before firing an impulse?", visual: svg, hint: "Inside = Negative (−); Outside = Positive (+). Depolarization reverses it when Na+ rushes in.", correctText: "The inside of the neuron is negatively charged while the outside environment is positively charged.", distractors: ["The neuron has zero electrical charge inside or outside.", "The inside of the neuron is positively charged while the outside is negative.", "Ions rush rapidly into the cell to keep resting potential unpolarized."], explain: "At resting potential, a polarized neuron is negative inside relative to the positive extracellular fluid." });
+}
+
+function genU5_BrainAndLobes() {
+  const cases = [
+    { tags: ["Q42"], concept: "Brain Stem Involuntary Control", q: "Which brain region regulates vital involuntary reflexes including breathing rhythm, heart rate, and blood pressure?", a: "Brain stem", d: ["Cerebellum", "Corpus callosum", "Frontal lobe"], e: "The brain stem controls essential involuntary autonomic survival centers (breathing, heart rate)." },
+    { tags: ["Q42"], concept: "Cerebellum & Corpus Callosum", q: "Match the brain regions: (1) broad white-matter bridge connecting left and right cerebral hemispheres, and (2) posterior region making muscle movements graceful, coordinated, and balanced.", a: "(1) Corpus callosum; (2) Cerebellum", d: ["(1) Brain stem; (2) Thalamus", "(1) Cerebellum; (2) Corpus callosum", "(1) Frontal lobe; (2) Pituitary"], e: "Corpus callosum links hemispheres; Cerebellum coordinates smooth balance and posture." },
+    { tags: ["Q43"], concept: "Cerebral Lobes", q: "Match each cerebral lobe to its main role: <strong>Frontal</strong>, <strong>Occipital</strong>, <strong>Temporal</strong>, and <strong>Parietal</strong>.", a: "Frontal = reasoning/planning; Occipital = vision; Temporal = hearing; Parietal = touch/sensory", d: ["Frontal = vision; Occipital = reasoning; Temporal = balance; Parietal = breathing", "Frontal = hearing; Occipital = touch; Temporal = vision; Parietal = planning", "Frontal = heart rate; Occipital = hormones; Temporal = digestion; Parietal = smell"], e: "Frontal (executive decisions/planning), Parietal (general touch), Occipital (vision), Temporal (hearing)." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U5", concept: c.concept, itemTags: c.tags, sig: `u5br:${c.a}`, prompt: c.q, hint: "Brain stem = breathing/HR; Cerebellum = smooth balance; Corpus callosum = hemisphere bridge; Frontal = planning.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU5_SpecialSenses() {
+  const cases = [
+    { tags: ["Q44"], concept: "Special Sense Receptors", q: "Which special sense structure is <strong>INCORRECTLY</strong> matched?", a: "Gustatory cell &rarr; sense of touch/pressure in dermis", d: ["Organ of Corti &rarr; hearing in cochlea", "Maculae &rarr; balance/equilibrium", "Olfactory receptor &rarr; smell in nasal cavity"], e: "Gustatory cells are taste receptors in taste buds (not touch)." },
+    { tags: ["Q44"], concept: "Retina & Fovea Centralis", q: "Which tiny cone-packed pit on the back of the retina detects the <strong>sharpest visual image</strong>?", a: "Fovea centralis", d: ["Optic nerve blind spot", "Outer sclera", "Vascular choroid"], e: "The fovea centralis focuses light onto densely packed cones for crisp acuity." },
+    { tags: ["Q45"], concept: "Ear Sound Pathway", q: "Trace sound vibrations through the ear in the exact order from outside air to inner-ear transduction:", a: "Auricle &rarr; auditory canal &rarr; tympanic membrane &rarr; ossicles &rarr; cochlea", d: ["Auditory canal &rarr; tympanic membrane &rarr; cochlea &rarr; ossicles &rarr; auricle", "Auricle &rarr; ossicles &rarr; tympanic membrane &rarr; auditory canal &rarr; cochlea", "Tympanic membrane &rarr; auricle &rarr; auditory canal &rarr; ossicles &rarr; cochlea"], e: "Outer auricle &rarr; canal &rarr; eardrum (tympanic membrane) &rarr; middle-ear ossicles &rarr; cochlea." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U5", concept: c.concept, itemTags: c.tags, sig: `u5sn:${c.a}`, prompt: c.q, hint: "Gustatory = taste, Olfactory = smell, Maculae = balance, Organ of Corti = hearing, Fovea = sharpest vision.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+// --- U6 ENDOCRINE GENERATORS ---
+function genU6_ControlReceptorsSecretion() {
+  const cases = [
+    { tags: ["Q46"], concept: "Endocrine vs Nervous Control", q: "Compare the two communication systems: unlike the nervous system, the endocrine system uses ______ to trigger responses that are ______.", a: "hormones in blood; slower to start and longer-lasting", d: ["hormones in blood; faster than nerve impulses", "neurons in ducts; slower than digestion", "electrical impulses; carried by osteoblasts"], e: "Bloodborne chemical hormones act more slowly than action potentials but sustain longer physiological effects." },
+    { tags: ["Q49"], concept: "Hyposecretion vs Hypersecretion", q: "A disorder caused by producing <strong>too little</strong> of a hormone (such as inadequate insulin or GH) is called ______, whereas producing <strong>too much</strong> is called ______.", a: "hyposecretion; hypersecretion", d: ["hypersecretion; hyposecretion", "endosecretion; exosecretion", "thyrosecretion; paracrine secretion"], e: "Hypo- = under/too little; Hyper- = over/too much." },
+    { tags: ["Q50"], concept: "Target Cell Receptors", q: "Hormones circulate everywhere in the bloodstream, yet only specific organs respond. What must a <strong>target cell</strong> possess to react to a hormone?", a: "Specific protein receptors matching that hormone", d: ["Exocrine sweat ducts", "Myelin sheaths and Nodes of Ranvier", "Stratum corneum keratin"], e: "Like a lock and key, only cells expressing matching hormone receptors bind the hormone and respond." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U6", concept: c.concept, itemTags: c.tags, sig: `u6cr:${c.a}`, prompt: c.q, hint: "Hormones = slower, bloodborne; Receptors = target cell specificity; Hypo = too low; Hyper = too high.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU6_PituitaryAndHypothalamus() {
+  const cases = [
+    { tags: ["Q47"], concept: "Hypothalamus Control of Pituitary", q: "Most hormones released by the posterior pituitary (ADH and oxytocin), as well as releasing signals controlling the entire pituitary gland, are actually synthesized in the:", a: "Hypothalamus", d: ["Anterior pituitary only", "Corpus callosum", "Thymus gland"], e: "The hypothalamus manufactures ADH & oxytocin and regulates anterior pituitary hormone release." },
+    { tags: ["Q48"], concept: "Anterior Pituitary Hormones", q: "Which endocrine structure directly beneath the hypothalamus secretes <strong>GH, ACTH, TSH, FSH, and LH</strong>?", a: "Anterior pituitary gland", d: ["Posterior pituitary only", "Adrenal medulla", "Pineal gland"], e: "The anterior pituitary secretes growth hormone (GH) and major tropic hormones (ACTH, TSH, FSH, LH)." },
+    { tags: ["Q48"], concept: "Pituitary Hormones Matching", q: "Which set of hormones is secreted by the <strong>anterior pituitary</strong> rather than the pancreas or adrenal gland?", a: "Growth hormone (GH), ACTH, LH, and FSH", d: ["Insulin, glucagon, and epinephrine", "Melatonin, thymosin, and calcitonin", "Thyroxine, PTH, and aldosterone"], e: "GH, ACTH, LH, FSH, TSH, and prolactin are classic anterior pituitary hormones." }
+  ];
+  const c = pick(cases);
+  return finalizeQuestion({ unit: "U6", concept: c.concept, itemTags: c.tags, sig: `u6ph:${c.a}`, prompt: c.q, hint: "Hypothalamus makes ADH/oxytocin and directs the pituitary; Anterior pituitary releases GH, ACTH, TSH, FSH, LH.", correctText: c.a, distractors: c.d, explain: c.e });
+}
+
+function genU6_EndocrineSVG() {
+  const glands = [
+    { id: "E1", name: "Thyroid", cue: "Butterfly gland on anterior trachea regulating metabolism & calcitonin", idx: 0 },
+    { id: "E2", name: "Thymus", cue: "Upper chest gland shrinking with age; matures immune T-cells", idx: 1 },
+    { id: "E3", name: "Adrenal Glands", cue: "Triangular glands sitting atop kidneys secreting epinephrine & cortisol", idx: 2 },
+    { id: "E4", name: "Pancreas", cue: "Abdominal mixed gland secreting insulin and glucagon", idx: 3 }
+  ];
+  const missedNames = (studentProfile && studentProfile.found && studentProfile.missedStructNames) ? studentProfile.missedStructNames : [];
+  const missedG = glands.filter(g => missedNames.includes(g.name));
+  const g = (missedG.length && Math.random() < 0.72) ? pick(missedG) : pick(glands);
+  const gc = (i, def) => g.idx === i ? "#dc2626" : def;
+  const svg = `<svg width="265" height="260" viewBox="0 0 340 335"><path d="M144,58 C144,34 196,34 196,58 C196,74 186,84 182,88 L184,104 L236,118 L244,296 L96,296 L104,118 L156,104 L158,88 C154,84 144,74 144,58 Z" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/><rect x="164" y="88" width="12" height="40" fill="#e2e8f0" stroke="#94a3b8"/><path d="M153,94 Q162,90 170,100 Q178,90 187,94 Q190,110 182,114 Q175,112 170,107 Q165,112 158,114 Q150,110 153,94 Z" fill="${gc(0,"#cbd5e1")}" stroke="#334155" stroke-width="${g.idx===0?2.3:1.2}"/><path d="M156,128 C156,120 168,122 170,130 C172,122 184,120 184,128 C186,142 180,152 170,152 C160,152 154,142 156,128 Z" fill="${gc(1,"#cbd5e1")}" stroke="#334155" stroke-width="${g.idx===1?2.3:1.2}"/><ellipse cx="136" cy="216" rx="14" ry="20" fill="#e2e8f0" stroke="#64748b"/><ellipse cx="204" cy="216" rx="14" ry="20" fill="#e2e8f0" stroke="#64748b"/><polygon points="124,200 136,184 148,200" fill="${gc(2,"#cbd5e1")}" stroke="#334155" stroke-width="${g.idx===2?2.3:1.2}"/><polygon points="192,200 204,184 216,200" fill="${gc(2,"#cbd5e1")}" stroke="#334155" stroke-width="${g.idx===2?2.3:1.2}"/><path d="M148,242 C166,232 198,224 212,232 C216,238 202,248 182,250 C166,254 146,254 148,242 Z" fill="${gc(3,"#cbd5e1")}" stroke="#334155" stroke-width="${g.idx===3?2.3:1.2}"/></svg>`;
+  const others = ["Thyroid","Thymus","Adrenal Glands","Pancreas","Pituitary Gland","Pineal Gland","Parathyroid Glands"].filter(x => x !== g.name);
+  return finalizeQuestion({
+    unit: "U6", concept: `Endocrine Gland Diagram — ${g.name}`, itemTags: [g.id],
+    sig: `endo:${g.id}`,
+    prompt: "Identify the <strong>red highlighted endocrine gland</strong> in the torso diagram above.",
+    visual: svg,
+    hint: "Neck butterfly = Thyroid; Upper chest = Thymus; On top of kidneys (ad-renal) = Adrenal Glands; Behind stomach = Pancreas.",
+    correctText: g.name,
+    distractors: shuffle(others).slice(0, 3),
+    explain: `The highlighted organ is the ${g.name} (${g.cue}).`
+  });
+}
+
+// =========================================================================
+// 4. GENERATOR REGISTRY & ADAPTIVE SMART QUEUE
+// =========================================================================
+const GENERATORS = [
+  { id: "u1_tc", unit: "U1", tags: ["Q1","Q9"], fn: genU1_TissuesAndCavities },
+  { id: "u1_ep_svg", unit: "U1", tags: ["Q2","Q3","Q4"], fn: genU1_EpitheliumSVG },
+  { id: "u1_ep_fn", unit: "U1", tags: ["Q4","Q5"], fn: genU1_EpithelialSpecialization },
+  { id: "u1_gland", unit: "U1", tags: ["Q6","Q7"], fn: genU1_Glands },
+  { id: "u1_cc", unit: "U1", tags: ["Q8","Q9","Q10"], fn: genU1_CellAndCT },
+
+  { id: "u2_ls", unit: "U2", tags: ["Q11","Q12","Q14"], fn: genU2_SkinLayersAndStrata },
+  { id: "u2_svg", unit: "U2", tags: ["Q15","Q16"], fn: genU2_SkinDiagramSVG },
+  { id: "u2_mel", unit: "U2", tags: ["Q13","Q17","Q18"], fn: genU2_MelaninPapillaeNails },
+
+  { id: "u3_fs", unit: "U3", tags: ["Q19","Q20"], fn: genU3_FunctionsAndShapes },
+  { id: "u3_lb", unit: "U3", tags: ["Q21","Q22"], fn: genU3_LongAndCompactBone },
+  { id: "u3_mc", unit: "U3", tags: ["Q23","Q24"], fn: genU3_MatrixAndCalciumHomeostasis },
+  { id: "u3_sj", unit: "U3", tags: ["Q25","Q26"], fn: genU3_SpineAndJoints },
+  { id: "u3_dir", unit: "U3", tags: ["Q27"], fn: genU3_DirectionalTerms },
+  { id: "u3_svg", unit: "U3", tags: ["B1","B2","B3","B4","B5","B6"], fn: genU3_SkeletonSVG },
+
+  { id: "u4_tw", unit: "U4", tags: ["Q28","Q29"], fn: genU4_TypesAndWrappings },
+  { id: "u4_sarc", unit: "U4", tags: ["Q30"], fn: genU4_SarcomereSVG },
+  { id: "u4_sfr", unit: "U4", tags: ["Q31","Q32","Q33"], fn: genU4_SlidingFilamentAndRigor },
+  { id: "u4_fa", unit: "U4", tags: ["Q34","Q35","Q36"], fn: genU4_FatigueAgonistOrigin },
+  { id: "u4_svg", unit: "U4", tags: ["M1","M2","M3","M4","M5","M6","M7"], fn: genU4_MusclesSVG },
+
+  { id: "u5_dg", unit: "U5", tags: ["Q37","Q38"], fn: genU5_DivisionsAndGlia },
+  { id: "u5_neu", unit: "U5", tags: ["Q39","Q40","Q41"], fn: genU5_NeuronAndPotential },
+  { id: "u5_br", unit: "U5", tags: ["Q42","Q43"], fn: genU5_BrainAndLobes },
+  { id: "u5_sn", unit: "U5", tags: ["Q44","Q45"], fn: genU5_SpecialSenses },
+
+  { id: "u6_cr", unit: "U6", tags: ["Q46","Q49","Q50"], fn: genU6_ControlReceptorsSecretion },
+  { id: "u6_ph", unit: "U6", tags: ["Q47","Q48"], fn: genU6_PituitaryAndHypothalamus },
+  { id: "u6_svg", unit: "U6", tags: ["E1","E2","E3","E4"], fn: genU6_EndocrineSVG }
+];
+
+function pickWeighted(itemsWithWeights) {
+  const total = itemsWithWeights.reduce((s, x) => s + x.w, 0);
+  let r = Math.random() * total;
+  for (const it of itemsWithWeights) {
+    r -= it.w;
+    if (r <= 0) return it.item;
+  }
+  return itemsWithWeights[itemsWithWeights.length - 1].item;
+}
+
+function chooseGenerator() {
+  const mode = state.selectedMode;
+  const hasDiag = studentProfile && studentProfile.found;
+  const focusSet = hasDiag ? new Set([...studentProfile.missedIds, ...studentProfile.unsureIds]) : new Set();
+
+  let pool = GENERATORS;
+  let chosenUnit = mode;
+
+  if (UNITS[mode]) {
+    pool = GENERATORS.filter(g => g.unit === mode);
+  } else if (mode === "smart" && hasDiag) {
+    const unitWeights = Object.keys(UNITS).map(u => {
+      const pct = studentProfile.unitPct[u] ?? 50;
+      const w = pct < 50 ? 7 : (pct < 75 ? 5 : (pct < 90 ? 2.2 : 0.8));
+      return { item: u, w };
+    });
+    chosenUnit = pickWeighted(unitWeights);
+    pool = GENERATORS.filter(g => g.unit === chosenUnit);
+  } else {
+    chosenUnit = pick(Object.keys(UNITS));
+    pool = GENERATORS.filter(g => g.unit === chosenUnit);
+  }
+
+  const weightedPool = pool.map(g => {
+    const matchedTag = g.tags.find(t => focusSet.has(t));
+    return { item: g, w: matchedTag ? 4.0 : 1.0 };
+  });
+  const chosenGen = pickWeighted(weightedPool);
+  const hitTag = chosenGen.tags.find(t => focusSet.has(t));
+
+  let reasonText = "";
+  if (hasDiag) {
+    const dPct = studentProfile.unitPct[chosenGen.unit];
+    if (mode === "smart") {
+      reasonText = hitTag
+        ? `Targeted for ${studentProfile.displayName}: ${UNITS[chosenGen.unit].code} (${dPct}% on Diag) &bull; Flagged ${hitTag}`
+        : `Targeted for ${studentProfile.displayName}: ${UNITS[chosenGen.unit].code} (${dPct}% on Diag)`;
+    } else if (hitTag) {
+      reasonText = `Matches Missed/Unsure ${hitTag}`;
+    }
+  }
+  return { gen: chosenGen, reasonText };
+}
+
+function nextInfiniteQuestion() {
+  let picked = null, q = null;
+  for (let tries = 0; tries < 8; tries++) {
+    picked = chooseGenerator();
+    q = picked.gen.fn();
+    if (q.sig !== lastSignature) break;
+  }
+  lastSignature = q.sig;
+  seedCounter++;
+  currentQuestion = q;
+  currentQuestion.answered = false;
+
+  document.getElementById("qUnitBadge").textContent = `${UNITS[q.unit].code}: ${UNITS[q.unit].shortTitle}`;
+  document.getElementById("qConceptBadge").textContent = q.concept;
+  document.getElementById("qSeedLabel").textContent = `#GEN-${seedCounter}`;
+
+  const reasonBadge = document.getElementById("qReasonBadge");
+  if (picked.reasonText) {
+    reasonBadge.innerHTML = `&#127919; ${picked.reasonText}`;
+    reasonBadge.style.display = "inline-block";
+  } else {
+    reasonBadge.style.display = "none";
+  }
+
+  document.getElementById("qPrompt").innerHTML = q.prompt;
+  const vis = document.getElementById("qVisual");
+  if (q.visual) { vis.innerHTML = q.visual; vis.style.display = "block"; }
+  else { vis.innerHTML = ""; vis.style.display = "none"; }
+
+  const hb = document.getElementById("hintBox");
+  hb.textContent = q.hint;
+  hb.classList.remove("show");
+
+  const letters = ["A","B","C","D"];
+  document.getElementById("optList").innerHTML = q.options.map((opt, idx) => `
+    <button class="opt-btn" type="button" id="optBtn_${idx}" onclick="answerCurrent(${idx})">
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${opt}</span>
+    </button>`).join("");
+
+  document.getElementById("feedbackPanel").classList.remove("show", "ok", "bad");
+}
+
+function answerCurrent(idx) {
+  if (!currentQuestion || currentQuestion.answered) return;
+  currentQuestion.answered = true;
+  const isRight = idx === currentQuestion.correctIndex;
+
+  document.querySelectorAll("#optList .opt-btn").forEach((b, i) => {
+    b.disabled = true;
+    if (i === currentQuestion.correctIndex) b.classList.add("correct");
+    else if (i === idx && !isRight) b.classList.add("wrong");
+  });
+
+  state.stats.solved++;
+  if (!state.stats.byUnit[currentQuestion.unit]) state.stats.byUnit[currentQuestion.unit] = { c: 0, t: 0 };
+  state.stats.byUnit[currentQuestion.unit].t++;
+  if (isRight) {
+    state.stats.correct++;
+    state.stats.streak++;
+    state.stats.byUnit[currentQuestion.unit].c++;
+  } else {
+    state.stats.streak = 0;
+  }
+  saveLocalState();
+  updateTopStats();
+  renderSidebarModes();
+
+  const fp = document.getElementById("feedbackPanel");
+  fp.className = "feedback-panel show " + (isRight ? "ok" : "bad");
+  document.getElementById("fbTitle").textContent = isRight ? "Correct!" : "Review Needed";
+  document.getElementById("fbBody").innerHTML = currentQuestion.explain;
+}
+
+function toggleHint() { document.getElementById("hintBox").classList.toggle("show"); }
+
+// =========================================================================
+// 5. STUDY GUIDE & SUBMIT PROGRESS TO TRACKER (PREFIX ANATREV-)
+// =========================================================================
+const STUDY_GUIDE_NOTES = {
+  "U1": [
+    "<strong>4 Tissue Classes &amp; Epithelium:</strong> Epithelial, Connective, Muscular, Nervous. Epithelia sit on the <em>basement membrane</em>; <strong>columnar</strong> holds goblet cells; <strong>transitional</strong> stretches (bladder); <strong>pseudostratified</strong> looks layered (trachea).",
+    "<strong>Glands, Planes &amp; CT:</strong> <em>Merocrine</em> (exocytosis) vs <em>Apocrine</em> (pinches apex) vs <em>Holocrine</em> (cell bursts); <em>Endocrine</em> (ductless into blood) vs <em>Exocrine</em> (ducts). Planes: midsagittal, frontal, transverse. Serosa: <em>visceral</em> touches organ."
+  ],
+  "U2": [
+    "<strong>Skin Layers &amp; Strata:</strong> Superficial &rarr; deep: <em>Epidermis</em> (corneum, granulosum, spinosum, basale) &rarr; <em>Dermis</em> (blood vessels, nerves, sweat &amp; sebaceous oil glands) &rarr; <em>Hypodermis</em> (adipose anchor).",
+    "<strong>Accessory Structures:</strong> <em>Melanocytes</em> shield DNA from UV rays; <em>dermal papillae</em> create fingerprints; hair &amp; nails are keratinized at a matrix with cuticles."
+  ],
+  "U3": [
+    "<strong>Bone Microanatomy &amp; Calcium:</strong> Compact bone = <em>osteons</em> (lamellae around <em>Haversian canal</em>); Spongy = <em>trabeculae</em> (RBC marrow). <em>Hydroxyapatite</em> (hardness, Rickets) vs <em>Collagen</em>. <strong>Calcitonin</strong> lowers blood Ca<sup>2+</sup>; <strong>PTH</strong> raises it.",
+    "<strong>Spine, Joints &amp; Diagrams:</strong> <em>Cervical &rarr; Thoracic &rarr; Lumbar &rarr; Sacral &rarr; Coccyx</em>. Synovial (hip = ball &amp; socket; knee = hinge). Know <strong>Clavicle, Humerus, Radius (lateral thumb side), Pelvic Girdle, Femur, Tibia (medial)</strong>."
+  ],
+  "U4": [
+    "<strong>Muscle Types &amp; Sliding Filament:</strong> Smooth (involuntary non-striated) vs Cardiac vs Skeletal. <em>Epi-/Peri-/Endomysium</em>. Nerve opens <em>voltage-gated Ca<sup>2+</sup> channels</em>; Ca<sup>2+</sup> binds <strong>troponin</strong> to shift <strong>tropomyosin</strong> off <strong>actin</strong>; <strong>myosin</strong> pulls toward <strong>M-line</strong>; <strong>ATP</strong> allows <em>return stroke</em> (no ATP = <strong>rigor mortis</strong>).",
+    "<strong>Diagrams &amp; Fatigue:</strong> O<sub>2</sub> debt &rarr; <em>anaerobic respiration &amp; lactic acid</em>. Anterior: <strong>Deltoid, Pectoralis Major, External Obliques, Quadriceps Group</strong>. Posterior: <strong>Trapezius, Latissimus Dorsi, Gastrocnemius</strong>."
+  ],
+  "U5": [
+    "<strong>Nervous System &amp; Impulse:</strong> <em>Sympathetic</em> (fight/flight) vs <em>Parasympathetic</em>; <em>Afferent</em> (to CNS) vs <em>Efferent</em> (to effectors). Dendrites (P) receive; Myelin + Nodes of Ranvier speed conduction; Resting potential = negative inside, positive outside.",
+    "<strong>Brain &amp; Senses:</strong> Brain stem (HR/breathing), Cerebellum (coordination), Corpus callosum (bridge), Frontal lobe (decision-making). Senses: Fovea centralis (sharpest vision), Organ of Corti (hearing), Maculae (balance), Gustatory (taste), Olfactory (smell)."
+  ],
+  "U6": [
+    "<strong>Endocrine Control &amp; Glands:</strong> Hormones act slower and longer via bloodstream on <strong>target cell receptors</strong>; <em>Hyposecretion</em> (too little) vs <em>Hypersecretion</em> (too much). <strong>Hypothalamus</strong> directs <strong>Anterior Pituitary</strong> (GH, ACTH, TSH, FSH, LH).",
+    "<strong>Major Gland Map:</strong> Know <strong>Thyroid</strong> (neck/trachea), <strong>Thymus</strong> (upper chest), <strong>Adrenal Glands</strong> (atop kidneys), and mixed <strong>Pancreas</strong> (abdomen behind stomach)."
+  ]
+};
+
+function renderStudyGuide() {
+  const grid = document.getElementById("studyGuideGrid");
+  if (!grid) return;
+  const keys = Object.keys(UNITS).slice();
+  if (studentProfile && studentProfile.found) {
+    keys.sort((a, b) => (studentProfile.unitPct[a] ?? 100) - (studentProfile.unitPct[b] ?? 100));
+  }
+  grid.innerHTML = keys.map(u => {
+    const dPct = (studentProfile && studentProfile.found) ? studentProfile.unitPct[u] : null;
+    const isPrio = dPct !== null && dPct < 75;
+    const badge = dPct === null ? "" : `<span class="mini-pill ${dPct<75?"mp-red":(dPct<90?"mp-amber":"mp-green")}">Diagnostic: ${dPct}%</span>`;
+    return `<div class="guide-card ${isPrio ? "prio" : ""}">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:1rem;">${UNITS[u].code}: ${UNITS[u].title}</h3>
+        ${badge}
+      </div>
+      <ul style="margin:0 0 12px 0; padding-left:18px; font-size:0.88rem; color:#334155;">
+        ${STUDY_GUIDE_NOTES[u].map(n => `<li style="margin-bottom:5px;">${n}</li>`).join("")}
+      </ul>
+      <button class="btn-action primary" type="button" onclick="setPracticeMode('${u}')">&#9889; Practice ${UNITS[u].code} Infinitely</button>
+    </div>`;
+  }).join("");
+}
+
+function switchView(v) {
+  document.getElementById("viewPractice").style.display = v === "practice" ? "block" : "none";
+  document.getElementById("viewGuide").style.display = v === "guide" ? "block" : "none";
+  document.getElementById("tabPracticeBtn").classList.toggle("active", v === "practice");
+  document.getElementById("tabGuideBtn").classList.toggle("active", v === "guide");
+}
+
+function buildReviewPayload() {
+  const s = state.stats;
+  const acc = s.solved ? Math.round((s.correct / s.solved) * 100) : 0;
+  let mastered = 0;
+  const unitBreakdown = Object.keys(s.byUnit).map(u => {
+    const it = s.byUnit[u];
+    const p = it.t ? Math.round((it.c / it.t) * 100) : 0;
+    const chk = (it.t >= 3 && p >= 80) ? " ✓" : "";
+    if (chk) mastered++;
+    return `${u}: ${it.c}/${it.t}${chk}`;
+  }).join(" | ");
+
+  const diagText = (studentProfile && studentProfile.found)
+    ? `${studentProfile.latestScoreText} [Att #${studentProfile.attemptCount}]`
+    : "No Diagnostic Yet";
+
+  const prioList = (studentProfile && studentProfile.found)
+    ? Object.keys(UNITS).filter(u => (studentProfile.unitPct[u] ?? 100) < 75)
+    : [];
+
+  let h = 2166136261;
+  const rawKey = `${state.studentName}|${s.solved}|${s.correct}|${Date.now()}`;
+  for (let i = 0; i < rawKey.length; i++) { h ^= rawKey.charCodeAt(i); h += (h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24); }
+  const stamp = `ANATREV-M${mastered}OF6-Q${s.correct}OF${s.solved}-${(h>>>0).toString(16).toUpperCase().padStart(6,"0").slice(0,6)}`;
+  const note = (document.getElementById("reviewNoteInput").value || "").trim();
+
+  return {
+    targetSheet: "Anatomy Midterm Review",
+    sheetName: "Anatomy Midterm Review",
+    studentName: (state.studentName || "").trim(),
+    studentSection: state.studentSection,
+    paperScore: diagText,
+    status: `${mastered}/6 Units Practiced >=80% (${s.solved} Qs)`,
+    verificationStamp: stamp,
+    completedSummary: `Solved: ${s.correct}/${s.solved} (${acc}% Acc, Streak: ${s.streak})`,
+    mathSummary: unitBreakdown,
+    reflectionsSummary: `Priority (<75% Diag): ${prioList.length ? prioList.join(", ") : "None"}${note ? " | Note: " + note : ""}`
+  };
+}
+
+function openSubmitModal() {
+  const name = (document.getElementById("studentNameSelect").value || "").trim();
+  if (!name) {
+    showToast("Please select your name (June or Justin) first!");
+    document.getElementById("studentNameSelect").focus();
+    return;
+  }
+  state.studentName = name;
+  const p = buildReviewPayload();
+  document.getElementById("submitPreviewBox").innerHTML = `
+    <div><strong>Student:</strong> ${escapeHtml(p.studentName)} (${escapeHtml(p.studentSection)})</div>
+    <div><strong>Linked Diagnostic:</strong> ${escapeHtml(p.paperScore)}</div>
+    <div><strong>Practice Summary:</strong> ${escapeHtml(p.completedSummary)}</div>
+    <div style="margin-top:4px; font-size:0.8rem; color:#475569;">${escapeHtml(p.mathSummary)}</div>`;
+  openModal("submitModal");
+}
+
+async function postReviewProgress() {
+  const p = buildReviewPayload();
+  const btn = document.getElementById("confirmSubmitBtn");
+  btn.disabled = true; btn.textContent = "Submitting...";
+  try {
+    await fetch(DEFAULT_GOOGLE_SCRIPT_URL, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(p)
+    });
+    showToast(`Submitted to Anatomy Midterm Review! Code: ${p.verificationStamp}`);
+    closeModal("submitModal");
+  } catch (e) {
+    showToast("Submission failed — use Copy Text instead.");
+  } finally {
+    btn.disabled = false; btn.innerHTML = "&#128640; Send to Teacher Sheet";
+  }
+}
+
+function copyReviewTicket() {
+  const p = buildReviewPayload();
+  const txt = `${p.studentName} (${p.studentSection})\nDiagnostic: ${p.paperScore}\n${p.completedSummary}\n${p.mathSummary}\n${p.reflectionsSummary}\nCode: ${p.verificationStamp}`;
+  navigator.clipboard.writeText(txt).then(() => showToast("Summary copied!"));
+}
+
+function resetReviewStats() {
+  if (!confirm("Reset your unlimited Anatomy review practice stats?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function showToast(msg) {
+  const t = document.getElementById("toastBox");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+// =========================================================================
+// INIT
+// =========================================================================
+loadLocalState();
+document.getElementById("studentNameSelect").value = keyToDropdownValue(normalizeStudentKey(state.studentName));
+document.getElementById("studentSectionInput").value = state.studentSection || "Anatomy & Physiology";
+renderStudyGuide();
+renderSidebarModes();
+nextInfiniteQuestion();
+loadTrackerDataFromSheet();
+</script>
+</body>
+</html>
